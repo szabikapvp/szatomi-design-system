@@ -7,7 +7,6 @@
 <script setup lang="ts">
 import { computed, ref, useId, useSlots } from "vue";
 import SzIcon from "./SzIcon.vue";
-import SzScramble from "./SzScramble.vue";
 import type { TabItem } from "../types";
 
 const props = defineProps<{
@@ -74,10 +73,8 @@ function onKeydown(event: KeyboardEvent) {
         @click="select(index)"
       >
         <SzIcon v-if="tab.icon" :name="tab.icon" />
-        <SzScramble :text="tab.label" />
-        <span v-if="tab.count != null" class="sz-tab-count"
-          ><SzScramble :text="tab.count" on="change"
-        /></span>
+        {{ tab.label }}
+        <span v-if="tab.count != null" class="sz-tab-count">{{ tab.count }}</span>
       </button>
     </div>
 

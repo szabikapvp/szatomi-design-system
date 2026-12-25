@@ -1,10 +1,9 @@
 <!--
   SzProgress — how far a task has got: a flat 6px bar under a label and a value.
-  The bar glides to a new value and changed numbers scramble. Use SzSpinner when the total is unknown.
+  The bar glides to a new value and the number just changes. Use SzSpinner when the total is unknown.
 -->
 <script setup lang="ts">
 import { computed, useId } from "vue";
-import SzScramble from "./SzScramble.vue";
 
 const props = withDefaults(
   defineProps<{
@@ -30,9 +29,7 @@ const shownValue = computed(() => props.valueText ?? `${Math.round(percent.value
     <div v-if="label || showValue" class="sz-progress-row">
       <span v-if="label" :id="`${id}-label`" class="sz-progress-label">{{ label }}</span>
       <span v-else />
-      <span v-if="showValue" class="sz-progress-value"
-        ><SzScramble :text="shownValue" on="change"
-      /></span>
+      <span v-if="showValue" class="sz-progress-value">{{ shownValue }}</span>
     </div>
     <div
       class="sz-progress-track"

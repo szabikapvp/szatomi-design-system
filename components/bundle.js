@@ -64,6 +64,7 @@
         }))]
       : text);
   }
+  /* Only for a button that stands on its own. Labels in a list (menus, tabs, links, options) keep still. */
   function label(x) { return typeof x === "string" || typeof x === "number" ? h(Scramble, { key: "l", text: x }) : x; }
 
   /* Draws a Remix icon on a canvas and returns an SVG path of square dots. */
@@ -214,7 +215,7 @@
         p.logoSrc ? h("img", { className: "sz-logo", src: p.logoSrc, alt: "szatomi" }) : h("span", { className: "h3" }, "szatomi"),
         p.tool ? h("span", { className: "sz-nav-tool" }, p.tool) : null),
       h("div", { className: "sz-nav-links" }, (p.links || []).map(function (l) {
-        return h("a", { key: l.label, className: "sz-nav-link", href: l.href || "#", "aria-current": l.active ? "page" : undefined }, label(l.label));
+        return h("a", { key: l.label, className: "sz-nav-link", href: l.href || "#", "aria-current": l.active ? "page" : undefined }, l.label);
       })),
       p.actions ? h("div", { className: "sz-nav-actions" }, p.actions) : null);
   }
@@ -258,7 +259,7 @@
         return h("button", { key: o.value, type: "button", role: "radio", "aria-checked": on ? "true" : "false", disabled: o.disabled || p.disabled,
           tabIndex: on || (sel < 0 && i === 0) ? 0 : -1, ref: function (el) { refs.current[i] = el; },
           className: "sz-toggle-opt", onClick: function () { pick(i); } },
-          o.icon ? h(Icon, { name: o.icon }) : null, label(o.label));
+          o.icon ? h(Icon, { name: o.icon }) : null, o.label);
       }));
   }
 
@@ -374,8 +375,8 @@
         var on = i === idx;
         return h("button", { key: t.value, type: "button", role: "tab", id: base + "-t-" + t.value, "aria-selected": on ? "true" : "false", "aria-controls": base + "-p-" + t.value,
             tabIndex: on ? 0 : -1, disabled: t.disabled, className: "sz-tab", ref: function (el) { refs.current[i] = el; }, onClick: function () { go(i); } },
-          t.icon ? h(Icon, { name: t.icon }) : null, label(t.label),
-          t.count != null ? h("span", { className: "sz-tab-count" }, h(Scramble, { text: t.count, on: "change" })) : null);
+          t.icon ? h(Icon, { name: t.icon }) : null, t.label,
+          t.count != null ? h("span", { className: "sz-tab-count" }, t.count) : null);
       })),
       cur && cur.content !== undefined ? h("div", { role: "tabpanel", id: base + "-p-" + cur.value, "aria-labelledby": base + "-t-" + cur.value, tabIndex: 0, className: "sz-tabpanel" }, cur.content) : null);
   }
@@ -387,7 +388,7 @@
         var last = i === items.length - 1;
         return h("li", { key: i, className: "sz-crumb" },
           last ? h("span", { className: "sz-crumb-current", "aria-current": "page" }, it.label)
-               : h(it.href ? "a" : "button", { className: "sz-crumb-link", href: it.href, type: it.href ? undefined : "button", onClick: it.onClick }, label(it.label)),
+               : h(it.href ? "a" : "button", { className: "sz-crumb-link", href: it.href, type: it.href ? undefined : "button", onClick: it.onClick }, it.label),
           last ? null : h("span", { className: "sz-crumb-sep", "aria-hidden": "true" }, "/"));
       })));
   }
@@ -449,7 +450,7 @@
         return h("button", { key: it.label, type: "button", role: "menuitem", tabIndex: -1, disabled: it.disabled, className: cx("sz-menu-item", it.danger && "sz-menu-danger"),
             onClick: function () { close(true); if (it.onSelect) it.onSelect(); } },
           it.icon ? h(Icon, { name: it.icon }) : null,
-          h("span", { className: "sz-menu-label" }, label(it.label)),
+          h("span", { className: "sz-menu-label" }, it.label),
           it.kbd ? h("span", { className: "sz-kbd" }, it.kbd) : null);
       })) : null);
   }
@@ -581,7 +582,7 @@
     return h("div", { className: cx("sz-progress", p.tone && "sz-progress-" + p.tone, p.className) },
       (p.label || showValue) ? h("div", { className: "sz-progress-row" },
         p.label ? h("span", { id: id + "-l", className: "sz-progress-label" }, p.label) : h("span"),
-        showValue ? h("span", { className: "sz-progress-value" }, h(Scramble, { text: p.valueText || Math.round(pct) + "%", on: "change" })) : null) : null,
+        showValue ? h("span", { className: "sz-progress-value" }, p.valueText || Math.round(pct) + "%") : null) : null,
       h("div", { className: "sz-progress-track", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": p.value || 0,
           "aria-valuetext": p.valueText, "aria-labelledby": p.label ? id + "-l" : undefined, "aria-label": p.label ? undefined : (p["aria-label"] || "Progress") },
         h("div", { className: "sz-progress-bar", style: { width: pct + "%" } })));

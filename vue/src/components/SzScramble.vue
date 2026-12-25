@@ -1,7 +1,8 @@
 <!--
   SzScramble — text that passes through ASCII symbols: when the button or link around it is
-  hovered or focused, or (on="change") when the text changes. Buttons, tabs, menus and nav links
-  use it already. It holds still when the user prefers reduced motion.
+  hovered or focused, or (on="change") when the text changes. SzButton uses it already.
+  Never in a list (rows, menu items, tabs, options, links next to each other).
+  It holds still when the user prefers reduced motion.
 -->
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";

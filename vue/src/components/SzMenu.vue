@@ -7,7 +7,6 @@
 import { nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from "vue";
 import SzButton from "./SzButton.vue";
 import SzIcon from "./SzIcon.vue";
-import SzScramble from "./SzScramble.vue";
 import type { MenuItem, MenuSeparator } from "../types";
 
 const props = withDefaults(
@@ -160,7 +159,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocumentPointe
           @click="choose(item)"
         >
           <SzIcon v-if="item.icon" :name="item.icon" />
-          <span class="sz-menu-label"><SzScramble :text="item.label" /></span>
+          <span class="sz-menu-label">{{ item.label }}</span>
           <span v-if="item.kbd" class="sz-kbd">{{ item.kbd }}</span>
         </button>
       </template>

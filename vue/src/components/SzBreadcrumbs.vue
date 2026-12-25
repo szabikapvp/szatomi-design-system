@@ -3,7 +3,6 @@
   The last item is the current page. Items without an href emit `select` when clicked.
 -->
 <script setup lang="ts">
-import SzScramble from "./SzScramble.vue";
 import type { Crumb } from "../types";
 
 withDefaults(defineProps<{ items: Crumb[]; label?: string }>(), { label: "Breadcrumb" });
@@ -18,11 +17,9 @@ defineEmits<{ select: [item: Crumb, index: number] }>();
         <span v-if="index === items.length - 1" class="sz-crumb-current" aria-current="page">
           {{ item.label }}
         </span>
-        <a v-else-if="item.href" class="sz-crumb-link" :href="item.href"
-          ><SzScramble :text="item.label"
-        /></a>
+        <a v-else-if="item.href" class="sz-crumb-link" :href="item.href">{{ item.label }}</a>
         <button v-else type="button" class="sz-crumb-link" @click="$emit('select', item, index)">
-          <SzScramble :text="item.label" />
+          {{ item.label }}
         </button>
         <span v-if="index < items.length - 1" class="sz-crumb-sep" aria-hidden="true">/</span>
       </li>

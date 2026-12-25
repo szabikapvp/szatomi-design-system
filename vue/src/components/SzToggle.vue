@@ -5,7 +5,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import SzIcon from "./SzIcon.vue";
-import SzScramble from "./SzScramble.vue";
 import type { Option } from "../types";
 import { normaliseOptions } from "../utils";
 
@@ -76,7 +75,7 @@ function onKeydown(event: KeyboardEvent) {
       @click="pick(index)"
     >
       <SzIcon v-if="item.icon" :name="item.icon" />
-      <SzScramble :text="item.label" />
+      {{ item.label }}
     </button>
   </div>
 </template>

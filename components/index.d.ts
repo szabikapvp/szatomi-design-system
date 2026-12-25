@@ -19,7 +19,7 @@ export interface AsciiFieldProps {
   clear?: number;        // 0 to 1: leaves an empty ellipse in the middle for content
 }
 
-/** Text that passes through ASCII symbols. Buttons, tabs, menus and nav links use it already. */
+/** Text that passes through ASCII symbols. Button uses it already. Never use it in a list. */
 export interface ScrambleProps {
   text: string | number;
   on?: "hover" | "change"; // "hover" (default) plays with the button or link around it; "change" plays when the text changes

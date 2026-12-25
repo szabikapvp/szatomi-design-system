@@ -3,7 +3,6 @@
   section links and, in the #actions slot, buttons such as SzThemeToggle.
 -->
 <script setup lang="ts">
-import SzScramble from "./SzScramble.vue";
 import type { NavLink } from "../types";
 
 withDefaults(
@@ -34,7 +33,7 @@ withDefaults(
         :href="link.href ?? '#'"
         :aria-current="link.active ? 'page' : undefined"
       >
-        <SzScramble :text="link.label" />
+        {{ link.label }}
       </a>
     </div>
     <div v-if="$slots.actions" class="sz-nav-actions">

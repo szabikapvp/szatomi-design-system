@@ -24,8 +24,8 @@ import "szatomi-vue"; // styles: Remix Icon, tokens.css with the fonts, base.css
 import { SzButton, SzTable } from "szatomi-vue";
 ```
 
-Set the theme with `data-theme="dark"` or `"light"` on `<html>`, or call `setTheme("light")`.
-Dark is the default.
+The theme follows the device. To fix it, set `data-theme="dark"` or `"light"` on `<html>`, or call
+`setTheme("light")`.
 
 ## Try it
 
@@ -42,8 +42,8 @@ npm run format     # Prettier, with the settings in .prettierrc.json
 | ------------------------ | --------------------------------------------------------------------------------- |
 | `src/index.ts`           | Imports the styles, exports every component, the types and `setTheme`             |
 | `src/types.ts`           | Shared prop types: options, table columns, menu items, tabs…                      |
-| `src/utils.ts`           | `normaliseOptions`, `setTheme`, `getTheme`, the focusable-element selector        |
-| `src/styles/tokens.css`  | Every design token as a CSS variable, plus the Space Grotesk and Space Mono fonts |
+| `src/utils.ts`           | `normaliseOptions`, `setTheme`, `getTheme`, the dot and ASCII drawing, the focusable-element selector        |
+| `src/styles/tokens.css`  | Every design token as a CSS variable, plus the Geist and Geist Mono fonts |
 | `src/styles/base.css`    | Page basics, layout helpers, and the styles shared by fields and by choices       |
 | `src/components/Sz*.vue` | One component per file                                                            |
 
@@ -72,12 +72,12 @@ The components look and behave like the `window.Szatomi` React bundle, with Vue 
 | Data                 | `SzList`, `SzListRow`, `SzTable`, `SzKeyValue`, `SzAccordion`, `SzTag`, `SzName`          |
 | Layout and overlays  | `SzPanel`, `SzModal`, `SzTooltip`                                                         |
 | Status and feedback  | `SzStatusLine`, `SzToastRegion`, `SzProgress`, `SzSpinner`, `SzEmptyState`                |
-| Foundations          | `SzIcon`, `SzThemeToggle`                                                                 |
+| Foundations          | `SzIcon`, `SzGlyph`, `SzAsciiField`, `SzScramble`, `SzThemeToggle`                                                                 |
 
-The rules behind them (fills not borders, 2:1 padding, Bold for everything clickable, no
-uppercase, no shadows, no motion beyond the spinner) are in the design system's README.
+The rules behind them (fills before borders, 2:1 padding, nested corners, filled icons, circles only as
+centrepieces, no shadows or gradients) are in the design system's [README](../README.md).
 
 ## Keeping it in step
 
-These files were generated from the design system's `bundle.css` and hand-written to match
+`src/styles/tokens.css` is written by `build-tokens.mjs` in the folder above. The components are hand-written to match
 `bundle.js`. When a component changes in the design system, change it here too.

@@ -12,10 +12,10 @@
       var s = React.useState('h1'), sel = s[0], set = s[1];
       return h(S.Panel, { title: 'Hosts', flush: true }, h(S.Table, {
         columns: [
-          { key: 'name', label: 'Name', mono: true, sortable: true },
-          { key: 'ip', label: 'Address', mono: true },
+          { key: 'name', label: 'Name', sortable: true },
+          { key: 'ip', label: 'Address' },
           { key: 'status', label: 'Status', render: function (v) { return h(S.Tag, { tone: v === 'online' ? 'ok' : v === 'stale' ? 'warn' : 'accent' }, v); } },
-          { key: 'up', label: 'Uptime', mono: true, align: 'right', sortable: true, sortValue: function (r) { return r.days; } }],
+          { key: 'up', label: 'Uptime', align: 'right', sortable: true, sortValue: function (r) { return r.days; } }],
         rows: [
           { id: 'h1', name: 'homelab-01', ip: '192.168.1.20', status: 'online', up: '14 d', days: 14 },
           { id: 'h2', name: 'nas', ip: '192.168.1.30', status: 'online', up: '61 d', days: 61 },

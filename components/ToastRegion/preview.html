@@ -13,7 +13,7 @@
       function drop(id) { set(list.filter(function (x) { return x !== id; })); }
       return h(S.ToastRegion, null,
         list.indexOf(1) >= 0 ? h(S.StatusLine, { key: 1, tone: 'ok', onDismiss: function () { drop(1); } }, 'Saved ', h(S.Name, null, 'groceries.md'), '.') : null,
-        list.indexOf(2) >= 0 ? h(S.StatusLine, { key: 2, tone: 'error', onDismiss: function () { drop(2); } }, 'Could not reach ', h(S.Name, null, 'nas'), '.') : null);
+        list.indexOf(2) >= 0 ? h(S.StatusLine, { key: 2, tone: 'error', onDismiss: function () { drop(2); } }, 'Couldn’t reach ', h(S.Name, null, 'nas'), '.') : null);
     }
     return h(Demo);
   })());

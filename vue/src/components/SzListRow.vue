@@ -1,5 +1,5 @@
 <!--
-  SzListRow — one line of an SzList: a lead column, a bold mono title, muted metadata
+  SzListRow — one line of an SzList: a lead column, a title, muted metadata
   and trailing content (#trailing slot or the `trailing` prop).
 -->
 <script setup lang="ts">
@@ -8,13 +8,13 @@ import SzIcon from "./SzIcon.vue";
 defineProps<{
   title: string;
   meta?: string;
-  /** Shown in the lead column (a number or shortcut key). Replaced by › when selected. */
+  /** Shown in the lead column (a number or shortcut key). Replaced by an arrow when selected. */
   index?: number | string;
   /** Remix icon for the lead column instead of an index. */
   icon?: string;
   /** Plain trailing text, e.g. a size. Use the #trailing slot for a tag. */
   trailing?: string;
-  /** Destructive row: red text and a red hover. */
+  /** Destructive row: red text. */
   danger?: boolean;
   /** The current or keyboard-selected item. */
   selected?: boolean;
@@ -35,7 +35,7 @@ defineEmits<{ click: [event: MouseEvent] }>();
       @click="$emit('click', $event)"
     >
       <span class="sz-lrow-lead" aria-hidden="true">
-        <template v-if="selected">›</template>
+        <SzIcon v-if="selected" name="arrow-right-s" />
         <SzIcon v-else-if="icon" :name="icon" />
         <template v-else-if="index != null">{{ index }}</template>
       </span>
@@ -66,6 +66,9 @@ defineEmits<{ click: [event: MouseEvent] }>();
   width: 100%;
   text-align: left;
   font: inherit;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
 }
 .sz-lrow:hover {
   background: var(--surface-hover);
@@ -74,9 +77,9 @@ defineEmits<{ click: [event: MouseEvent] }>();
   background: var(--surface-active);
 }
 .sz-lrow-lead {
-  font: 400 13px/18px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
-  width: 2ch;
+  width: 20px;
   flex: none;
 }
 .sz-lrow-danger {
@@ -85,19 +88,12 @@ defineEmits<{ click: [event: MouseEvent] }>();
 .sz-lrow-danger .sz-lrow-lead {
   color: var(--accent-text);
 }
-.sz-lrow-danger:hover {
-  background: var(--accent-subtle);
-}
-.sz-lrow-danger:active,
-.sz-lrow-danger[aria-current="true"] {
-  background: var(--accent-subtle-active);
-}
 .sz-lrow-lead .sz-icon {
-  font-size: 16px;
+  font-size: 18px;
 }
 .sz-lrow[aria-current="true"] .sz-lrow-lead {
-  color: var(--accent-text);
-  font-weight: 700;
+  color: var(--text);
+  font-weight: 400;
 }
 .sz-lrow-main {
   flex: 1;
@@ -106,13 +102,13 @@ defineEmits<{ click: [event: MouseEvent] }>();
   flex-direction: column;
 }
 .sz-lrow-title {
-  font: 700 15px/22px var(--font-mono);
+  font: 400 14px/20px var(--font-sans);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .sz-lrow-meta {
-  font: 400 13px/18px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -123,8 +119,9 @@ defineEmits<{ click: [event: MouseEvent] }>();
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font: 400 13px/18px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 @media (max-width: 599px) {
   .sz-lrow {

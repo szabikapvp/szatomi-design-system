@@ -1,12 +1,13 @@
 <!--
   SzTabs — switches between views of the same thing. The current tab is filled
-  with `surface-active`. Arrow keys, Home and End move and select.
+  with `inverse`. Arrow keys, Home and End move and select.
   Panels: a slot named after each tab's value (#overview, #logs…), or the default
   slot, which receives { tab } for the current one.
 -->
 <script setup lang="ts">
 import { computed, ref, useId, useSlots } from "vue";
 import SzIcon from "./SzIcon.vue";
+import SzScramble from "./SzScramble.vue";
 import type { TabItem } from "../types";
 
 const props = defineProps<{
@@ -72,9 +73,11 @@ function onKeydown(event: KeyboardEvent) {
         :disabled="tab.disabled"
         @click="select(index)"
       >
-        <SzIcon v-if="tab.icon" :name="tab.icon" :fill="index === currentIndex" />
-        {{ tab.label }}
-        <span v-if="tab.count != null" class="sz-tab-count">{{ tab.count }}</span>
+        <SzIcon v-if="tab.icon" :name="tab.icon" />
+        <SzScramble :text="tab.label" />
+        <span v-if="tab.count != null" class="sz-tab-count"
+          ><SzScramble :text="tab.count" on="change"
+        /></span>
       </button>
     </div>
 
@@ -111,17 +114,20 @@ function onKeydown(event: KeyboardEvent) {
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--muted);
-  font: 700 14px/20px var(--font-sans);
+  font: 500 14px/20px var(--font-sans);
   cursor: pointer;
   white-space: nowrap;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
 }
 .sz-tab:hover {
-  background: var(--surface-hover);
+  background: var(--control);
   color: var(--text);
 }
 .sz-tab[aria-selected="true"] {
-  background: var(--surface-active);
-  color: var(--text);
+  background: var(--inverse);
+  color: var(--on-inverse);
 }
 .sz-tab:disabled {
   color: var(--faint);
@@ -129,11 +135,12 @@ function onKeydown(event: KeyboardEvent) {
   cursor: not-allowed;
 }
 .sz-tab .sz-icon {
-  font-size: 16px;
+  font-size: 18px;
 }
 .sz-tab-count {
-  font: 400 13px/18px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .sz-tabpanel {
   padding-top: var(--space-4);
@@ -155,12 +162,12 @@ function onKeydown(event: KeyboardEvent) {
 .sz-table-caption {
   caption-side: top;
   text-align: left;
-  font: 700 12px/16px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
   padding: 0 var(--pad-x-md) var(--space-2);
 }
 .sz-table th {
-  font: 700 12px/16px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
   text-align: left;
   vertical-align: bottom;
@@ -172,10 +179,16 @@ function onKeydown(event: KeyboardEvent) {
   border-top: var(--border-1) solid var(--border);
   vertical-align: middle;
 }
+.sz-table tbody tr:first-child td {
+  border-top-color: transparent;
+}
 .sz-table-dense td {
   padding: var(--pad-y-xs) var(--pad-x-xs);
 }
 .sz-table-dense th {
   padding: var(--pad-y-xs) var(--pad-x-xs);
+}
+.sz-tab:has(> .sz-icon) {
+  padding-left: var(--pad-icon-sm);
 }
 </style>

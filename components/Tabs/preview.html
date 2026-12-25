@@ -9,7 +9,7 @@
   var S = window.Szatomi, h = React.createElement;
   ReactDOM.createRoot(document.getElementById('root')).render(h(S.Tabs, { label: 'Host', tabs: [
       { value: 'overview', label: 'Overview', content: h('div', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Up for 14 days. 3 services running.') },
-      { value: 'logs', label: 'Logs', count: 128, content: h('div', { className: 'mono-sm' }, '03:00:02 backup finished in 41s') },
+      { value: 'logs', label: 'Logs', count: 128, content: h('div', { className: 'body-sm' }, '03:00:02 backup finished in 41s') },
       { value: 'settings', label: 'Settings', content: h('div', { className: 'body-sm' }, 'Nothing to configure yet.') },
       { value: 'danger', label: 'Remove', disabled: true }] }));
 </script>

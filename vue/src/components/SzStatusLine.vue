@@ -1,6 +1,6 @@
 <!--
-  SzStatusLine — reports the result of an action in one terminal-style line.
-  The message takes the tone's colour: ok green, info default text, warn amber, error red.
+  SzStatusLine — reports the result of an action in one line.
+  It sits on the flat `float` fill. Only the error tone changes colour, to red text.
   Slots: default (the message; wrap names in SzName) and #action (a small button such as Retry).
 -->
 <script setup lang="ts">
@@ -42,27 +42,18 @@ defineEmits<{ dismiss: [] }>();
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--pad-y-md) var(--pad-x-md);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  font: 400 15px/22px var(--font-mono);
+  padding: 14px 20px;
+  border-radius: var(--radius-float);
+  background: var(--float);
+  font: 400 14px/20px var(--font-sans);
   color: var(--text);
 }
 .sz-status-msg {
   flex: 1;
   min-width: 0;
 }
-.sz-status-ok {
-  background: var(--ok-subtle);
-  color: var(--ok);
-}
-.sz-status-warn {
-  background: var(--warn-subtle);
-  color: var(--warn);
-}
 .sz-status-error {
-  background: var(--accent-subtle);
-  color: var(--accent-text);
+  color: var(--accent-text-strong);
 }
 .sz-status-x {
   display: inline-flex;
@@ -71,23 +62,27 @@ defineEmits<{ dismiss: [] }>();
   color: var(--muted);
   font-size: 18px;
   cursor: pointer;
-  padding: var(--pad-y-xs) var(--pad-x-xs);
-  border-radius: var(--radius-sm);
+  padding: 9px;
+  border-radius: calc(var(--radius-float) - var(--space-2));
+  transition:
+    background-color var(--motion),
+    color var(--motion);
 }
 .sz-status-x:hover {
   color: var(--text);
-  background: var(--surface-hover);
+  background: var(--float-hover);
 }
-.sz-status-error .sz-status-x:hover {
-  background: var(--accent-subtle-active);
+.sz-status .sz-btn {
+  background: var(--float-hover);
+  color: var(--text);
+  min-height: var(--control-md);
+  border-radius: calc(var(--radius-float) - var(--space-2));
 }
-.sz-status-ok .sz-status-x:hover {
-  background: var(--ok-subtle-active);
-}
-.sz-status-warn .sz-status-x:hover {
-  background: var(--warn-subtle-active);
+.sz-status .sz-btn:hover {
+  background: var(--float-active);
 }
 .sz-status:has(> .sz-btn:last-child, > .sz-status-x:last-child) {
-  padding-right: var(--pad-y-md);
+  padding: var(--pad-y-md) var(--pad-y-md) var(--pad-y-md) 20px;
+  min-height: 52px;
 }
 </style>

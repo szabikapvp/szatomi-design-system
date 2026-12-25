@@ -1,5 +1,5 @@
 <!--
-  SzAccordion — headings that open secondary detail in place. Opening is instant.
+  SzAccordion — headings that open secondary detail in place. 
   One section at a time unless `multiple`. Rich content: a slot named after each item's value.
   v-model holds the list of open values.
 -->
@@ -68,7 +68,7 @@ function toggle(value: string) {
 .sz-acc {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0;
 }
 .sz-acc-h {
   margin: 0;
@@ -78,20 +78,23 @@ function toggle(value: string) {
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  padding: var(--pad-y-md) var(--pad-x-md);
+  padding: var(--pad-y-md) var(--pad-x-md) var(--pad-y-md) var(--pad-icon-md);
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--text);
-  font: 700 14px/20px var(--font-sans);
+  font: 400 14px/20px var(--font-sans);
   text-align: left;
   cursor: pointer;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
 }
 .sz-acc-btn:hover {
-  background: var(--surface-hover);
+  background: var(--control);
 }
 .sz-acc-btn:active {
-  background: var(--surface-active);
+  background: var(--control-hover);
 }
 .sz-acc-chev {
   font-size: 18px;
@@ -102,12 +105,22 @@ function toggle(value: string) {
   min-width: 0;
 }
 .sz-acc-meta {
-  font: 400 13px/18px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
 }
 .sz-acc-panel {
-  padding: 0 var(--pad-x-md) var(--pad-y-md) calc(var(--pad-x-md) + 18px + var(--space-2));
+  padding: var(--space-1) var(--pad-x-md) var(--space-3)
+    calc(var(--pad-icon-md) + 18px + var(--space-2));
   font: 400 14px/20px var(--font-sans);
-  color: var(--text);
+  color: var(--muted);
+  animation: sz-fade var(--motion);
+}
+.sz-acc-item {
+  border-top: var(--border-1) solid var(--border);
+}
+.sz-acc-item:first-child,
+.sz-acc-item:has(.sz-acc-btn:hover),
+.sz-acc-item:has(.sz-acc-btn:hover) + .sz-acc-item {
+  border-top-color: transparent;
 }
 </style>

@@ -11,7 +11,7 @@ defineOptions({ inheritAttrs: false });
 const checked = defineModel<boolean>({ default: false });
 
 const props = defineProps<{
-  /** Bold, because clicking it toggles the box. */
+  /** Clicking it toggles the box. */
   label?: string;
   hint?: string;
   indeterminate?: boolean;

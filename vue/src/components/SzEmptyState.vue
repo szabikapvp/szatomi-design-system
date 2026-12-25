@@ -3,14 +3,16 @@
   Slots: default (one muted line of explanation) and #action (usually one primary button).
 -->
 <script setup lang="ts">
-import SzIcon from "./SzIcon.vue";
+import SzAsciiField from "./SzAsciiField.vue";
+import SzGlyph from "./SzGlyph.vue";
 
 withDefaults(defineProps<{ title?: string; icon?: string }>(), { icon: "inbox" });
 </script>
 
 <template>
   <div class="sz-empty">
-    <SzIcon :name="icon" class="sz-empty-icon" />
+    <SzAsciiField :clear="0.8" />
+    <SzGlyph :name="icon" :size="96" class="sz-empty-icon" />
     <div v-if="title" class="sz-empty-title">{{ title }}</div>
     <div v-if="$slots.default" class="sz-empty-text"><slot /></div>
     <div v-if="$slots.action" class="sz-empty-action"><slot name="action" /></div>
@@ -26,15 +28,17 @@ withDefaults(defineProps<{ title?: string; icon?: string }>(), { icon: "inbox" }
   text-align: center;
   gap: var(--space-2);
   padding: var(--space-7) var(--space-4);
+  position: relative;
+  overflow: hidden;
 }
 .sz-empty-icon {
-  font-size: 32px;
-  color: var(--muted);
+  color: var(--text);
   margin-bottom: var(--space-2);
 }
 .sz-empty-title {
-  font: 600 18px/24px var(--font-sans);
+  font: 500 18px/24px var(--font-sans);
   color: var(--text);
+  letter-spacing: -0.01em;
 }
 .sz-empty-text {
   font: 400 14px/20px var(--font-sans);
@@ -47,5 +51,8 @@ withDefaults(defineProps<{ title?: string; icon?: string }>(), { icon: "inbox" }
   gap: var(--space-2);
   flex-wrap: wrap;
   justify-content: center;
+}
+.sz-empty > :not(.sz-ascii) {
+  position: relative;
 }
 </style>

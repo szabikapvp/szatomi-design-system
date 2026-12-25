@@ -1,12 +1,13 @@
 <!--
   SzMenu — a button that opens a short list of actions. The list floats over other
-  content, so it gets the one deliberate line: a 1px `border-strong` edge, no shadow.
+  content, so it uses the flat `float` fill: no border, no shadow.
   Enter, Space or ↓ opens it; arrows, Home and End move; Esc closes and refocuses the button.
 -->
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, ref, useTemplateRef, watch } from "vue";
 import SzButton from "./SzButton.vue";
 import SzIcon from "./SzIcon.vue";
+import SzScramble from "./SzScramble.vue";
 import type { MenuItem, MenuSeparator } from "../types";
 
 const props = withDefaults(
@@ -159,7 +160,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocumentPointe
           @click="choose(item)"
         >
           <SzIcon v-if="item.icon" :name="item.icon" />
-          <span class="sz-menu-label">{{ item.label }}</span>
+          <span class="sz-menu-label"><SzScramble :text="item.label" /></span>
           <span v-if="item.kbd" class="sz-kbd">{{ item.kbd }}</span>
         </button>
       </template>
@@ -168,7 +169,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocumentPointe
 </template>
 
 <style>
-/* Menu: a floating list with a 1px border-strong edge */
+/* Menu: a floating list on the flat float fill, no border, no shadow */
 .sz-menu-wrap {
   position: relative;
   display: inline-flex;
@@ -183,10 +184,11 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocumentPointe
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: var(--space-1);
-  border-radius: var(--radius-md);
-  background: var(--control);
-  border: var(--border-1) solid var(--border-strong);
+  padding: 6px;
+  border-radius: var(--radius-float);
+  background: var(--float);
+  color: var(--text);
+  animation: sz-drop var(--motion);
 }
 .sz-menu-end {
   left: auto;
@@ -197,29 +199,32 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocumentPointe
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  padding: var(--pad-y-sm) var(--pad-x-sm);
+  padding: var(--pad-y-md) var(--pad-x-sm);
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--text);
-  font: 700 14px/20px var(--font-sans);
+  font: 400 14px/20px var(--font-sans);
   text-align: left;
   cursor: pointer;
   white-space: nowrap;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
 }
 .sz-menu-item:hover,
 .sz-menu-item:focus {
-  background: var(--control-hover);
+  background: var(--float-hover);
 }
 .sz-menu-item:focus-visible {
   outline-offset: -2px;
 }
 .sz-menu-item:active {
-  background: var(--control-active);
+  background: var(--float-active);
 }
 .sz-menu-item .sz-icon {
-  font-size: 16px;
-  color: var(--muted);
+  font-size: 18px;
+  color: inherit;
 }
 .sz-menu-label {
   flex: 1;
@@ -228,30 +233,29 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocumentPointe
   text-overflow: ellipsis;
 }
 .sz-menu-item .sz-kbd {
-  color: var(--muted);
+  color: inherit;
+  background: transparent;
+  padding: 0;
 }
 .sz-menu-danger,
 .sz-menu-danger .sz-icon {
-  color: var(--accent-text);
+  color: var(--accent-text-strong);
 }
-.sz-menu-danger:hover,
-.sz-menu-danger:focus {
-  background: var(--accent-subtle);
-}
-.sz-menu-danger:active {
-  background: var(--accent-subtle-active);
+.sz-menu-danger:is(:hover, :focus),
+.sz-menu-danger:is(:hover, :focus) .sz-icon {
+  color: var(--accent-text-hover);
 }
 .sz-menu-item:disabled {
   color: var(--faint);
   background: transparent;
   cursor: not-allowed;
 }
-.sz-menu-item:disabled .sz-icon {
-  color: var(--faint);
-}
 .sz-menu-sep {
   height: var(--border-1);
-  margin: var(--space-1) calc(-1 * var(--space-1));
-  background: var(--border-strong);
+  margin: var(--space-1) var(--pad-x-sm);
+  background: var(--float-hover);
+}
+.sz-menu-item:has(> .sz-icon) {
+  padding-left: var(--pad-icon-md);
 }
 </style>

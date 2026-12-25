@@ -1,5 +1,5 @@
 <!--
-  SzIcon — a Remix Icon glyph (remixicon 4.9.1).
+  SzIcon — a Remix Icon glyph (remixicon 4.9.1), always filled.
   It inherits currentColor and the surrounding font size unless `size` is set.
 -->
 <script setup lang="ts">
@@ -8,8 +8,6 @@ import { computed } from "vue";
 const props = defineProps<{
   /** Remix name without the style suffix ("folder"), or a full "ri-…" class used as is. */
   name: string;
-  /** Use the -fill style (selected or current states). Default is -line. */
-  fill?: boolean;
   /** Pixel number or any CSS length. */
   size?: number | string;
   /** Accessible name. Leave it out for icons next to text. */
@@ -17,9 +15,9 @@ const props = defineProps<{
 }>();
 
 const iconClass = computed(() => {
-  if (props.name.startsWith("ri-")) return props.name;
-  if (/-(line|fill)$/.test(props.name)) return `ri-${props.name}`;
-  return `ri-${props.name}-${props.fill ? "fill" : "line"}`;
+  // A full "ri-…" name is kept, because some Remix icons have no filled version.
+  if (props.name.startsWith("ri-")) return props.name.replace(/-line$/, "-fill");
+  return `ri-${props.name.replace(/-(line|fill)$/, "")}-fill`;
 });
 
 const sizeStyle = computed(() => {

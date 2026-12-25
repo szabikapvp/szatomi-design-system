@@ -2,29 +2,46 @@ import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTML
 
 /** A Remix Icon glyph (remixicon@4.9.1), inheriting `currentColor`. */
 export interface IconProps {
-  name: string;          // Remix name without the style suffix, e.g. "folder", "terminal-box"; or a full "ri-…" class used as is, e.g. "ri-folder-fill" or "ri-list-unordered" (editor icons have no line/fill pair)
-  fill?: boolean;        // use the -fill style (selected / current states); default -line
+  name: string;          // Remix name without the style suffix, e.g. "folder", "terminal-box"; or a full "ri-…" class used as is, e.g. "ri-list-unordered" (editor icons have no filled version). Always drawn filled.
   size?: number | string;// px; default inherits font-size (16–20px in components)
   label?: string;        // accessible name; omit for decorative icons next to text
 }
 
+/** A large centrepiece icon drawn in square dots (18 x 18 grid). */
+export interface GlyphProps {
+  name: string;          // Remix name, e.g. "music-2"
+  size?: number;         // px; default 112, never below 72
+  label?: string;        // accessible name; omit when text beside it says the same
+}
+
+/** ASCII characters that fill a large empty area. The parent needs position: relative. */
+export interface AsciiFieldProps {
+  clear?: number;        // 0 to 1: leaves an empty ellipse in the middle for content
+}
+
+/** Text that passes through ASCII symbols. Buttons, tabs, menus and nav links use it already. */
+export interface ScrambleProps {
+  text: string | number;
+  on?: "hover" | "change"; // "hover" (default) plays with the button or link around it; "change" plays when the text changes
+}
+
 /** Actions. One `primary` per screen. */
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "ghost" | "danger"; // default "secondary"
+  variant?: "primary" | "secondary" | "ghost" | "danger" | "main"; // default "secondary"; "main" is the round red icon-only button, one per screen
   size?: "sm" | "md" | "lg";                                // 32 / 36 / 48px tall (padding 6/12, 8/16, 12/24); default "md"
-  kbd?: string;                                             // shortcut hint shown in mono, e.g. "⏎" or "⌘K"
+  kbd?: string;                                             // shortcut hint in a key box, e.g. "⏎" or "⌘K"
   icon?: string;                                            // Remix name before the label; alone = square icon button (give it aria-label)
   iconEnd?: string;                                         // Remix name after the label, e.g. "arrow-right"
   href?: string;                                            // renders an <a> styled as a button
   children?: ReactNode;
 }
 
-/** A labelled single-line text field, set in mono. */
+/** A labelled single-line text field. */
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "prefix"> {
   label?: string;
   hint?: string;      // muted helper line under the field
-  error?: string;     // replaces hint, fills the field accent-subtle, the message itself is set in accent-text
-  prefix?: string;    // fixed mono text before the value, e.g. "~/" or "https://"
+  error?: string;     // replaces hint, draws a 1px red line around the field and sets the message in accent-text
+  prefix?: string;    // fixed muted text before the value, e.g. "~/" or "https://"
 }
 
 /** The command line: a sigil, a mono input and filtered command hints. */
@@ -40,26 +57,26 @@ export interface PromptProps {
 
 /** A surface that groups related content, with an optional caption header. */
 export interface PanelProps {
-  title?: string;           // a sentence-case mono caption (never uppercase)
+  title?: string;           // a short sentence-case title
   actions?: ReactNode;      // small buttons on the right of the header
-  flush?: boolean;          // 4px body padding, for a List inside
+  flush?: boolean;          // 8px body padding, for a List inside
   children?: ReactNode;
 }
 
-/** A short mono label for status or category. */
+/** A short label for status or category. */
 export interface TagProps {
-  tone?: "neutral" | "accent" | "warn" | "ok";   // non-neutral tones get a dot
+  tone?: "neutral" | "accent" | "warn" | "ok";   // non-neutral tones get a small square mark
   dot?: boolean;
   children?: ReactNode;
 }
 
-/** One row in a List: an index or › marker, a title, mono metadata, trailing content. */
+/** One row in a List: an index or arrow, a title, metadata, trailing content. */
 export interface ListRowProps {
   title: ReactNode;
   meta?: ReactNode;
-  index?: number | string;   // shown in the lead column; replaced by › when selected
+  index?: number | string;   // shown in the lead column; replaced by an arrow when selected
   icon?: string;             // Remix name for the lead column instead of an index
-  danger?: boolean;          // destructive row: red text, accent-subtle hover, accent-subtle-active pressed
+  danger?: boolean;          // destructive row: red text
   trailing?: ReactNode;      // tags, sizes, a key hint
   selected?: boolean;        // current / keyboard-focused item
   href?: string;
@@ -76,7 +93,7 @@ export interface NavBarProps {
   actions?: ReactNode;                                   // right-hand buttons, e.g. the theme switch
 }
 
-/** A one-line, terminal-style result message. The message itself takes the tone's colour: ok green, info default text, warn amber, error red. */
+/** A one-line result message on the `float` fill. Only the error tone changes colour, to red text. */
 export interface StatusLineProps {
   tone?: "ok" | "info" | "warn" | "error";
   action?: ReactNode;
@@ -96,12 +113,12 @@ export interface ToggleProps {
   disabled?: boolean;
 }
 
-/** An entity name (hostname, file name, ID) set in bold mono, wherever it appears. */
+/** An entity name (hostname, file name, ID) set in Medium, wherever it appears. */
 export interface NameProps { children?: ReactNode }
 
 type Opt = string | { value: string; label: ReactNode; hint?: string; disabled?: boolean };
 
-/** Multi-line mono field; same states as Input. */
+/** Multi-line field; same states as Input. */
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
   hint?: string;
@@ -109,7 +126,7 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   rows?: number;            // default 4
 }
 
-/** Native select styled as a filled field; value in Space Mono Bold. */
+/** Native select styled as a filled field. */
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   options: Opt[];
   label?: string;
@@ -120,7 +137,7 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 
 /** A filled 20px box: control off, inverse with a check on. */
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
-  label?: ReactNode;        // Bold, clickable
+  label?: ReactNode;        // clickable
   hint?: string;
   indeterminate?: boolean;
 }
@@ -135,21 +152,21 @@ export interface RadioGroupProps {
   name?: string;
 }
 
-/** An on/off setting that applies immediately. 36 × 20 track, radius-sm. */
+/** An on/off setting that applies immediately. 44 × 26 track. */
 export interface SwitchProps {
   label?: ReactNode; hint?: string;
   checked?: boolean; defaultChecked?: boolean; onChange?: (on: boolean) => void;
   disabled?: boolean;
 }
 
-/** Views of one thing; current tab filled with surface-active. Arrow keys move. */
+/** Views of one thing; current tab on the inverse fill. Arrow keys move. */
 export interface TabsProps {
   tabs: { value: string; label: string; icon?: string; count?: number | string; content?: ReactNode; disabled?: boolean }[];
   value?: string; defaultValue?: string; onChange?: (value: string) => void;
   label?: string;           // accessible name of the tab list
 }
 
-/** A mono path: "szatomi / notes / groceries.md". The last item is the current page. */
+/** A path: "szatomi / notes / groceries.md". The last item is the current page. */
 export interface BreadcrumbsProps { items: { label: string; href?: string; onClick?: () => void }[]; label?: string }
 
 /** Page numbers with prev/next; collapses to "3 / 12" below 600px. */
@@ -159,7 +176,7 @@ export interface PaginationProps {
   siblings?: number;        // pages shown each side of the current one; default 1
 }
 
-/** A button that opens a floating action list (control fill, 1px border-strong edge). */
+/** A button that opens a floating action list (`float` fill, no border, no shadow). */
 export interface MenuProps {
   items: ({ label: string; icon?: string; kbd?: string; onSelect?: () => void; danger?: boolean; disabled?: boolean } | { separator: true })[];
   label?: string;           // text button; omit for a ghost "more" icon button
@@ -171,12 +188,12 @@ export interface MenuProps {
   "aria-label"?: string;
 }
 
-/** Records in rows; 1px border dividers between rows, caption-style headers. */
+/** Records in rows; 1px border dividers between rows, label-style headers. */
 export interface TableColumn<R = any> {
   key: string; label: ReactNode;
-  mono?: boolean; align?: "left" | "right" | "center"; width?: number | string;
+  mono?: boolean /* code only */; align?: "left" | "right" | "center"; width?: number | string;
   sortable?: boolean; sortValue?: (row: R) => any;
-  primary?: boolean;        // Bold; defaults to the first column when rows are clickable
+  primary?: boolean;        // defaults to the first column when rows are clickable
   render?: (value: any, row: R) => ReactNode;
 }
 export interface TableProps<R = any> {
@@ -192,7 +209,7 @@ export interface TableProps<R = any> {
 }
 
 /** Label/value pairs; two columns from 600px. */
-export interface KeyValueProps { items: { label: string; value: ReactNode; mono?: boolean }[] }
+export interface KeyValueProps { items: { label: string; value: ReactNode; mono?: boolean /* code only */ }[] }
 
 /** Headings that open secondary detail in place. */
 export interface AccordionProps {
@@ -213,20 +230,20 @@ export interface ModalProps {
   dismissable?: boolean;    // default true: scrim click and Esc close
 }
 
-/** A small inverse label for icon-only controls; instant, on hover and focus. */
+/** A small floating label for icon-only controls; on hover and focus. */
 export interface TooltipProps { content: ReactNode; side?: "top" | "bottom"; open?: boolean; children: ReactNode }
 
 /** Fixed corner stack for StatusLine toasts. */
 export interface ToastRegionProps { children?: ReactNode; inline?: boolean }
 
-/** A flat 8px bar with a label and a mono value. */
+/** A flat 6px bar with a label and a value. */
 export interface ProgressProps {
   value: number; max?: number;
   label?: string; valueText?: string; showValue?: boolean;
   tone?: "ok" | "error";
 }
 
-/** Terminal spinner (| / - \) with a mono label. Holds still with reduced motion. */
+/** A ring of square dots with a label. Holds still with reduced motion. */
 export interface SpinnerProps { label?: string }
 
 /** Centred message for an empty list or panel. */
@@ -235,10 +252,10 @@ export interface EmptyStateProps { title?: string; icon?: string; action?: React
 /** A single key, e.g. <Kbd>esc</Kbd>. */
 export interface KbdProps { children?: ReactNode }
 
-/** Code or output in Space Mono on a control fill, with a Copy button. */
+/** Code or output in Geist Mono on a control fill, with a Copy button. */
 export interface CodeBlockProps { code: string; title?: string; lang?: string; lineNumbers?: boolean; wrap?: boolean; copy?: boolean }
 
-/** Ghost icon button that flips between dark and light (ri-sun-line / ri-moon-line). */
+/** Ghost icon button that flips between dark and light (sun / moon). */
 export interface ThemeToggleProps { size?: "sm" | "md" | "lg" }
 
 /** Sets data-theme on <html> and remembers it. */

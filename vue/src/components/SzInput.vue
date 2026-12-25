@@ -1,5 +1,5 @@
 <!--
-  SzInput — a labelled single-line field, set in mono because what the user types is data.
+  SzInput — a labelled single-line field.
   Use v-model. Extra attributes (placeholder, type, autocomplete…) go to the <input>.
 -->
 <script setup lang="ts">
@@ -13,9 +13,9 @@ const props = defineProps<{
   label?: string;
   /** Muted helper line under the field. */
   hint?: string;
-  /** Replaces the hint, fills the field red and sets the message in red. */
+  /** Replaces the hint, draws a 1px red line around the field and sets the message in red. */
   error?: string;
-  /** Fixed mono text before the value, e.g. "~/" or "https://". */
+  /** Fixed muted text before the value, e.g. "~/" or "https://". */
   prefix?: string;
   id?: string;
   disabled?: boolean;

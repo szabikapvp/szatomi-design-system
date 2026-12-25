@@ -1,6 +1,6 @@
 <!--
-  SzTag — a short mono label for a state or category: one or two lowercase words.
-  Non-neutral tones carry a dot; the word always names the state.
+  SzTag — a short label for a state or category: one or two lowercase words.
+  Non-neutral tones carry a small square mark; the word always names the state.
 -->
 <script setup lang="ts">
 import { computed } from "vue";
@@ -8,7 +8,7 @@ import { computed } from "vue";
 const props = withDefaults(
   defineProps<{
     tone?: "neutral" | "ok" | "warn" | "accent";
-    /** Show the dot on a neutral tag too. */
+    /** Show the mark on a neutral tag too. */
     dot?: boolean;
   }>(),
   { tone: "neutral" },
@@ -29,31 +29,26 @@ const showDot = computed(() => props.dot || props.tone !== "neutral");
 .sz-tag {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  padding: var(--pad-y-xs) var(--pad-x-xs);
+  gap: 6px;
+  padding: 3px var(--pad-x-xs);
   border-radius: var(--radius-sm);
-  font: 400 13px/16px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   background: var(--control);
   color: var(--text);
   white-space: nowrap;
 }
 .sz-tag-accent {
-  background: var(--accent-subtle);
-  color: var(--accent-text);
-}
-.sz-tag-warn {
-  background: var(--warn-subtle);
-  color: var(--warn);
-}
-.sz-tag-ok {
-  background: var(--ok-subtle);
-  color: var(--ok);
+  color: var(--accent-text-strong);
 }
 .sz-dot {
   width: 8px;
   height: 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-mark);
   background: currentColor;
   flex: none;
+}
+/* Marks: solid for ok, hatched for warn, red for a failure */
+.sz-tag-warn .sz-dot {
+  background: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 3px);
 }
 </style>

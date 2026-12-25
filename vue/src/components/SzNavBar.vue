@@ -1,8 +1,9 @@
 <!--
-  SzNavBar — the 56px top bar of every szatomi tool: the wordmark, "/ tool" in mono,
+  SzNavBar — the 56px top bar of every szatomi tool: the wordmark, "/ tool",
   section links and, in the #actions slot, buttons such as SzThemeToggle.
 -->
 <script setup lang="ts">
+import SzScramble from "./SzScramble.vue";
 import type { NavLink } from "../types";
 
 withDefaults(
@@ -33,7 +34,7 @@ withDefaults(
         :href="link.href ?? '#'"
         :aria-current="link.active ? 'page' : undefined"
       >
-        {{ link.label }}
+        <SzScramble :text="link.label" />
       </a>
     </div>
     <div v-if="$slots.actions" class="sz-nav-actions">
@@ -69,13 +70,9 @@ withDefaults(
   height: 18px;
   width: auto;
   display: block;
-  filter: invert(1);
-}
-[data-theme="light"] .sz-logo {
-  filter: none;
 }
 .sz-nav-tool {
-  font: 400 15px/22px var(--font-mono);
+  font: 400 14px/20px var(--font-sans);
   color: var(--muted);
 }
 .sz-nav-tool::before {
@@ -90,20 +87,23 @@ withDefaults(
   scrollbar-width: none;
 }
 .sz-nav-link {
-  font: 700 14px/20px var(--font-sans);
+  font: 500 14px/20px var(--font-sans);
   color: var(--muted);
   text-decoration: none;
   padding: var(--pad-y-sm) var(--pad-x-sm);
   border-radius: var(--radius-md);
   white-space: nowrap;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
 }
 .sz-nav-link:hover {
-  background: var(--surface-hover);
+  background: var(--control);
   color: var(--text);
 }
 .sz-nav-link[aria-current="page"] {
-  color: var(--text);
-  background: var(--surface-active);
+  color: var(--on-inverse);
+  background: var(--inverse);
 }
 .sz-nav-actions {
   display: flex;
@@ -114,6 +114,14 @@ withDefaults(
 @media (max-width: 599px) {
   .sz-nav-tool {
     display: none;
+  }
+}
+[data-theme="dark"] .sz-logo {
+  filter: invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sz-logo {
+    filter: invert(1);
   }
 }
 </style>

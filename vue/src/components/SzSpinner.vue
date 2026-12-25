@@ -1,33 +1,17 @@
 <!--
-  SzSpinner — a terminal spinner: | / - \ stepped every 120 ms, never eased.
-  It holds still when the user prefers reduced motion. The only moving element in szatomi.
+  SzSpinner — a ring of square dots with one bright dot running round it, and a muted label.
+  It holds still when the user prefers reduced motion.
 -->
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue";
-
 defineProps<{
   /** e.g. "Connecting to homelab-01". Without one, screen readers hear "Loading". */
   label?: string;
 }>();
-
-const FRAMES = ["|", "/", "-", "\\"];
-const frame = ref(0);
-let timer: number | undefined;
-
-onMounted(() => {
-  const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  if (still) return;
-  timer = window.setInterval(() => {
-    frame.value = (frame.value + 1) % FRAMES.length;
-  }, 120);
-});
-
-onBeforeUnmount(() => window.clearInterval(timer));
 </script>
 
 <template>
   <span class="sz-spinner" role="status">
-    <span class="sz-spinner-glyph" aria-hidden="true">{{ FRAMES[frame] }}</span>
+    <span class="sz-spinner-dots" aria-hidden="true"><i v-for="dot in 9" :key="dot" /></span>
     <span v-if="label" class="sz-spinner-label">{{ label }}</span>
     <span v-else class="sz-sr">Loading</span>
   </span>
@@ -39,13 +23,54 @@ onBeforeUnmount(() => window.clearInterval(timer));
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font: 400 15px/22px var(--font-mono);
+  font: 400 14px/20px var(--font-sans);
   color: var(--muted);
 }
-.sz-spinner-glyph {
-  display: inline-block;
-  width: 1ch;
-  font-weight: 700;
+/* A ring of eight square dots with one bright dot running round it */
+.sz-spinner-dots {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  gap: 1px;
   color: var(--text);
+  flex: none;
+}
+.sz-spinner-dots i {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  opacity: 0.18;
+  animation: sz-dot 960ms linear infinite;
+}
+.sz-spinner-dots i:nth-child(5) {
+  visibility: hidden;
+}
+.sz-spinner-dots i:nth-child(2) {
+  animation-delay: 120ms;
+}
+.sz-spinner-dots i:nth-child(3) {
+  animation-delay: 240ms;
+}
+.sz-spinner-dots i:nth-child(6) {
+  animation-delay: 360ms;
+}
+.sz-spinner-dots i:nth-child(9) {
+  animation-delay: 480ms;
+}
+.sz-spinner-dots i:nth-child(8) {
+  animation-delay: 600ms;
+}
+.sz-spinner-dots i:nth-child(7) {
+  animation-delay: 720ms;
+}
+.sz-spinner-dots i:nth-child(4) {
+  animation-delay: 840ms;
+}
+@keyframes sz-dot {
+  0% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.18;
+  }
 }
 </style>

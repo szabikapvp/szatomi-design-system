@@ -29,7 +29,7 @@ defineProps<{ items: KeyValueItem[] }>();
   margin: 0;
 }
 .sz-kv-k {
-  font: 400 13px/22px var(--font-mono);
+  font: 400 13px/22px var(--font-sans);
   color: var(--muted);
 }
 .sz-kv-v {
@@ -40,7 +40,7 @@ defineProps<{ items: KeyValueItem[] }>();
   overflow-wrap: anywhere;
 }
 .sz-kv-mono {
-  font: 400 14px/22px var(--font-mono);
+  font: 400 13px/22px var(--font-mono);
 }
 @media (max-width: 599px) {
   .sz-kv {

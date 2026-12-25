@@ -156,6 +156,7 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-lg);
   background: var(--surface);
   outline: none;
+  animation: sz-drop var(--motion);
 }
 .sz-modal-sm {
   max-width: 360px;
@@ -171,16 +172,17 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
-  min-height: 52px;
+  padding: var(--space-3) var(--space-3) var(--space-2) var(--space-5);
+  min-height: 56px;
 }
 .sz-modal-title {
   margin: 0;
-  font: 600 18px/24px var(--font-sans);
+  font: 500 18px/24px var(--font-sans);
+  letter-spacing: -0.01em;
 }
 .sz-modal-body {
-  padding: 0 var(--space-4) var(--space-4);
-  font: 400 15px/22px var(--font-sans);
+  padding: 0 var(--space-5) var(--space-5);
+  font: 400 14px/20px var(--font-sans);
   color: var(--text);
 }
 .sz-modal-actions {
@@ -188,7 +190,7 @@ onBeforeUnmount(() => {
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: var(--space-2);
-  padding: 0 var(--space-4) var(--space-4);
+  padding: 0 var(--space-5) var(--space-5);
 }
 @media (max-width: 599px) {
   .sz-scrim {
@@ -202,5 +204,8 @@ onBeforeUnmount(() => {
     width: 100%;
     padding: var(--pad-y-lg) var(--pad-x-lg);
   }
+}
+.sz-modal-head .sz-btn {
+  border-radius: calc(var(--radius-lg) - var(--space-3));
 }
 </style>

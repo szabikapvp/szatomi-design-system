@@ -15,6 +15,9 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 
 import SzIcon from "./components/SzIcon.vue";
+import SzGlyph from "./components/SzGlyph.vue";
+import SzAsciiField from "./components/SzAsciiField.vue";
+import SzScramble from "./components/SzScramble.vue";
 import SzButton from "./components/SzButton.vue";
 import SzKbd from "./components/SzKbd.vue";
 import SzName from "./components/SzName.vue";
@@ -50,6 +53,9 @@ import SzModal from "./components/SzModal.vue";
 
 export {
   SzIcon,
+  SzGlyph,
+  SzAsciiField,
+  SzScramble,
   SzButton,
   SzKbd,
   SzName,
@@ -89,6 +95,9 @@ export { setTheme, getTheme } from "./utils";
 
 const components = {
   SzIcon,
+  SzGlyph,
+  SzAsciiField,
+  SzScramble,
   SzButton,
   SzKbd,
   SzName,

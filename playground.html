@@ -1,26 +1,27 @@
 <!doctype html>
-<html data-theme="dark">
+<html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>szatomi playground</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components/bundle.css">
 <style>
-  /* local copy of Space Grotesk (tokens.css points at the design system's online copy) */
-  @font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype"); font-weight: 300 700; }
   body { padding: 0 0 64px; }
   .pg-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: var(--surface); }
   .pg-sec { padding: 24px; }
-  .pg-sec > h2 { margin: 0 0 12px; font: var(--text-caption); color: var(--muted); }
+  .pg-sec > h2 { margin: 0 0 12px; font: var(--text-body-sm); color: var(--muted); }
   .pg-nav { margin: 0 -24px; }
   .pg-sec { min-height: 80px; }
-   .cell{display:flex;flex-direction:column;align-items:center;gap:6px;width:88px} .cell span{font:400 11px/14px var(--font-mono);color:var(--muted)}
+   .cell{display:flex;flex-direction:column;align-items:center;gap:6px;width:88px} .cell span{font:400 12px/16px var(--font-sans);color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="pg-bar"><span class="h3">szatomi playground</span><span id="theme"></span></div>
 <section class="pg-sec"><h2>Button</h2><div id="root-Button"></div></section>
 <section class="pg-sec"><h2>Icon</h2><div id="root-Icon"></div></section>
+<section class="pg-sec"><h2>Glyph</h2><div id="root-Glyph"></div></section>
+<section class="pg-sec"><h2>AsciiField</h2><div id="root-AsciiField"></div></section>
+<section class="pg-sec"><h2>Scramble</h2><div id="root-Scramble"></div></section>
 <section class="pg-sec"><h2>Kbd</h2><div id="root-Kbd"></div></section>
 <section class="pg-sec"><h2>Prompt</h2><div id="root-Prompt"></div></section>
 <section class="pg-sec"><h2>CodeBlock</h2><div id="root-CodeBlock"></div></section>
@@ -72,7 +73,8 @@
       h(S.Button, { size: 'sm', icon: 'add' }, 'Small'),
       h(S.Button, { variant: 'primary', size: 'lg', iconEnd: 'arrow-right' }, 'Large primary'),
       h(S.Button, { icon: 'settings-3', 'aria-label': 'Settings' }),
-      h(S.Button, { variant: 'ghost', icon: 'more-2', 'aria-label': 'More' })),
+      h(S.Button, { variant: 'ghost', icon: 'more-2', 'aria-label': 'More' }),
+      h(S.Button, { variant: 'main', icon: 'arrow-up', 'aria-label': 'Back up now' })),
     h('div', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Links read ', h('a', { className: 'sz-link', href: '#' }, 'like this'), ' and turn darker while pressed.')));
 
   })();
@@ -87,9 +89,24 @@
       return h('div', { key: n, className: 'cell' }, h(S.Icon, { name: n, size: 20 }), h('span', null, n));
     })),
     h('div', { className: 'sz-row' },
-      h(S.Icon, { name: 'star', size: 20 }), h(S.Icon, { name: 'star', fill: true, size: 20, label: 'Pinned' }),
-      h('span', { className: 'mono-sm', style: { color: 'var(--muted)' } }, '-line by default · -fill for the current / selected state'))));
+      h(S.Icon, { name: 'star', size: 18, label: 'Pinned' }),
+      h('span', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Always filled, 18px beside normal text'))));
 
+  })();
+
+  /* ---- Glyph (from components/Glyph/preview.html) ---- */
+  (function () {
+  ReactDOM.createRoot(document.getElementById('root-Glyph')).render(h('div', { className: 'sz-row', style: { gap: 32 } }, ['music-2', 'moon', 'home-5', 'cloud', 'notification-3', 'terminal-box'].map(function (n) { return h(S.Glyph, { key: n, name: n, size: 96 }); })));
+  })();
+
+  /* ---- AsciiField (from components/AsciiField/preview.html) ---- */
+  (function () {
+  ReactDOM.createRoot(document.getElementById('root-AsciiField')).render(h('div', { style: { position: 'relative', height: 216, borderRadius: 'var(--radius-lg)', overflow: 'hidden', background: 'var(--surface)' } }, h(S.AsciiField)));
+  })();
+
+  /* ---- Scramble (from components/Scramble/preview.html) ---- */
+  (function () {
+  ReactDOM.createRoot(document.getElementById('root-Scramble')).render(h('div', { className: 'sz-row' }, h(S.Button, { variant: 'primary' }, 'Hover me'), h(function () { var s = React.useState(12); return h(S.Button, { onClick: function () { s[1](s[0] + 1); } }, ['Count: ', h(S.Scramble, { key: 'n', text: s[0], on: 'change' })]); })));
   })();
 
   /* ---- Kbd (from components/Kbd/preview.html) ---- */
@@ -203,7 +220,7 @@
   
   
   function DemoNavBar() {
-    return h(S.NavBar, { logoSrc: '/_blob/a15daceb2e9059bb9c6eb26752535edd', tool: 'notes',
+    return h(S.NavBar, { logoSrc: 'assets/Logos/szatomi-logo.png', tool: 'notes',
       links: [{ label: 'All', active: true }, { label: 'Pinned' }, { label: 'Archive' }],
       actions: [h(S.Button, { key: 's', size: 'sm', variant: 'ghost', icon: 'search', 'aria-label': 'Search', title: 'Search' }), h(S.ThemeToggle, { key: 't' })] });
   }
@@ -217,7 +234,7 @@
   
   ReactDOM.createRoot(document.getElementById('root-Tabs')).render(h(S.Tabs, { label: 'Host', tabs: [
       { value: 'overview', label: 'Overview', content: h('div', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Up for 14 days. 3 services running.') },
-      { value: 'logs', label: 'Logs', count: 128, content: h('div', { className: 'mono-sm' }, '03:00:02 backup finished in 41s') },
+      { value: 'logs', label: 'Logs', count: 128, content: h('div', { className: 'body-sm' }, '03:00:02 backup finished in 41s') },
       { value: 'settings', label: 'Settings', content: h('div', { className: 'body-sm' }, 'Nothing to configure yet.') },
       { value: 'danger', label: 'Remove', disabled: true }] }));
 
@@ -265,7 +282,7 @@
   ReactDOM.createRoot(document.getElementById('root-Panel')).render(h('div', { style: { maxWidth: 480 } },
     h(S.Panel, { title: 'Server', actions: h(S.Button, { size: 'sm', variant: 'ghost' }, 'Edit') },
       h('div', { className: 'sz-stack' },
-        h('div', { className: 'mono' }, h(S.Name, null, 'homelab-01'), ' · 192.168.1.20'),
+        h('div', { className: 'body-sm' }, h(S.Name, null, 'homelab-01'), ' · 192.168.1.20'),
         h('div', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Up for 14 days. Last backup ran at 03:00.'),
         h('div', { className: 'sz-row' }, h(S.Tag, { tone: 'ok' }, 'online'), h(S.Tag, null, 'debian 13'))))));
 
@@ -278,7 +295,7 @@
   ReactDOM.createRoot(document.getElementById('root-Name')).render(h('div', { className: 'sz-stack' },
     h('div', { className: 'mono' }, 'ssh ', h(S.Name, null, 'homelab-01'), ' --path ~/notes'),
     h('div', { className: 'body' }, 'Open ', h(S.Name, null, 'groceries.md'), ' or create a new note.'),
-    h('div', { className: 'mono-sm', style: { color: 'var(--muted)' } }, h(S.Name, null, 'ideas.md'), ' · edited 12 Oct · 4.8 KB')));
+    h('div', { className: 'label', style: { color: 'var(--muted)' } }, h(S.Name, null, 'ideas.md'), ' · edited 12 Oct · 4.8 KB')));
 
   })();
 
@@ -320,10 +337,10 @@
       var s = React.useState('h1'), sel = s[0], set = s[1];
       return h(S.Panel, { title: 'Hosts', flush: true }, h(S.Table, {
         columns: [
-          { key: 'name', label: 'Name', mono: true, sortable: true },
-          { key: 'ip', label: 'Address', mono: true },
+          { key: 'name', label: 'Name', sortable: true },
+          { key: 'ip', label: 'Address' },
           { key: 'status', label: 'Status', render: function (v) { return h(S.Tag, { tone: v === 'online' ? 'ok' : v === 'stale' ? 'warn' : 'accent' }, v); } },
-          { key: 'up', label: 'Uptime', mono: true, align: 'right', sortable: true, sortValue: function (r) { return r.days; } }],
+          { key: 'up', label: 'Uptime', align: 'right', sortable: true, sortValue: function (r) { return r.days; } }],
         rows: [
           { id: 'h1', name: 'homelab-01', ip: '192.168.1.20', status: 'online', up: '14 d', days: 14 },
           { id: 'h2', name: 'nas', ip: '192.168.1.30', status: 'online', up: '61 d', days: 61 },
@@ -341,10 +358,10 @@
   
   
   ReactDOM.createRoot(document.getElementById('root-KeyValue')).render(h('div', { style: { maxWidth: 480 } }, h(S.Panel, { title: 'homelab-01' }, h(S.KeyValue, { items: [
-      { label: 'Address', value: '192.168.1.20', mono: true },
+      { label: 'Address', value: '192.168.1.20' },
       { label: 'System', value: 'Debian 13, kernel 6.12' },
       { label: 'Status', value: h(S.Tag, { tone: 'ok' }, 'online') },
-      { label: 'Last backup', value: 'today at 03:00 · 41 s', mono: true }] }))));
+      { label: 'Last backup', value: 'today at 03:00 · 41 s' }] }))));
 
   })();
 
@@ -367,7 +384,7 @@
     h(S.StatusLine, { tone: 'ok', onDismiss: function () {} }, 'Saved 3 files to ', h(S.Name, null, 'groceries.md'), '.'),
     h(S.StatusLine, { tone: 'info' }, 'Syncing… 12 of 40'),
     h(S.StatusLine, { tone: 'warn' }, 'Backup is 3 days old.'),
-    h(S.StatusLine, { tone: 'error', action: h(S.Button, { size: 'sm' }, 'Retry') }, 'Could not reach ', h(S.Name, null, 'homelab-01'), '.')));
+    h(S.StatusLine, { tone: 'error', action: h(S.Button, { size: 'sm' }, 'Retry') }, 'Couldn’t reach ', h(S.Name, null, 'homelab-01'), '.')));
 
   })();
 
@@ -396,8 +413,8 @@
   (function () {
   
   
-  ReactDOM.createRoot(document.getElementById('root-EmptyState')).render(h('div', { style: { maxWidth: 480 } }, h(S.Panel, null, h(S.EmptyState, { icon: 'file-text', title: 'No notes yet.',
-    action: h(S.Button, { variant: 'primary', icon: 'add', kbd: 'n' }, 'New note') }, 'Type new in the prompt or press the button.'))));
+  ReactDOM.createRoot(document.getElementById('root-EmptyState')).render(h('div', { style: { maxWidth: 480 } }, h(S.Panel, null, h(S.EmptyState, { icon: 'file-text', title: 'No notes yet',
+    action: h(S.Button, { variant: 'primary', icon: 'add', kbd: 'n' }, 'New note') }, 'Write your first one and it will show up here.'))));
 
   })();
 
@@ -439,7 +456,7 @@
       function drop(id) { set(list.filter(function (x) { return x !== id; })); }
       return h(S.ToastRegion, null,
         list.indexOf(1) >= 0 ? h(S.StatusLine, { key: 1, tone: 'ok', onDismiss: function () { drop(1); } }, 'Saved ', h(S.Name, null, 'groceries.md'), '.') : null,
-        list.indexOf(2) >= 0 ? h(S.StatusLine, { key: 2, tone: 'error', onDismiss: function () { drop(2); } }, 'Could not reach ', h(S.Name, null, 'nas'), '.') : null);
+        list.indexOf(2) >= 0 ? h(S.StatusLine, { key: 2, tone: 'error', onDismiss: function () { drop(2); } }, 'Couldn’t reach ', h(S.Name, null, 'nas'), '.') : null);
     }
     return h(DemoToastRegion);
   })());

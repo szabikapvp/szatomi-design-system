@@ -1,14 +1,16 @@
 <!--
-  SzButton — triggers an action. Use one `primary` per screen.
+  SzButton — triggers an action. Use one `primary` or `main` per screen.
   An icon with no label makes a square icon-only button: give it an aria-label (or a title).
 -->
 <script setup lang="ts">
-import { computed, useAttrs, useSlots } from "vue";
+import { computed, Text, useAttrs, useSlots } from "vue";
 import SzIcon from "./SzIcon.vue";
+import SzScramble from "./SzScramble.vue";
 
 const props = withDefaults(
   defineProps<{
-    variant?: "primary" | "secondary" | "ghost" | "danger";
+    /** `main` is the round red button: icon only, one per screen. */
+    variant?: "primary" | "secondary" | "ghost" | "danger" | "main";
     /** 32 / 36 / 48 px tall. */
     size?: "sm" | "md" | "lg";
     /** Remix icon before the label. */
@@ -35,7 +37,20 @@ const classes = computed(() => [
   `sz-btn-${props.variant}`,
   props.size !== "md" && `sz-btn-${props.size}`,
   iconOnly.value && "sz-btn-icon",
+  !iconOnly.value && props.icon && "sz-btn-lead",
+  !iconOnly.value && props.iconEnd && !props.kbd && "sz-btn-trail",
+  props.kbd && "sz-btn-key",
 ]);
+
+/** The label, when it is plain text: only that can scramble. */
+function plainLabel(): string | undefined {
+  const nodes = slots.default?.() ?? [];
+  if (!nodes.length || nodes.some((node) => node.type !== Text)) return undefined;
+  return nodes
+    .map((node) => node.children)
+    .join("")
+    .trim();
+}
 
 // An icon-only button falls back to its title for an accessible name.
 const ariaLabel = computed(
@@ -54,20 +69,22 @@ const ariaLabel = computed(
     :aria-disabled="disabled ? 'true' : undefined"
   >
     <SzIcon v-if="icon" :name="icon" />
-    <slot />
+    <SzScramble v-if="plainLabel()" :text="plainLabel()!" />
+    <slot v-else />
     <SzIcon v-if="iconEnd" :name="iconEnd" />
     <span v-if="kbd" class="sz-kbd">{{ kbd }}</span>
   </a>
   <button v-else :type="type" :class="classes" :disabled="disabled" :aria-label="ariaLabel">
     <SzIcon v-if="icon" :name="icon" />
-    <slot />
+    <SzScramble v-if="plainLabel()" :text="plainLabel()!" />
+    <slot v-else />
     <SzIcon v-if="iconEnd" :name="iconEnd" />
     <span v-if="kbd" class="sz-kbd">{{ kbd }}</span>
   </button>
 </template>
 
 <style>
-/* Button: no borders; fills only. Clickable text is Bold (700). */
+/* Button: no borders, fills only */
 .sz-btn {
   display: inline-flex;
   align-items: center;
@@ -76,12 +93,15 @@ const ariaLabel = computed(
   padding: var(--pad-y-md) var(--pad-x-md);
   border: 0;
   border-radius: var(--radius-md);
-  font: 700 14px/20px var(--font-sans);
+  font: 500 14px/20px var(--font-sans);
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none;
   background: var(--control);
   color: var(--text);
+  transition:
+    background-color var(--motion),
+    color var(--motion);
 }
 .sz-btn:hover {
   background: var(--control-hover);
@@ -111,21 +131,21 @@ const ariaLabel = computed(
   background: transparent;
 }
 .sz-btn-ghost:hover {
-  background: var(--surface-hover);
+  background: var(--control);
 }
 .sz-btn-ghost:active {
-  background: var(--surface-active);
+  background: var(--control-hover);
 }
 .sz-btn-danger {
-  background: var(--accent-subtle);
-  color: var(--accent-text);
+  background: var(--control);
+  color: var(--accent-text-strong);
 }
 .sz-btn-danger:hover {
-  background: var(--accent-subtle-hover);
+  background: var(--control-hover);
+  color: var(--accent-text-hover);
 }
 .sz-btn-danger:active {
-  background: var(--accent-subtle-active);
-  color: var(--accent-text-active);
+  background: var(--control-active);
 }
 .sz-btn-icon {
   width: var(--control-md);
@@ -140,22 +160,69 @@ const ariaLabel = computed(
   width: var(--control-lg);
   height: var(--control-lg);
 }
+/* The one main action of a screen: a red circle, icon only */
+.sz-btn-main {
+  width: var(--control-main);
+  height: var(--control-main);
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.sz-btn-main:hover {
+  background: var(--accent-hover);
+}
+.sz-btn-main:active {
+  background: var(--accent-active);
+}
 .sz-btn:disabled,
 .sz-btn[aria-disabled="true"] {
-  background: var(--surface);
+  background: var(--surface-hover);
   color: var(--faint);
   cursor: not-allowed;
 }
 .sz-btn-primary .sz-kbd {
-  background: var(--inverse-active);
+  background: var(--inverse-control);
 }
 .sz-btn-danger .sz-kbd {
-  background: var(--accent-subtle-active);
+  background: var(--control-active);
 }
 .sz-btn .sz-icon {
   font-size: 18px;
 }
 .sz-btn-lg .sz-icon {
   font-size: 20px;
+}
+.sz-btn-main .sz-icon {
+  font-size: 30px;
+}
+/* Less padding beside an icon than beside text: about the space above the icon */
+.sz-btn-lead {
+  padding-left: var(--pad-icon-md);
+}
+.sz-btn-trail {
+  padding-right: var(--pad-icon-md);
+}
+.sz-btn-key {
+  padding-right: var(--pad-y-md);
+}
+.sz-btn-sm.sz-btn-lead {
+  padding-left: var(--pad-icon-sm);
+}
+.sz-btn-sm.sz-btn-trail {
+  padding-right: var(--pad-icon-sm);
+}
+.sz-btn-sm.sz-btn-key {
+  padding-right: var(--pad-y-sm);
+}
+.sz-btn-lg.sz-btn-lead {
+  padding-left: var(--pad-icon-lg);
+}
+.sz-btn-lg.sz-btn-trail,
+.sz-btn-lg.sz-btn-key {
+  padding-right: var(--pad-icon-lg);
+}
+.sz-btn .sz-kbd {
+  border-radius: var(--radius-xs);
 }
 </style>

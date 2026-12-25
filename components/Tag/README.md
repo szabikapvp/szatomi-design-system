@@ -1,5 +1,5 @@
-Tag is a short mono label for a state or category: one or two lowercase words.
+Tag is a short label for a state or category: one or two lowercase words.
 
-- **Tones:** `neutral` (a `control` fill) for categories; `ok` (green, `ok` on `ok-subtle`) for done or healthy states; `warn` (amber) for stale or attention-needed states; `accent` (red) for failures. Non-neutral tags carry a dot, and the word itself always names the state, so colour is never the only signal.
+- **Tones:** every tag has the `control` fill. `neutral` is for categories. The others add a small square mark: solid for `ok` (done, healthy), hatched for `warn` (stale, needs attention), and red with red text for `accent` (failed). The word itself always names the state.
 - No borders. Padding is `pad-y-xs`/`pad-x-xs` (4/8), so tags are 24px tall.
 - **Consumer provides:** `children` (the word) and `tone`.

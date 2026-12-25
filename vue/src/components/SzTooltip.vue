@@ -1,5 +1,5 @@
 <!--
-  SzTooltip — a small inverse label for an icon-only control or its shortcut.
+  SzTooltip — a small floating label for an icon-only control or its shortcut.
   Appears instantly on hover and keyboard focus, hides on Esc.
   Default slot: one focusable element (usually an icon SzButton). Text: `content` or #content.
 -->
@@ -45,7 +45,7 @@ function Trigger() {
 </template>
 
 <style>
-/* Tooltip: the inverse fill, instant */
+/* Tooltip: the flat float fill */
 .sz-tip-wrap {
   position: relative;
   display: inline-flex;
@@ -58,13 +58,14 @@ function Trigger() {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--pad-y-xs) var(--pad-x-xs);
-  border-radius: var(--radius-sm);
-  background: var(--inverse);
-  color: var(--on-inverse);
+  padding: 6px var(--pad-x-sm);
+  border-radius: var(--radius-md);
+  background: var(--float);
+  color: var(--text);
   font: 400 13px/18px var(--font-sans);
   white-space: nowrap;
   pointer-events: none;
+  animation: sz-fade var(--motion);
 }
 .sz-tip[hidden] {
   display: none;
@@ -76,7 +77,8 @@ function Trigger() {
   top: calc(100% + var(--space-2));
 }
 .sz-tip .sz-kbd {
-  background: var(--inverse-active);
-  color: var(--on-inverse);
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
 }
 </style>

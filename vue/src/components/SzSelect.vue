@@ -74,14 +74,13 @@ const isEmpty = computed(() => model.value === "");
   outline: 0;
   background: transparent;
   color: var(--text);
-  font: 700 15px/22px var(--font-mono);
+  font: 400 14px/20px var(--font-sans);
   padding: var(--pad-y-md) calc(var(--pad-x-md) + 22px) var(--pad-y-md) var(--pad-x-md);
   cursor: pointer;
   border-radius: var(--radius-md);
 }
 .sz-select-empty {
   color: var(--muted);
-  font-weight: 400;
 }
 .sz-select option {
   background: var(--control);
@@ -89,7 +88,7 @@ const isEmpty = computed(() => model.value === "");
 }
 .sz-select-chev {
   position: absolute;
-  right: var(--pad-y-md);
+  right: var(--pad-icon-md);
   top: 50%;
   transform: translateY(-50%);
   font-size: 18px;

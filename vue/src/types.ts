@@ -30,14 +30,14 @@ export interface SortState {
 export interface TableColumn<Row = Record<string, unknown>> {
   key: string;
   label: string;
-  /** Set the column in Space Mono (addresses, sizes, times). */
+  /** Set the column in Geist Mono. Only for code. */
   mono?: boolean;
   align?: "left" | "right" | "center";
   width?: string;
   sortable?: boolean;
   /** The value to sort by, when it differs from what is shown. */
   sortValue?: (row: Row) => unknown;
-  /** Bold. Defaults to the first column when rows are clickable. */
+  /** Defaults to the first column when rows are clickable. */
   primary?: boolean;
 }
 

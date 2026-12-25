@@ -98,14 +98,18 @@ function go(n: number) {
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--text);
-  font: 700 14px/20px var(--font-mono);
+  font: 400 14px/20px var(--font-sans);
   cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
 }
 .sz-pg:hover {
-  background: var(--surface-hover);
+  background: var(--control);
 }
 .sz-pg:active {
-  background: var(--surface-active);
+  background: var(--control-hover);
 }
 .sz-pg[aria-current="page"] {
   background: var(--inverse);
@@ -114,14 +118,15 @@ function go(n: number) {
 .sz-pages-gap {
   min-width: var(--control-sm);
   text-align: center;
-  font: 400 14px/20px var(--font-mono);
+  font: 400 14px/20px var(--font-sans);
   color: var(--muted);
 }
 .sz-pages-count {
   display: none;
-  font: 400 14px/20px var(--font-mono);
+  font: 400 14px/20px var(--font-sans);
   color: var(--muted);
   padding: 0 var(--space-2);
+  font-variant-numeric: tabular-nums;
 }
 @media (max-width: 599px) {
   .sz-pg,

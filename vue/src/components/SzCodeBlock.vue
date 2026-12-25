@@ -1,5 +1,5 @@
 <!--
-  SzCodeBlock — code, config or output shown exactly, in Space Mono on a `control` fill.
+  SzCodeBlock — code, config or output shown exactly, in Geist Mono on a `control` fill.
   The header holds the file name, a muted language label and a Copy button.
 -->
 <script setup lang="ts">
@@ -86,7 +86,7 @@ onBeforeUnmount(() => window.clearTimeout(resetTimer));
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-2);
-  font: 400 13px/18px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--text);
   min-width: 0;
 }
@@ -104,6 +104,9 @@ onBeforeUnmount(() => window.clearTimeout(resetTimer));
 .sz-code-head + .sz-code-pre {
   padding-top: var(--space-1);
 }
+.sz-code-pre code {
+  font: inherit;
+}
 .sz-code-wrap {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -118,5 +121,8 @@ onBeforeUnmount(() => window.clearTimeout(resetTimer));
   text-align: right;
   color: var(--muted);
   user-select: none;
+}
+.sz-code-head .sz-btn {
+  border-radius: calc(var(--radius-md) - var(--space-1));
 }
 </style>

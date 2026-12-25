@@ -21,7 +21,63 @@ export function setTheme(theme: "dark" | "light"): void {
   }
 }
 
-/** The current theme, read from <html>. Dark is the default. */
+/** The current theme: data-theme on <html>, or else the device's own setting. */
 export function getTheme(): "dark" | "light" {
-  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  const set = document.documentElement.getAttribute("data-theme");
+  if (set === "dark" || set === "light") return set;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+/** Draws a Remix icon on a canvas and returns an SVG path of square dots. Used by SzGlyph. */
+export async function dotPath(name: string, grid: number, gap: number): Promise<string> {
+  const probe = document.createElement("i");
+  probe.className = `ri-${name.replace(/^ri-/, "").replace(/-(line|fill)$/, "")}-fill`;
+  document.body.append(probe);
+  const char = getComputedStyle(probe, "::before").content.replace(/["']/g, "");
+  probe.remove();
+  if (!char || char === "none") return "";
+  await document.fonts.load("24px remixicon", char);
+
+  const cell = 8;
+  const size = grid * cell;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) return "";
+  context.font = `${size}px remixicon`;
+  const box = context.measureText(char);
+  const baseline = (size + box.fontBoundingBoxAscent - box.fontBoundingBoxDescent) / 2;
+  context.fillText(char, (size - box.width) / 2, baseline);
+
+  const { data } = context.getImageData(0, 0, size, size);
+  const dot = 1 - gap;
+  let path = "";
+  for (let y = 0; y < grid; y++) {
+    for (let x = 0; x < grid; x++) {
+      let ink = 0;
+      for (let j = 0; j < cell; j++) {
+        for (let i = 0; i < cell; i++) ink += data[((y * cell + j) * size + x * cell + i) * 4 + 3];
+      }
+      if (ink > cell * cell * 127) {
+        path += `M${x + gap / 2} ${y + gap / 2}h${dot}v${dot}h-${dot}z`;
+      }
+    }
+  }
+  return path;
+}
+
+/** A quiet landscape of characters. `clear` leaves an empty ellipse in the middle. */
+export function asciiField(columns: number, rows: number, clear = 0): string {
+  let text = "";
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < columns; x++) {
+      const dx = ((x + 0.5) / columns) * 2 - 1;
+      const dy = ((y + 0.5) / rows) * 2 - 1;
+      const v = Math.sin(x * 0.21 + y * 0.35) + Math.cos(y * 0.62 - x * 0.13);
+      if (dx * dx + dy * dy < clear * clear) text += " ";
+      else text += v > 1.1 ? "+" : v > 0.5 ? ":" : v > -0.1 ? "." : " ";
+    }
+    text += "\n";
+  }
+  return text;
 }

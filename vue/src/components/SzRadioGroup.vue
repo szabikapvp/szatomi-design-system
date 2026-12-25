@@ -69,7 +69,7 @@ const items = computed(() => normaliseOptions(props.options));
   top: 6px;
   width: 8px;
   height: 8px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-mark);
   background: var(--on-inverse);
   pointer-events: none;
   visibility: hidden;

@@ -1,9 +1,10 @@
 <!--
-  SzProgress — how far a task has got: a flat 8px bar under a label and a mono value.
-  No stripes, no animation. Use SzSpinner when the total is unknown.
+  SzProgress — how far a task has got: a flat 6px bar under a label and a value.
+  The bar glides to a new value and changed numbers scramble. Use SzSpinner when the total is unknown.
 -->
 <script setup lang="ts">
 import { computed, useId } from "vue";
+import SzScramble from "./SzScramble.vue";
 
 const props = withDefaults(
   defineProps<{
@@ -13,7 +14,7 @@ const props = withDefaults(
     /** Replaces the percentage, e.g. "12 of 40 files". */
     valueText?: string;
     showValue?: boolean;
-    /** Green when done, red when the task failed. */
+    /** `error` turns the bar red. */
     tone?: "ok" | "error";
   }>(),
   { max: 100, showValue: true },
@@ -29,7 +30,9 @@ const shownValue = computed(() => props.valueText ?? `${Math.round(percent.value
     <div v-if="label || showValue" class="sz-progress-row">
       <span v-if="label" :id="`${id}-label`" class="sz-progress-label">{{ label }}</span>
       <span v-else />
-      <span v-if="showValue" class="sz-progress-value">{{ shownValue }}</span>
+      <span v-if="showValue" class="sz-progress-value"
+        ><SzScramble :text="shownValue" on="change"
+      /></span>
     </div>
     <div
       class="sz-progress-track"
@@ -65,27 +68,27 @@ const shownValue = computed(() => props.valueText ?? `${Math.round(percent.value
   color: var(--text);
 }
 .sz-progress-value {
-  font: 400 13px/18px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .sz-progress-track {
-  height: 8px;
-  border-radius: 2px;
+  height: 6px;
+  border-radius: var(--radius-mark);
   background: var(--control);
   overflow: hidden;
 }
 .sz-progress-bar {
   height: 100%;
   background: var(--text);
-}
-.sz-progress-ok .sz-progress-bar {
-  background: var(--ok);
+  border-radius: var(--radius-mark);
+  transition: width var(--motion);
 }
 .sz-progress-error .sz-progress-bar {
   background: var(--accent);
 }
 .sz-progress-ok .sz-progress-value {
-  color: var(--ok);
+  color: var(--text);
 }
 .sz-progress-error .sz-progress-value {
   color: var(--accent-text);

@@ -63,24 +63,25 @@ body {
 
 /* Link */
 .sz-link {
-  font-weight: 700;
-  color: var(--accent-text);
+  font-weight: 500;
+  color: var(--text);
   text-decoration: underline;
   text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 .sz-link:hover {
   text-decoration-thickness: 2px;
 }
 .sz-link:active {
-  color: var(--accent-text-active);
+  color: var(--muted);
 }
 
 /* Key box, used by Kbd, Button, Menu and Tooltip */
 .sz-kbd {
-  font: 400 12px/16px var(--font-mono);
+  font: 400 12px/16px var(--font-sans);
   padding: var(--pad-y-2xs) var(--pad-x-2xs);
   border-radius: var(--radius-sm);
-  background: var(--control-active);
+  background: var(--control);
 }
 kbd.sz-kbd {
   display: inline-block;
@@ -104,12 +105,12 @@ kbd.sz-kbd {
 .sz-field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 6px;
   min-width: 0;
 }
 .sz-field-label {
-  font: 500 14px/20px var(--font-sans);
-  color: var(--text);
+  font: 400 13px/18px var(--font-sans);
+  color: var(--muted);
 }
 .sz-input-wrap {
   display: flex;
@@ -118,6 +119,7 @@ kbd.sz-kbd {
   border-radius: var(--radius-md);
   padding: var(--pad-y-md) var(--pad-x-md);
   gap: var(--space-2);
+  transition: background-color var(--motion);
 }
 .sz-input-wrap:hover {
   background: var(--control-hover);
@@ -128,7 +130,7 @@ kbd.sz-kbd {
   outline-offset: 2px;
 }
 .sz-input-prefix {
-  font: 400 15px/22px var(--font-mono);
+  font: 400 14px/20px var(--font-sans);
   color: var(--muted);
 }
 .sz-input {
@@ -138,25 +140,26 @@ kbd.sz-kbd {
   outline: 0;
   background: transparent;
   color: var(--text);
-  font: 400 15px/22px var(--font-mono);
-  caret-color: var(--accent);
+  font: 400 14px/20px var(--font-sans);
+  caret-color: var(--text);
   padding: 0;
 }
 .sz-input::placeholder {
   color: var(--muted);
 }
 .sz-field-hint {
-  font: 400 13px/18px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
 }
 .sz-field-error .sz-input-wrap {
-  background: var(--accent-subtle);
+  background: var(--control);
+  box-shadow: inset 0 0 0 var(--border-1) var(--accent);
 }
 .sz-field-error .sz-field-hint {
   color: var(--accent-text);
 }
 .sz-field-disabled .sz-input-wrap {
-  background: var(--surface);
+  background: var(--surface-hover);
 }
 .sz-field-disabled .sz-input,
 .sz-field-disabled .sz-field-label {
@@ -188,8 +191,9 @@ kbd.sz-kbd {
   height: 20px;
   margin: 0;
   border-radius: var(--radius-sm);
-  background: var(--control);
+  background: var(--control-active);
   cursor: pointer;
+  transition: background-color var(--motion);
 }
 .sz-check-input:hover {
   background: var(--control-hover);
@@ -205,7 +209,7 @@ kbd.sz-kbd {
 .sz-check-mark {
   position: absolute;
   inset: 0;
-  font-size: 16px;
+  font-size: 18px;
   color: var(--on-inverse);
   pointer-events: none;
   visibility: hidden;
@@ -221,12 +225,12 @@ kbd.sz-kbd {
   min-width: 0;
 }
 .sz-check-label {
-  font: 700 14px/20px var(--font-sans);
+  font: 400 14px/20px var(--font-sans);
   color: var(--text);
   cursor: pointer;
 }
 .sz-check-hint {
-  font: 400 13px/18px var(--font-mono);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
 }
 .sz-check-disabled .sz-check-input,
@@ -234,7 +238,7 @@ kbd.sz-kbd {
 .sz-check-disabled .sz-check-input:indeterminate,
 .sz-check-disabled .sz-switch,
 .sz-check-disabled .sz-switch[aria-checked="true"] {
-  background: var(--surface);
+  background: var(--control);
   cursor: not-allowed;
 }
 .sz-check-disabled .sz-check-label {
@@ -250,4 +254,52 @@ kbd.sz-kbd {
 .sz-check-disabled .sz-switch-knob,
 .sz-check-disabled .sz-switch[aria-checked="true"] .sz-switch-knob {
   background: var(--faint);
+}
+/* Glyph: a centrepiece icon drawn in square dots */
+.sz-glyph {
+  display: block;
+  flex: none;
+  color: inherit;
+}
+/* AsciiField: characters that fill an empty area */
+.sz-ascii {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  margin: 0;
+  font: 400 12px/18px var(--font-mono);
+  letter-spacing: 4.8px;
+  white-space: pre;
+  color: var(--border-strong);
+  user-select: none;
+  pointer-events: none;
+}
+/* Scramble: letters that pass through ASCII symbols */
+.sz-scr-c {
+  display: inline-block;
+  text-align: center;
+  white-space: pre;
+}
+/* Motion */
+@keyframes sz-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sz-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class^="sz-"],
+  [class*=" sz-"],
+  .sz-spinner-dots i {
+    animation: none !important;
+    transition: none !important;
+  }
+  .sz-spinner-dots i {
+    opacity: 1;
+  }
 }

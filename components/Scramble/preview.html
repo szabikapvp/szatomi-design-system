@@ -1,0 +1,13 @@
+<!-- @dsCard group="Foundations" height=160 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scramble — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-row' }, h(S.Button, { variant: 'primary' }, 'Hover me'), h(function () { var s = React.useState(12); return h(S.Button, { onClick: function () { s[1](s[0] + 1); } }, ['Count: ', h(S.Scramble, { key: 'n', text: s[0], on: 'change' })]); })));
+</script>
+</body>
+</html>

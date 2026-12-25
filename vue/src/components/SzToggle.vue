@@ -5,6 +5,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import SzIcon from "./SzIcon.vue";
+import SzScramble from "./SzScramble.vue";
 import type { Option } from "../types";
 import { normaliseOptions } from "../utils";
 
@@ -52,11 +53,6 @@ function onKeydown(event: KeyboardEvent) {
   }
   pick(index);
 }
-
-// A divider sits between two unselected neighbours only.
-function hasDivider(index: number) {
-  return index > 0 && index !== selectedIndex.value && index - 1 !== selectedIndex.value;
-}
 </script>
 
 <template>
@@ -76,11 +72,11 @@ function hasDivider(index: number) {
       :aria-checked="index === selectedIndex ? 'true' : 'false'"
       :tabindex="index === selectedIndex || (selectedIndex < 0 && index === 0) ? 0 : -1"
       :disabled="item.disabled || disabled"
-      :class="['sz-toggle-opt', { 'sz-toggle-div': hasDivider(index) }]"
+      class="sz-toggle-opt"
       @click="pick(index)"
     >
-      <SzIcon v-if="item.icon" :name="item.icon" :fill="index === selectedIndex" />
-      {{ item.label }}
+      <SzIcon v-if="item.icon" :name="item.icon" />
+      <SzScramble :text="item.label" />
     </button>
   </div>
 </template>
@@ -106,32 +102,26 @@ function hasDivider(index: number) {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--pad-y-md) var(--pad-x-md);
+  padding: var(--pad-y-sm) var(--pad-x-md);
   border: 0;
   border-radius: calc(var(--radius-md) - var(--space-1));
   background: transparent;
   color: var(--text);
-  font: 700 14px/20px var(--font-sans);
+  font: 500 14px/20px var(--font-sans);
   cursor: pointer;
   white-space: nowrap;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
 }
 .sz-toggle-block .sz-toggle-opt {
   flex: 1;
 }
 .sz-toggle-sm .sz-toggle-opt {
-  padding: var(--pad-y-sm) var(--pad-x-sm);
+  padding: var(--pad-y-xs) var(--pad-x-sm);
 }
 .sz-toggle-opt .sz-icon {
   font-size: 18px;
-}
-.sz-toggle-div::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 25%;
-  bottom: 25%;
-  width: var(--border-1);
-  background: var(--border-strong);
 }
 .sz-toggle-opt:hover {
   background: var(--control-hover);
@@ -151,6 +141,12 @@ function hasDivider(index: number) {
   cursor: not-allowed;
 }
 .sz-toggle[aria-disabled="true"] {
-  background: var(--surface);
+  background: var(--surface-hover);
+}
+.sz-toggle-opt:has(> .sz-icon) {
+  padding-left: var(--pad-icon-md);
+}
+.sz-toggle-sm .sz-toggle-opt:has(> .sz-icon) {
+  padding-left: var(--pad-icon-sm);
 }
 </style>

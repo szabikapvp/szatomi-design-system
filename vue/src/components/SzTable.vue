@@ -158,10 +158,6 @@ function activate(row: Row) {
 .sz-td-mono {
   font: 400 13px/20px var(--font-mono);
 }
-.sz-td-primary,
-.sz-td-primary.sz-td-mono {
-  font-weight: 700;
-}
 .sz-th-sort {
   display: inline-flex;
   align-items: center;
@@ -179,7 +175,7 @@ th[aria-sort="descending"] .sz-th-sort {
   color: var(--text);
 }
 .sz-th-sort .sz-icon {
-  font-size: 14px;
+  font-size: 18px;
 }
 .sz-tr-click {
   cursor: pointer;
@@ -190,6 +186,20 @@ th[aria-sort="descending"] .sz-th-sort {
 .sz-tr-click:active td,
 .sz-table tr[aria-selected="true"] td {
   background: var(--surface-active);
+}
+.sz-tr-click td:first-child,
+.sz-table tr[aria-selected="true"] td:first-child {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+.sz-tr-click td:last-child,
+.sz-table tr[aria-selected="true"] td:last-child {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.sz-tr-click:hover td,
+.sz-tr-click:hover + tr td,
+.sz-table tr[aria-selected="true"] td,
+.sz-table tr[aria-selected="true"] + tr td {
+  border-top-color: transparent;
 }
 .sz-tr-click:focus-visible {
   outline-offset: -2px;

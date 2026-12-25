@@ -1,8 +1,9 @@
 <!--
-  SzBreadcrumbs — where a page sits, written as a mono path: szatomi / notes / groceries.md.
+  SzBreadcrumbs — where a page sits, written as a path: szatomi / notes / groceries.md.
   The last item is the current page. Items without an href emit `select` when clicked.
 -->
 <script setup lang="ts">
+import SzScramble from "./SzScramble.vue";
 import type { Crumb } from "../types";
 
 withDefaults(defineProps<{ items: Crumb[]; label?: string }>(), { label: "Breadcrumb" });
@@ -17,9 +18,11 @@ defineEmits<{ select: [item: Crumb, index: number] }>();
         <span v-if="index === items.length - 1" class="sz-crumb-current" aria-current="page">
           {{ item.label }}
         </span>
-        <a v-else-if="item.href" class="sz-crumb-link" :href="item.href">{{ item.label }}</a>
+        <a v-else-if="item.href" class="sz-crumb-link" :href="item.href"
+          ><SzScramble :text="item.label"
+        /></a>
         <button v-else type="button" class="sz-crumb-link" @click="$emit('select', item, index)">
-          {{ item.label }}
+          <SzScramble :text="item.label" />
         </button>
         <span v-if="index < items.length - 1" class="sz-crumb-sep" aria-hidden="true">/</span>
       </li>
@@ -28,7 +31,7 @@ defineEmits<{ select: [item: Crumb, index: number] }>();
 </template>
 
 <style>
-/* Breadcrumbs: a mono path */
+/* Breadcrumbs: a path */
 .sz-crumbs {
   display: flex;
   flex-wrap: wrap;
@@ -37,7 +40,7 @@ defineEmits<{ select: [item: Crumb, index: number] }>();
   list-style: none;
   margin: 0;
   padding: 0;
-  font: 400 14px/20px var(--font-mono);
+  font: 400 14px/20px var(--font-sans);
 }
 .sz-crumb {
   display: inline-flex;
@@ -46,26 +49,29 @@ defineEmits<{ select: [item: Crumb, index: number] }>();
   min-width: 0;
 }
 .sz-crumb-link {
-  font: 700 14px/20px var(--font-mono);
+  font: 400 14px/20px var(--font-sans);
   color: var(--muted);
   text-decoration: none;
   background: transparent;
   border: 0;
   cursor: pointer;
-  padding: var(--pad-y-2xs) var(--pad-x-2xs);
+  padding: var(--pad-y-2xs) 6px;
   border-radius: var(--radius-sm);
+  transition:
+    background-color var(--motion),
+    color var(--motion);
 }
 .sz-crumb-link:hover {
   color: var(--text);
-  background: var(--surface-hover);
+  background: var(--control);
 }
 .sz-crumb-link:active {
-  background: var(--surface-active);
+  background: var(--control-hover);
 }
 .sz-crumb-current {
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text);
-  padding: var(--pad-y-2xs) var(--pad-x-2xs);
+  padding: var(--pad-y-2xs) 6px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

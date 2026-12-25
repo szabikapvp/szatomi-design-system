@@ -10,6 +10,7 @@ import {
   SzCheckbox,
   SzCodeBlock,
   SzEmptyState,
+  SzGlyph,
   SzIcon,
   SzInput,
   SzKbd,
@@ -58,13 +59,12 @@ const hosts: Host[] = [
 ];
 
 const columns: TableColumn<Host>[] = [
-  { key: "name", label: "Name", mono: true, sortable: true },
-  { key: "ip", label: "Address", mono: true },
+  { key: "name", label: "Name", sortable: true },
+  { key: "ip", label: "Address" },
   { key: "status", label: "Status" },
   {
     key: "uptime",
     label: "Uptime",
-    mono: true,
     align: "right",
     sortable: true,
     sortValue: (h) => h.days,
@@ -135,7 +135,7 @@ function dismissToast(id: number) {
     </SzStatusLine>
 
     <section class="demo-section">
-      <h2 class="caption">Actions</h2>
+      <h2 class="body-sm">Actions</h2>
       <div class="sz-row">
         <SzButton variant="primary" icon="play" kbd="⏎">Run</SzButton>
         <SzButton icon="folder-open">Open</SzButton>
@@ -159,7 +159,7 @@ function dismissToast(id: number) {
     </section>
 
     <section class="demo-section">
-      <h2 class="caption">Navigation and data</h2>
+      <h2 class="body-sm">Navigation and data</h2>
       <SzTabs
         v-model="tab"
         label="Host"
@@ -173,9 +173,9 @@ function dismissToast(id: number) {
           <SzPanel title="homelab-01">
             <SzKeyValue
               :items="[
-                { label: 'Address', value: '192.168.1.20', mono: true },
+                { label: 'Address', value: '192.168.1.20' },
                 { label: 'System', value: 'Debian 13' },
-                { label: 'Last backup', value: 'today at 03:00', mono: true },
+                { label: 'Last backup', value: 'today at 03:00' },
               ]"
             />
           </SzPanel>
@@ -198,7 +198,7 @@ function dismissToast(id: number) {
         </template>
         <template #empty>
           <SzPanel>
-            <SzEmptyState icon="archive" title="No archived hosts.">
+            <SzEmptyState icon="archive" title="No archived hosts yet">
               Hosts you archive keep their backups.
               <template #action>
                 <SzButton variant="primary" icon="add">Add host</SzButton>
@@ -239,7 +239,18 @@ function dismissToast(id: number) {
     </section>
 
     <section class="demo-section">
-      <h2 class="caption">Forms</h2>
+      <h2 class="body-sm">Glyphs</h2>
+      <SzPanel>
+        <div class="sz-row demo-glyphs">
+          <SzGlyph name="music-2" />
+          <SzGlyph name="moon" />
+          <SzGlyph name="notification-3" />
+        </div>
+      </SzPanel>
+    </section>
+
+    <section class="demo-section">
+      <h2 class="body-sm">Forms</h2>
       <div class="demo-grid">
         <SzInput v-model="folder" label="Folder" prefix="~/" hint="Relative to your home folder." />
         <SzInput v-model="port" label="Port" error="Must be between 1 and 65535." />
@@ -267,11 +278,11 @@ function dismissToast(id: number) {
     </section>
 
     <section class="demo-section">
-      <h2 class="caption">Status</h2>
+      <h2 class="body-sm">Status</h2>
       <SzStatusLine tone="ok">Saved 3 files.</SzStatusLine>
       <SzStatusLine tone="warn">Backup is 3 days old.</SzStatusLine>
       <SzStatusLine tone="error">
-        Could not reach <SzName>homelab-01</SzName>.
+        Couldn’t reach <SzName>homelab-01</SzName>.
         <template #action><SzButton size="sm">Retry</SzButton></template>
       </SzStatusLine>
       <SzProgress label="Syncing notes" :value="12" :max="40" value-text="12 of 40 files" />
@@ -299,7 +310,7 @@ function dismissToast(id: number) {
       Saved <SzName>groceries.md</SzName>.
     </SzStatusLine>
     <SzStatusLine v-if="toasts.includes(2)" tone="error" dismissible @dismiss="dismissToast(2)">
-      Could not reach <SzName>nas</SzName>.
+      Couldn’t reach <SzName>nas</SzName>.
     </SzStatusLine>
   </SzToastRegion>
 </template>
@@ -320,9 +331,12 @@ function dismissToast(id: number) {
   flex-direction: column;
   gap: var(--space-3);
 }
-.demo-section > .caption {
+.demo-section > .body-sm {
   margin: 0;
   color: var(--muted);
+}
+.demo-glyphs {
+  gap: var(--space-6);
 }
 .demo-grid {
   display: grid;

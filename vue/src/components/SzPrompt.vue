@@ -1,5 +1,5 @@
 <!--
-  SzPrompt — the szatomi command line: a red sigil, a mono input and matching commands.
+  SzPrompt — the szatomi command line: a muted sigil, a mono input and matching commands.
   ↑/↓ move through the hints, Tab completes, Enter runs, Esc clears the selection.
 -->
 <script setup lang="ts">
@@ -72,7 +72,7 @@ function onKeydown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div class="sz-prompt">
+  <div :class="['sz-prompt', { 'sz-prompt-list': hints.length }]">
     <div class="sz-prompt-line">
       <span class="sz-prompt-sigil" aria-hidden="true">{{ sigil }} ›</span>
       <input
@@ -109,7 +109,7 @@ function onKeydown(event: KeyboardEvent) {
 /* Prompt */
 .sz-prompt {
   background: var(--control);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-float);
 }
 .sz-prompt:focus-within {
   outline: var(--border-2) solid var(--focus);
@@ -119,13 +119,23 @@ function onKeydown(event: KeyboardEvent) {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: var(--control-lg);
   padding: var(--pad-y-lg) var(--pad-x-lg);
 }
+/* With a list of commands it is a panel, with the same corners and row fills as a flush Panel */
+.sz-prompt-list {
+  border-radius: var(--radius-lg);
+}
+.sz-prompt-list .sz-prompt-line {
+  padding: 20px var(--space-5) var(--space-2);
+}
+.sz-prompt-list .sz-prompt-line:last-child {
+  padding-bottom: 20px;
+}
 .sz-prompt-sigil {
-  font: 700 15px/24px var(--font-mono);
-  color: var(--accent-text);
+  font: 400 14px/20px var(--font-mono);
+  color: var(--muted);
   white-space: nowrap;
-  line-height: 1;
 }
 .sz-prompt-input {
   flex: 1;
@@ -134,10 +144,9 @@ function onKeydown(event: KeyboardEvent) {
   outline: 0;
   background: transparent;
   color: var(--text);
-  font: 400 15px/24px var(--font-mono);
-  caret-color: var(--accent);
+  font: 400 14px/20px var(--font-mono);
+  caret-color: var(--text);
   padding: 0;
-  line-height: 1;
 }
 .sz-prompt-input::placeholder {
   color: var(--muted);
@@ -145,15 +154,16 @@ function onKeydown(event: KeyboardEvent) {
 .sz-prompt-hints {
   list-style: none;
   margin: 0;
-  padding: 0 var(--space-3) var(--space-3);
+  padding: 0 var(--space-2) var(--space-2);
 }
 .sz-prompt-hint {
   display: flex;
   gap: var(--space-3);
   align-items: baseline;
-  padding: var(--pad-y-sm) var(--pad-x-sm);
-  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-4);
+  border-radius: calc(var(--radius-lg) - var(--space-2));
   cursor: pointer;
+  transition: background-color var(--motion);
 }
 .sz-prompt-hint:hover {
   background: var(--control-hover);
@@ -162,10 +172,9 @@ function onKeydown(event: KeyboardEvent) {
   background: var(--control-active);
 }
 .sz-prompt-hint-cmd {
-  font: 700 15px/22px var(--font-mono);
+  font: 400 14px/20px var(--font-mono);
   color: var(--text);
   white-space: nowrap;
-  line-height: 1;
 }
 .sz-prompt-hint-desc {
   font: 400 14px/20px var(--font-sans);
@@ -173,9 +182,5 @@ function onKeydown(event: KeyboardEvent) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.sz-prompt-hint[aria-selected="true"] .sz-prompt-hint-cmd::before {
-  content: "› ";
-  color: var(--accent-text);
 }
 </style>

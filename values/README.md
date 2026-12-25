@@ -11,6 +11,13 @@ The same colors, sizes and times, ready for whatever you are building with. They
 | `hyprland.lua` | Windows and their movement | Copy it to `~/.config/hypr/szatomi.lua` and load it at the end of `hyprland.lua` |
 | `szatomi.json` | Everything else, and scripts | Colors are resolved, sizes are in px and times in ms |
 
+## Icons
+
+The folder `icons/`, one folder up, has every [Fluent icon](../guidebook/17-icon-list.md) in two fonts. An icon has the same character in both, so filling it in is only a change of font.
+
+- **Websites:** link `icons/fluent.css`. Then `<i class="fi-folder"></i>`, with `fi-on` added when it is on.
+- **Quickshell and other programs:** load `FluentLine.ttf` and `FluentFilled.ttf`. The character of each icon is in `names.json`: `"folder": "e4d2"` is `"\ue4d2"` in QML.
+
 ## Good to know
 
 - `Szatomi.qml` and `tokens.css` follow light and dark mode by themselves. `Szatomi.dark = true` overrides it.

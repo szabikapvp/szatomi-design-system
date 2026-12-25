@@ -7,14 +7,15 @@
 <div id="root"></div>
 <script>
   var S = window.Szatomi, h = React.createElement;
-  var names = ['terminal-box','folder','file-text','search','add','delete-bin','settings-3','refresh','upload','server','sun','moon'];
+  var names = ['window-console','folder','document-text','search','add','delete','settings','arrow-sync','arrow-upload','server','weather-sunny','weather-moon'];
   ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-stack' },
     h('div', { className: 'sz-row', style: { gap: 4 } }, names.map(function (n) {
       return h('div', { key: n, className: 'cell' }, h(S.Icon, { name: n, size: 20 }), h('span', null, n));
     })),
     h('div', { className: 'sz-row' },
-      h(S.Icon, { name: 'star', size: 18, label: 'Pinned' }),
-      h('span', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Always filled, 18px beside normal text'))));
+      h(S.Icon, { name: 'star', size: 18, label: 'Not a favorite' }),
+      h(S.Icon, { name: 'star', size: 18, on: true, label: 'Favorite' }),
+      h('span', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'A thin line, and filled when it is on. 18px beside normal text'))));
 </script>
 </body>
 </html>

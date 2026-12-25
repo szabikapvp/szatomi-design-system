@@ -31,7 +31,7 @@ defineEmits<{ dismiss: [] }>();
       title="Dismiss (esc)"
       @click="$emit('dismiss')"
     >
-      <SzIcon name="close" />
+      <SzIcon name="dismiss" />
     </button>
   </div>
 </template>

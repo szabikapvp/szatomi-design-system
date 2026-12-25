@@ -40,9 +40,11 @@ For timers, countdowns and one important value.
 - At least 156 px wide. One dial in a view.
 - For time, the ticks that have passed are gray and the ones ahead are black.
 
-![A dial of 240 px with 18:40 in the middle, a gray word under it and a red pointer.](pictures/dial.png)
+![Two round boxes: a dial with 18:40 in the middle, a gray word under it and a red pointer, and a clock face.](pictures/dial.png)
 
 **A clock face** is the same ring with only 12 ticks, two black hands and a red second hand. No numbers.
+
+On a board both sit in a round box, 12 px from its edge. See [Boxes and layers](04-boxes-and-layers.md).
 
 ## A line that gets shorter
 

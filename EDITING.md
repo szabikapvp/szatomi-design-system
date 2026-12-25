@@ -8,8 +8,10 @@ Change the rule first, then whatever follows it.
 | A color, size, time or text style | `tokens.json` | `node build-tokens.mjs`, then `node guidebook/build.mjs` |
 | A picture in the guidebook | `guidebook/page/rules.js` or `shell.js` | `node guidebook/build.mjs`, then `node guidebook/pictures.mjs <name>` |
 | A web component | `components/` and `vue/`, both | Nothing. Refresh `playground.html` |
+| Which icon means what | `guidebook/17-icon-list.md` | `node guidebook/build.mjs` |
+| The icons, when Fluent has new ones | Nothing | `icons/build.py`. How is written at its top |
 
-These are written by the scripts, so never edit them by hand: `tokens.css`, `vue/src/styles/tokens.css`, `guidebook/index.html`, `guidebook/pictures/`, and everything in `values/` except its README.
+These are written by the scripts, so never edit them by hand: `tokens.css`, `vue/src/styles/tokens.css`, `guidebook/index.html`, `guidebook/pictures/`, `vue/src/styles/icons/`, everything in `icons/` except `build.py` and the licence, and everything in `values/` except its README.
 
 ## The guidebook
 
@@ -21,14 +23,13 @@ These are written by the scripts, so never edit them by hand: `tokens.css`, `vue
 - What each file in `guidebook/page/` does:
   - `kit.js` and `kit.css`: the parts pictures are drawn with, such as a tile, a bar or a dial.
   - `rules.js` and `shell.js`: the pictures themselves.
-  - `glyphs.js`: the dotted icons.
+  - `glyphs.js`: the dotted icons, and the marks of the four apps that appear in pictures.
   - `page.js` and `page.css`: the page around them.
-  - `icons.css` and `remixicon.woff2`: Remix Icon, only the filled ones.
 
 ## The web components
 
 - `components/bundle.js`: the components themselves (React 18, written with `React.createElement`, no build step). Everything is assigned to `window.Szatomi`.
-- `components/bundle.css`: all component styles. Use the values from `tokens.css` (`var(--control)`, `var(--pad-x-md)`) and not raw numbers. The large block at the bottom, starting with `/* Remix Icon v4.9.1`, is the icon font. Leave it alone.
+- `components/bundle.css`: all component styles. Use the values from `tokens.css` (`var(--control)`, `var(--pad-x-md)`) and not raw numbers. The large block at the bottom, starting with `/* Fluent System Icons`, is written by `icons/build.py`. Leave it alone.
 - `components/<Name>/README.md`: the rules for one component.
 - `components/<Name>/preview.html`: its preview. Line 1 (`<!-- @dsCard ... -->`) must stay.
 - `components/index.d.ts`: prop types, used as documentation.

@@ -3,7 +3,9 @@
 .st *, .st *::before, .st *::after { box-sizing: border-box; }
 .st p { margin: 0; max-width: none; }
 .st svg { display: block; flex: none; }
-.st [class^="ri-"] { font-size: 18px; line-height: 1; font-weight: 400; flex: none; }
+.st [class^="fi-"] { font-size: 18px; flex: none; }
+/* icons are filled in a black box, in the round main button and on a chosen tool */
+.I, .main, .btn.on, .app { --icon: var(--icon-on); } .I .btn { --icon: var(--icon-off); }
 .P { background: var(--surface); color: var(--text); } .G { background: var(--bg); color: var(--text); } .S { background: var(--surface-side); } .C { background: var(--control); } .C2 { background: var(--control-active); }
 .I { background: var(--inverse); color: var(--on-inverse); } .F { background: var(--float); color: var(--text); } .R { background: var(--accent); color: var(--on-accent); }
 .m { color: var(--muted); } .I .m { color: var(--inverse-muted); } .ft { color: var(--faint); } .rt { color: var(--accent-text); } .I .rt { color: var(--inverse-accent-text); }

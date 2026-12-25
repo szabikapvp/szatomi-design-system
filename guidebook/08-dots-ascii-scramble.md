@@ -22,7 +22,7 @@ Only decoration counts. Squares that say something are free: a chart, the batter
 | 16 | 12 + 4 | Rows in a large box, wallpapers |
 
 - A square that is off is the same color at 14%. It has no outline.
-- **Dotted pictures** are Remix icons on a grid of 18 × 18. The smallest is 72 px (cells of 4). They need that much room, so they are never in a volume pop-up or a button.
+- **Dotted pictures** are filled Fluent icons on a grid of 18 × 18. The smallest is 72 px (cells of 4). They need that much room, so they are never in a volume pop-up or a button.
 - They are for: empty screens, music without a cover, the lock screen, startup, weather, notifications without a picture, and widgets.
 - Never for text, numbers or the logo.
 

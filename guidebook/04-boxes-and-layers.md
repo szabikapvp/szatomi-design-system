@@ -14,9 +14,11 @@ There are no shadows, no gradients, no borders around panels, and no line thicke
 
 | Shape | Corner |
 | --- | --- |
-| Panel, white box on a page | 20 |
+| Panel that holds a grid of boxes | 32 |
+| Panel, white box on a page, box on a board | 20 |
 | Menu, dropdown, short message | 16 |
 | Button, field, tooltip, chart tile, a line or block in the bar | 10 |
+| Picture | 8 |
 | Tag, key, tick box | 6 |
 | Window | 4 |
 | Mark smaller than 10 px | 2 |
@@ -26,15 +28,26 @@ There are no shadows, no gradients, no borders around panels, and no line thicke
 
 | Outer | Gap 4 | Gap 8 | Gap 12 | Gap 16 | Gap 24 |
 | --- | --- | --- | --- | --- | --- |
+| 32 | 28 | 24 | 20 | 16 | 8 |
 | 20 | 16 | 12 | 8 | 4 | its own |
 | 16 | 12 | 8 | 4 | its own | its own |
 | 10 | 6 | 4 | its own | its own | its own |
 
-So a panel that holds boxes 12 px from its edge is 20, and the boxes in it are 8.
+**When a panel holds boxes, count from the inside out.** The box has 20, and the panel gets 20 + 12 = 32. The other way around, a panel of 20 would leave only 8 for its boxes, and they would look sharp. This goes for the control center, the launcher and the window switcher.
 
-![A cream panel, 20 px corners, with 12 px of padding and white boxes 12 px apart with 8 px corners. Each size is written on a thin line beside it.](pictures/nesting.png)
+**The larger a shape, the larger its corner.** A quarter of its height is about right: 10 for a control of 36, 20 for a box of 72. A box that covers more cells keeps the 20.
 
-**Circles** are for two things: a centrepiece, like a dial or a clock face, and the one round main button. No pills, no round tags, no circled numbers.
+![A cream panel, 32 px corners, with 12 px of padding and white boxes 12 px apart with 20 px corners. Each size is written on a thin line beside it.](pictures/nesting.png)
+
+**Circles** are for three things, and for nothing else:
+
+1. A centrepiece, like a dial or a clock face.
+2. The one round main button.
+3. A box on a board, when a circle fits what's in it better: a clock, a timer.
+
+A round box is as wide as it is high, with 12 px between its edge and what's in it. A few circles are an accent between the square boxes, so most boxes on a board stay square. A box with words, a list or a switch is never round. No pills, no round tags, no circled numbers.
+
+![Right: a board with a round clock and a round timer between square boxes. Wrong: the same board with round switches, a pill for the Wi-Fi and a round box with words in it.](pictures/round-boxes.png)
 
 ## What a panel is made of
 
@@ -91,5 +104,6 @@ No glass, no blur, no half transparent panels. Two things are allowed, because n
 ## Set while writing
 
 - The ring is 6 px, like in the drawing you picked.
+- Which boxes can be round. You named the clock and the timer, and said "some".
 - The dark layer is black at 45%.
 - The order of the layers.

@@ -6,7 +6,7 @@
 import SzAsciiField from "./SzAsciiField.vue";
 import SzGlyph from "./SzGlyph.vue";
 
-withDefaults(defineProps<{ title?: string; icon?: string }>(), { icon: "inbox" });
+withDefaults(defineProps<{ title?: string; icon?: string }>(), { icon: "mail-inbox" });
 </script>
 
 <template>

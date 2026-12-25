@@ -151,7 +151,8 @@
   --radius-xs: 4px; /* The least round a nested shape gets, such as a key hint inside a button. */
   --radius-sm: 6px; /* Tags, key hints, checkboxes, and shapes 4px inside a control. */
   --radius-md: 10px; /* Buttons, fields, rows and chart tiles. */
-  --radius-lg: 20px; /* Panels, cards and dialogs. */
+  --radius-lg: 20px; /* Panels, cards, dialogs and the boxes on a board. */
+  --radius-board: 32px; /* A panel that holds a grid of boxes: 20 for the box plus the 12px gap. The control center, the launcher, the window switcher. */
   --radius-float: 16px; /* Menus, messages and the command line when it has no list of commands. */
   --radius-full: 9999px; /* Dials, and the one main icon-only button. Nothing else. */
   --radius-window: 4px; /* Windows. */

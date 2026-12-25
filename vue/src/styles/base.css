@@ -51,7 +51,7 @@ body {
   }
 }
 
-/* Icon (Remix Icon font, loaded from the remixicon package) */
+/* Icon: a thin line, filled when on. The fonts are in icons/ */
 .sz-icon {
   display: inline-flex;
   align-items: center;
@@ -207,6 +207,7 @@ kbd.sz-kbd {
   background: var(--inverse-hover);
 }
 .sz-check-mark {
+  --icon: var(--icon-on);
   position: absolute;
   inset: 0;
   font-size: 18px;

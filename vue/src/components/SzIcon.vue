@@ -1,24 +1,20 @@
 <!--
-  SzIcon — a Remix Icon glyph (remixicon 4.9.1), always filled.
+  SzIcon — a Fluent icon: a thin line, filled when it is on.
   It inherits currentColor and the surrounding font size unless `size` is set.
 -->
 <script setup lang="ts">
 import { computed } from "vue";
 
 const props = defineProps<{
-  /** Remix name without the style suffix ("folder"), or a full "ri-…" class used as is. */
+  /** Fluent name with dashes, e.g. "folder". See guidebook/17-icon-list.md. */
   name: string;
+  /** Filled, for something that is on, such as a liked song. */
+  on?: boolean;
   /** Pixel number or any CSS length. */
   size?: number | string;
   /** Accessible name. Leave it out for icons next to text. */
   label?: string;
 }>();
-
-const iconClass = computed(() => {
-  // A full "ri-…" name is kept, because some Remix icons have no filled version.
-  if (props.name.startsWith("ri-")) return props.name.replace(/-line$/, "-fill");
-  return `ri-${props.name.replace(/-(line|fill)$/, "")}-fill`;
-});
 
 const sizeStyle = computed(() => {
   if (props.size == null) return undefined;
@@ -28,7 +24,7 @@ const sizeStyle = computed(() => {
 
 <template>
   <i
-    :class="['sz-icon', iconClass]"
+    :class="['sz-icon', `fi-${name}`, { 'fi-on': on }]"
     :style="sizeStyle"
     :role="label ? 'img' : undefined"
     :aria-label="label"

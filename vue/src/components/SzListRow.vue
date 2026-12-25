@@ -10,7 +10,7 @@ defineProps<{
   meta?: string;
   /** Shown in the lead column (a number or shortcut key). Replaced by an arrow when selected. */
   index?: number | string;
-  /** Remix icon for the lead column instead of an index. */
+  /** Icon for the lead column instead of an index. */
   icon?: string;
   /** Plain trailing text, e.g. a size. Use the #trailing slot for a tag. */
   trailing?: string;
@@ -35,7 +35,7 @@ defineEmits<{ click: [event: MouseEvent] }>();
       @click="$emit('click', $event)"
     >
       <span class="sz-lrow-lead" aria-hidden="true">
-        <SzIcon v-if="selected" name="arrow-right-s" />
+        <SzIcon v-if="selected" name="chevron-right" />
         <SzIcon v-else-if="icon" :name="icon" />
         <template v-else-if="index != null">{{ index }}</template>
       </span>

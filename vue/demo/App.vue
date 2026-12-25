@@ -140,21 +140,21 @@ function dismissToast(id: number) {
         <SzButton variant="primary" icon="play" kbd="⏎">Run</SzButton>
         <SzButton icon="folder-open">Open</SzButton>
         <SzButton variant="ghost">Cancel</SzButton>
-        <SzButton variant="danger" icon="delete-bin" @click="modalOpen = true">Delete</SzButton>
+        <SzButton variant="danger" icon="delete" @click="modalOpen = true">Delete</SzButton>
         <SzButton disabled>Disabled</SzButton>
         <SzMenu
           label="Actions"
           :items="[
             { label: 'Open', icon: 'folder-open', kbd: '⏎' },
-            { label: 'Rename', icon: 'pencil', kbd: 'r' },
+            { label: 'Rename', icon: 'edit', kbd: 'r' },
             { separator: true },
-            { label: 'Delete', icon: 'delete-bin', danger: true },
+            { label: 'Delete', icon: 'delete', danger: true },
           ]"
         />
       </div>
       <p class="body-sm">
         Press <SzKbd>⌘</SzKbd> <SzKbd>k</SzKbd> to search. Links read
-        <a class="sz-link" href="#">like this</a>. <SzIcon name="terminal-box" />
+        <a class="sz-link" href="#">like this</a>. <SzIcon name="window-console" />
       </p>
     </section>
 
@@ -214,7 +214,7 @@ function dismissToast(id: number) {
           <SzListRow title="homelab-setup.md" meta="edited yesterday" :index="2" selected>
             <template #trailing><SzTag tone="warn">stale</SzTag></template>
           </SzListRow>
-          <SzListRow title="Empty trash" meta="14 files · 2.1 MB" icon="delete-bin" danger />
+          <SzListRow title="Empty trash" meta="14 files · 2.1 MB" icon="delete" danger />
         </SzList>
       </SzPanel>
       <SzPanel flush>
@@ -242,9 +242,9 @@ function dismissToast(id: number) {
       <h2 class="body-sm">Glyphs</h2>
       <SzPanel>
         <div class="sz-row demo-glyphs">
-          <SzGlyph name="music-2" />
-          <SzGlyph name="moon" />
-          <SzGlyph name="notification-3" />
+          <SzGlyph name="music-note-2" />
+          <SzGlyph name="weather-moon" />
+          <SzGlyph name="alert" />
         </div>
       </SzPanel>
     </section>

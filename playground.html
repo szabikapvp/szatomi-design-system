@@ -67,13 +67,13 @@
       h(S.Button, { variant: 'primary', icon: 'play', kbd: '⏎' }, 'Run'),
       h(S.Button, { icon: 'folder-open' }, 'Open'),
       h(S.Button, { variant: 'ghost' }, 'Cancel'),
-      h(S.Button, { variant: 'danger', icon: 'delete-bin' }, 'Delete'),
+      h(S.Button, { variant: 'danger', icon: 'delete' }, 'Delete'),
       h(S.Button, { disabled: true }, 'Disabled')),
     h('div', { className: 'sz-row' },
       h(S.Button, { size: 'sm', icon: 'add' }, 'Small'),
       h(S.Button, { variant: 'primary', size: 'lg', iconEnd: 'arrow-right' }, 'Large primary'),
-      h(S.Button, { icon: 'settings-3', 'aria-label': 'Settings' }),
-      h(S.Button, { variant: 'ghost', icon: 'more-2', 'aria-label': 'More' }),
+      h(S.Button, { icon: 'settings', 'aria-label': 'Settings' }),
+      h(S.Button, { variant: 'ghost', icon: 'more-vertical', 'aria-label': 'More' }),
       h(S.Button, { variant: 'main', icon: 'arrow-up', 'aria-label': 'Back up now' })),
     h('div', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Links read ', h('a', { className: 'sz-link', href: '#' }, 'like this'), ' and turn darker while pressed.')));
 
@@ -83,20 +83,21 @@
   (function () {
   
   
-  var names = ['terminal-box','folder','file-text','search','add','delete-bin','settings-3','refresh','upload','server','sun','moon'];
+  var names = ['window-console','folder','document-text','search','add','delete','settings','arrow-sync','arrow-upload','server','weather-sunny','weather-moon'];
   ReactDOM.createRoot(document.getElementById('root-Icon')).render(h('div', { className: 'sz-stack' },
     h('div', { className: 'sz-row', style: { gap: 4 } }, names.map(function (n) {
       return h('div', { key: n, className: 'cell' }, h(S.Icon, { name: n, size: 20 }), h('span', null, n));
     })),
     h('div', { className: 'sz-row' },
-      h(S.Icon, { name: 'star', size: 18, label: 'Pinned' }),
-      h('span', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Always filled, 18px beside normal text'))));
+      h(S.Icon, { name: 'star', size: 18, label: 'Not a favorite' }),
+      h(S.Icon, { name: 'star', size: 18, on: true, label: 'Favorite' }),
+      h('span', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'A thin line, and filled when it is on. 18px beside normal text'))));
 
   })();
 
   /* ---- Glyph (from components/Glyph/preview.html) ---- */
   (function () {
-  ReactDOM.createRoot(document.getElementById('root-Glyph')).render(h('div', { className: 'sz-row', style: { gap: 32 } }, ['music-2', 'moon', 'home-5', 'cloud', 'notification-3', 'terminal-box'].map(function (n) { return h(S.Glyph, { key: n, name: n, size: 96 }); })));
+  ReactDOM.createRoot(document.getElementById('root-Glyph')).render(h('div', { className: 'sz-row', style: { gap: 32 } }, ['music-note-2', 'weather-moon', 'home', 'cloud', 'alert', 'window-console'].map(function (n) { return h(S.Glyph, { key: n, name: n, size: 96 }); })));
   })();
 
   /* ---- AsciiField (from components/AsciiField/preview.html) ---- */
@@ -210,7 +211,7 @@
   
   ReactDOM.createRoot(document.getElementById('root-Toggle')).render(h('div', { className: 'sz-stack', style: { maxWidth: 420, alignItems: 'flex-start' } },
     h(S.Toggle, { label: 'Difficulty', options: ['easy', 'medium', 'hard'] }),
-    h(S.Toggle, { label: 'View', size: 'sm', defaultValue: 'list', options: [{ value: 'list', label: 'List', icon: 'ri-list-unordered' }, { value: 'grid', label: 'Grid', icon: 'layout-grid' }] }),
+    h(S.Toggle, { label: 'View', size: 'sm', defaultValue: 'list', options: [{ value: 'list', label: 'List', icon: 'text-bullet-list-ltr' }, { value: 'grid', label: 'Grid', icon: 'grid' }] }),
     h(S.Toggle, { label: 'Sync', block: true, defaultValue: 'manual', options: ['auto', 'manual', { value: 'off', label: 'off', disabled: true }] })));
 
   })();
@@ -267,10 +268,10 @@
   ReactDOM.createRoot(document.getElementById('root-Menu')).render(h('div', { className: 'sz-row', style: { alignItems: 'flex-start', gap: 24 } },
     h(S.Menu, { label: 'Actions', defaultOpen: true, items: [
       { label: 'Open', icon: 'folder-open', kbd: '⏎' },
-      { label: 'Rename', icon: 'pencil', kbd: 'r' },
-      { label: 'Download', icon: 'download' },
+      { label: 'Rename', icon: 'edit', kbd: 'r' },
+      { label: 'Download', icon: 'arrow-download' },
       { separator: true },
-      { label: 'Delete', icon: 'delete-bin', kbd: 'del', danger: true }] }),
+      { label: 'Delete', icon: 'delete', kbd: 'del', danger: true }] }),
     h(S.Menu, { 'aria-label': 'More', items: [{ label: 'Copy path' }, { label: 'Show in files' }] })));
 
   })();
@@ -318,7 +319,7 @@
       { t: 'groceries.md', m: 'edited 2 min ago', tr: '1.2 KB' },
       { t: 'homelab-setup.md', m: 'edited yesterday', tr: h(S.Tag, { tone: 'warn' }, 'stale') },
       { t: 'ideas.md', m: 'edited 12 Oct', tr: '4.8 KB' },
-      { t: 'Empty trash', m: '14 files · 2.1 MB', icon: 'delete-bin', danger: true }
+      { t: 'Empty trash', m: '14 files · 2.1 MB', icon: 'delete', danger: true }
     ];
     return h(S.Panel, { title: 'Recent', flush: true }, h(S.List, null, rows.map(function (r, i) {
       return h(S.ListRow, { key: r.t, index: i + 1, icon: r.icon, danger: r.danger, title: r.t, meta: r.m, trailing: r.tr, selected: i === sel, onClick: function () { set(i); } });
@@ -413,7 +414,7 @@
   (function () {
   
   
-  ReactDOM.createRoot(document.getElementById('root-EmptyState')).render(h('div', { style: { maxWidth: 480 } }, h(S.Panel, null, h(S.EmptyState, { icon: 'file-text', title: 'No notes yet',
+  ReactDOM.createRoot(document.getElementById('root-EmptyState')).render(h('div', { style: { maxWidth: 480 } }, h(S.Panel, null, h(S.EmptyState, { icon: 'document-text', title: 'No notes yet',
     action: h(S.Button, { variant: 'primary', icon: 'add', kbd: 'n' }, 'New note') }, 'Write your first one and it will show up here.'))));
 
   })();
@@ -424,7 +425,7 @@
   
   ReactDOM.createRoot(document.getElementById('root-Tooltip')).render(h('div', { className: 'sz-row', style: { paddingTop: 44, paddingLeft: 24, gap: 16 } },
     h(S.Tooltip, { open: true, content: ['Search ', h(S.Kbd, { key: 'k' }, '/')] }, h(S.Button, { variant: 'ghost', icon: 'search', 'aria-label': 'Search' })),
-    h(S.Tooltip, { content: 'Settings' }, h(S.Button, { icon: 'settings-3', 'aria-label': 'Settings' }))));
+    h(S.Tooltip, { content: 'Settings' }, h(S.Button, { icon: 'settings', 'aria-label': 'Settings' }))));
 
   })();
 
@@ -436,7 +437,7 @@
     function DemoModal() {
       var s = React.useState(false), open = s[0], set = s[1];
       return h('div', null,
-        h(S.Button, { variant: 'danger', icon: 'delete-bin', onClick: function () { set(true); } }, 'Delete note'),
+        h(S.Button, { variant: 'danger', icon: 'delete', onClick: function () { set(true); } }, 'Delete note'),
         h(S.Modal, { open: open, onClose: function () { set(false); }, alert: true, title: 'Delete groceries.md?',
           actions: [h(S.Button, { key: 'c', variant: 'ghost', onClick: function () { set(false); } }, 'Cancel'), h(S.Button, { key: 'd', variant: 'danger', onClick: function () { set(false); } }, 'Delete')] },
           'The note and its 3 attachments go to the trash. You can restore them for 30 days.'));

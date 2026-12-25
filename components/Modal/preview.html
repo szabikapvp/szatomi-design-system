@@ -11,7 +11,7 @@
     function Demo() {
       var s = React.useState(true), open = s[0], set = s[1];
       return h('div', null,
-        h(S.Button, { variant: 'danger', icon: 'delete-bin', onClick: function () { set(true); } }, 'Delete note'),
+        h(S.Button, { variant: 'danger', icon: 'delete', onClick: function () { set(true); } }, 'Delete note'),
         h(S.Modal, { open: open, onClose: function () { set(false); }, alert: true, title: 'Delete groceries.md?',
           actions: [h(S.Button, { key: 'c', variant: 'ghost', onClick: function () { set(false); } }, 'Cancel'), h(S.Button, { key: 'd', variant: 'danger', onClick: function () { set(false); } }, 'Delete')] },
           'The note and its 3 attachments go to the trash. You can restore them for 30 days.'));

@@ -131,6 +131,7 @@ function onKeydown(event: KeyboardEvent) {
 .sz-toggle-opt[aria-checked="true"],
 .sz-toggle-opt[aria-checked="true"]:hover,
 .sz-toggle-opt[aria-checked="true"]:active {
+  --icon: var(--icon-on);
   background: var(--inverse);
   color: var(--on-inverse);
 }

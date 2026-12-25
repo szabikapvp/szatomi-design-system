@@ -23,7 +23,7 @@ function toggle() {
   <SzButton
     variant="ghost"
     :size="size"
-    :icon="theme === 'dark' ? 'sun' : 'moon'"
+    :icon="theme === 'dark' ? 'weather-sunny' : 'weather-moon'"
     :aria-label="`Switch to ${next} theme`"
     :title="`Switch to ${next} theme`"
     @click="toggle"

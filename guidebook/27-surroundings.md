@@ -6,7 +6,7 @@ Four kinds, each as a pair for light and dark mode. None of them moves.
 
 ![Four wallpapers: a picture made of large square dots, the logo very large and cut by the edge, a field of ASCII characters, and a plain color.](pictures/wallpapers.png)
 
-1. **A picture in square dots.** One Remix icon or one photo, in cells of 16 px or more.
+1. **A picture in square dots.** One icon or one photo, in cells of 16 px or more.
 2. **The logo, very large.** At least twice as wide as the screen, cut off by its edges, only two tones apart from the ground.
 3. **An ASCII field.** Over the whole screen, with one denser area away from the middle.
 4. **One plain color:** cream or black.

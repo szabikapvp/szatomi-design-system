@@ -8,7 +8,7 @@ Small things that appear for a moment. They used to be borrowed from other progr
 
 - The screen stands still and gets darker, black at 45%. What you select stays bright.
 - **Dimension lines** along two sides show the size while you drag.
-- A small white toolbar sits 12 px below the area: area, window, display, copy text, read a QR code. Icons with tooltips. The current one is black.
+- A small white toolbar sits 12 px below the area: area, window, display, copy text, read a QR code. Icons with tooltips. The current one is black and its icon is filled.
 - Enter or letting go takes it. Arrow keys move the area by 1 px, with Shift by 10.
 - It is copied right away, with a shutter sound. **A small picture waits in the bottom right corner** for 6 seconds: click it to draw on it or to save it, drag it into another window, or throw it to the right to get rid of it.
 - Text and QR codes: what was found is in a small panel at the same place, already copied.

@@ -2,10 +2,23 @@
 
 ## Icons
 
-- Remix Icon only, always the filled version. Nothing is drawn by hand and nothing is mixed in.
-- 18 px beside text, 20 beside a title, 24 when it is alone in a box.
+- Fluent System Icons only, the ones Microsoft makes. Nothing is drawn by hand and no other pack is mixed in.
+- One meaning has one icon everywhere. The [icon list](17-icon-list.md) says which.
+- **An icon is a thin line. It fills in when something is on.**
+- 18 px beside text, 20 beside a title, 24 when it is alone in a box. At 18 px the line is 1.1 px, about as thick as the letters beside it.
 - An icon has the color of the text beside it.
 - The space beside an icon is smaller than beside text, because an icon carries its own empty space: 10 instead of 16 in a normal button.
+
+**Filled** in these cases, and in no other:
+
+1. In a black box, because black means on, selected or happening now: Wi-Fi that is on, the current page in a list, the chosen tool, a notification in the bar.
+2. When the icon itself is the switch: the heart of a song you like, the pin of something you pinned.
+3. In the round main button.
+4. When it is a large one in square dots, on or off, because squares need a solid shape to be recognized.
+
+A black main button isn't on, so its icon stays a line. So do the icons in the bar, which only tell you something. In a block that fills up, the icon fills exactly where the black passes under it. Batteries and the record sign always stay lines, because Fluent draws their filled ones reversed: a full battery would look empty.
+
+![Three pairs, first off and then on. The Wi-Fi box is white with a thin icon, then black with a filled one. The heart is a thin line, then filled. A row with a folder is white with a thin icon, then black with a filled one.](pictures/icon-on.png)
 
 **In a button** only where it helps to find the action faster. **In a right-click menu** every row has one.
 
@@ -23,12 +36,14 @@ From 72 px up, an icon is drawn in square dots. See [Dots, ASCII and scramble](0
 ## Pictures
 
 - Album covers and photos keep their colors.
-- **A picture goes all the way to the edge of its box** and takes the box's corner. There is no frame of padding around it.
-- If text sits beside a picture in the same box, the picture touches the box's edges on its own sides.
+- **A picture never touches the edge of its box.** It has the same space above, below and beside it: 12 in a panel and in a box on a board, in a row as much as the text has beside it, 4 in a small card you choose from.
+- Its corners follow the box: 8 in a panel and in a box on a board, which both have 20, and 6 in a card with 10.
+- Text beside it starts 16 px away.
+- A picture with nothing beside it, as in a gallery, is its own box. A video that plays fills its window.
 - Text never sits on a picture. If it has to, it gets a box of its own.
 - A picture never changes the colors around it.
 
-![Right: a cover that fills the left side of a player up to its edges. Wrong: a cover with a white frame around it, and a player tinted in the colors of the cover.](pictures/pictures.png)
+![Right: a cover with the same white space above, below and beside it. Wrong: a cover that touches the edges of its box, and a player tinted in the colors of the cover.](pictures/pictures.png)
 
 ## App icons
 
@@ -59,5 +74,9 @@ Something that should have a picture and doesn't, gets a dotted icon of what it 
 
 ## Set while writing
 
-- 24 px for an icon alone in a box: it is the size Remix icons are drawn at, so they are sharpest.
+- 24 px for an icon alone in a box: it is the size these drawings are made for, so they are sharpest.
+- Fluent draws many icons again for 16, 20 and 28 px. We always use the one for 24, so every line has the same thickness.
+- Everything about filled icons beyond "when something is on": the round main button, the black main button, the bar, and blocks that fill up.
+- An icon with a small sign in the corner, such as a folder with an arrow, is hard to read at 18 px. Take a plain one where there is one.
 - The people pattern's 5 × 5 squares.
+- How much space a picture has in a row and in a small card, and that a picture alone has none.

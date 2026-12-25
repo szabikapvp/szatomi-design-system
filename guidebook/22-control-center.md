@@ -4,12 +4,12 @@
 
 A cream panel full of white boxes that you arrange yourself.
 
-- Cells of 72 px, 12 px apart, 12 px of padding, 20 px corners outside and 8 px inside.
+- Cells of 72 px, 12 px apart, 12 px of padding, 20 px corners on the boxes and 32 on the panel.
 - Four cells wide: 348 px. As high as what's in it, and at most as high as the screen without the bar and 12 px around.
 - It opens where you last put it. The first time, at the bottom left above its button.
 - At the top is the launcher's field. Typing goes into it right away.
 
-![The control center: a search field at the top, a large clock, Wi-Fi and Bluetooth boxes with black for on, tall blocks for volume and brightness, a black music box, and boxes for the processor, memory and graphics.](pictures/control-center.png)
+![The control center: a search field at the top, a large round clock, Wi-Fi and Bluetooth boxes with black for on, tall blocks for volume and brightness, a black music box, and boxes for the processor, memory and graphics.](pictures/control-center.png)
 
 ## Its six places
 
@@ -35,13 +35,14 @@ It can be in every corner, and in the middle at the top and at the bottom, alway
 | 4 × 2 | 324 × 156 | Music with its cover, three values in one box |
 
 - Every box says in its description which sizes it has. It has at least two.
+- **A clock and a timer are round,** because a circle fits them better. They cover 2 × 2 cells. The other boxes are square, see [Boxes and layers](04-boxes-and-layers.md).
 - The same box at two sizes shows more or less of the same thing. It never becomes something else.
 
 ![The Wi-Fi box in three sizes and the processor box in three sizes.](pictures/box-sizes.png)
 
 ## What a click does
 
-- **A box with a switch and a page** (Wi-Fi, Bluetooth, sound): the icon switches it, the rest opens the page. The icon sits in its own gray square of 36 px, so you can see that it is a button.
+- **A box with a switch and a page** (Wi-Fi, Bluetooth, sound): the icon switches it, the rest opens the page. The icon sits in its own gray square of 48 px, 12 px from the left, the top and the bottom, so you can see that it is a button.
 - **In 72 × 72 there is no rest:** a click switches it, a right click opens the page.
 - **A box that only shows something** (processor, disk): a click opens its page.
 - When it is on, the whole box is black.
@@ -50,16 +51,16 @@ It can be in every corner, and in the middle at the top and at the bottom, alway
 
 | Box | Look |
 | --- | --- |
-| Wi-Fi, Bluetooth, do not disturb, light and dark, screen recording, autoclicker | Icon and word, black when on. Recording and the autoclicker also show their red square |
-| Volume, brightness | A tall block that fills up from the bottom, icon at the bottom |
+| Wi-Fi, Bluetooth, do not disturb, light and dark, screen recording, autoclicker | Icon and word, black with a filled icon when on. Recording and the autoclicker also show their red square |
+| Volume, brightness | A tall block that fills up from the bottom. The icon is at the bottom, 24 px from three sides |
 | Processor, memory, graphics | Number at the top, columns of square dots, name at the bottom |
 | Everything in one | Those three next to each other in one 4 × 2 box |
 | Disk, battery | Number, a row of squares, name |
 | Temperatures | Rows: name and degrees |
-| Clock | A face with a red second hand |
+| Clock | Round: a face with a red second hand |
 | Calendar | The month, today in red |
-| Timer | A dial |
-| Music | Always black: title, moving dots, buttons. With cover from 4 × 2 on |
+| Timer | Round: a dial with the time left |
+| Music | Always black: title, moving dots, buttons. From 4 × 2 on with the cover, 12 px from the edges |
 | Visualizer | Only the moving dots |
 | Notes | The first lines of the newest one |
 | Your servers | "14 of 14" and the name. Red words if one is down. There is no page behind it |
@@ -75,7 +76,7 @@ Wi-Fi, Bluetooth and sound have such pages. They are the same as in [Settings](2
 
 - Hold a box for 500 ms. The grid appears as thin lines, and the box lifts out and leaves a dashed line in its place.
 - A box you let go falls into its place with a little bounce.
-- Drag it by its lower right corner to change its size. Dimension lines count in cells: 2 × 1.
+- Drag it by its lower right corner to change its size. Dimension lines count in cells: 2 × 1. For a round box it is the corner of its cells.
 - Below the board is a list of the boxes that aren't on it. Drag one in, or drag one back to remove it.
 - Esc or a click outside ends it. Everything is saved right away.
 

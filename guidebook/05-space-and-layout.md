@@ -9,6 +9,7 @@ Everything sits on a grid of 4 px.
 | Between boxes | 12 |
 | Around the content of a panel or page box | 24, the same on every side |
 | Around the content of a box on a board | 12 |
+| Around a picture, and around an icon's gray square | 12, the same above, below and beside it |
 | Between the edge of a panel and a highlighted row | 8 at the sides and at the bottom |
 | Between a highlight's edge and its text | 16 |
 | Inside a button | 8 above and below, 16 beside text, 10 beside an icon |
@@ -18,6 +19,15 @@ Everything sits on a grid of 4 px.
 | Between windows | 2 |
 
 **Padding is even.** The space under the last thing is the same as the space beside it. If a line of text makes the bottom look larger, take the difference away.
+
+**What stands at the end of a box is as far from the side as from the top and the bottom.** This goes for an icon's gray square, a picture, and the icon in a block that fills up.
+
+- The smallest of the three distances is the right one. Don't make it larger. Make the thing itself larger until the other two are the same, and keep a square a square.
+- In a box of 72 px with 12 around, an icon's square is 48. In a box of 156, a picture is 132.
+- An icon without a square stays where it would be with one, in the middle of the 72 × 72 at that end.
+- Only a button and a row have their own distances beside the icon, 10 and 16, because a word follows it.
+
+![Right: a Wi-Fi box with a gray square 12 px from the left, the top and the bottom, and a block whose icon is 24 px from three sides. Wrong: the square has 12 px beside it and 18 above and below, and the icon sits closer to the bottom than to the sides.](pictures/even.png)
 
 ![A white panel with 24 px of padding on all four sides, and next to it a panel with a highlighted row that stops 8 px from the sides and the bottom, with 16 px beside its text.](pictures/padding.png)
 

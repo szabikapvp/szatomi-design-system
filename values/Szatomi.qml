@@ -75,7 +75,8 @@ QtObject {
     readonly property int radiusXs: 4 // The least round a nested shape gets, such as a key hint inside a button.
     readonly property int radiusSm: 6 // Tags, key hints, checkboxes, and shapes 4px inside a control.
     readonly property int radiusMd: 10 // Buttons, fields, rows and chart tiles.
-    readonly property int radiusLg: 20 // Panels, cards and dialogs.
+    readonly property int radiusLg: 20 // Panels, cards, dialogs and the boxes on a board.
+    readonly property int radiusBoard: 32 // A panel that holds a grid of boxes: 20 for the box plus the 12px gap. The control center, the launcher, the window switcher.
     readonly property int radiusFloat: 16 // Menus, messages and the command line when it has no list of commands.
     readonly property int radiusFull: 9999 // Dials, and the one main icon-only button. Nothing else.
     readonly property int radiusWindow: 4 // Windows.

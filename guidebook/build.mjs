@@ -26,7 +26,12 @@ const inline = (text) => {
     .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${/^#[0-9a-f]{6}$/i.test(code[i]) ? `<i class="swatch" style="background:${code[i]}"></i>` : ""}${code[i]}</code>`);
 };
 
+const iconNames = JSON.parse(read("icons/names.json", root));
+
 const list = (lines) => {
+  /* "- Folder: `folder`" in every line: draw the icons */
+  const icons = lines.map((l) => l.match(/^- (.+): `([a-z0-9-]+)`$/));
+  if (icons.every((m) => m && iconNames[m[2]])) return `<ul class="icons">${icons.map((m) => `<li><i class="fi-${m[2]}"></i><i class="fi-${m[2]} fi-on"></i><span>${inline(m[1])}<br><code>${m[2]}</code></span></li>`).join("")}</ul>`;
   let out = "", item = [];
   const close = () => { if (item.length) out += `<li${item.box ? ' class="todo"' : ""}>${item.box ? `<label><input type="checkbox"><span>${inline(item[0])}</span></label>` : inline(item[0])}</li>`; item = []; };
   const ordered = /^\d+\./.test(lines[0]);
@@ -98,15 +103,15 @@ const html = `<!DOCTYPE html>
 <title>The szatomi guidebook</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="${base}tokens.css">
-<link rel="stylesheet" href="${page}icons.css">
+<link rel="stylesheet" href="${base}icons/fluent.css">
 <link rel="stylesheet" href="${page}kit.css">
 <link rel="stylesheet" href="${page}page.css">
 </head>
 <body>
 <div class="app-frame">
   <div class="side">
-    <div class="brand"><a href="#start" aria-label="szatomi guidebook, start"><svg viewBox="0 0 1360 288" width="104" height="22" aria-hidden="true"><path fill="currentColor" d="${logo}"/></svg></a><button type="button" class="btn q io" id="theme" aria-label="Light or dark"><i class="ri-contrast-2-fill"></i></button></div>
-    <label class="fld" id="find"><i class="ri-search-fill"></i><input type="text" placeholder="Find a rule" aria-label="Find a rule" autocomplete="off"></label>
+    <div class="brand"><a href="#start" aria-label="szatomi guidebook, start"><svg viewBox="0 0 1360 288" width="104" height="22" aria-hidden="true"><path fill="currentColor" d="${logo}"/></svg></a><button type="button" class="btn q io" id="theme" aria-label="Light or dark"><i class="fi-circle-half-fill"></i></button></div>
+    <label class="fld" id="find"><i class="fi-search"></i><input type="text" placeholder="Find a rule" aria-label="Find a rule" autocomplete="off"></label>
     <nav id="nav">${nav}</nav>
     <div id="found" hidden></div>
   </div>
@@ -122,10 +127,11 @@ ${["glyphs", "kit", "rules", "shell", "page"].map((f) => `<script src="${page}${
 `;
 
 if (alone) {
-  mkdirSync(`${alone}/fonts`, { recursive: true });
+  for (const f of ["fonts", "icons"]) mkdirSync(`${alone}/${f}`, { recursive: true });
   cpSync(new URL("page/", here), `${alone}/page`, { recursive: true });
   copyFileSync(new URL("tokens.css", root), `${alone}/tokens.css`);
   for (const f of ["Geist-Variable.woff2", "GeistMono-Variable.woff2", "LICENSE-Geist.txt"]) copyFileSync(new URL(`fonts/${f}`, root), `${alone}/fonts/${f}`);
+  for (const f of ["fluent.css", "FluentLine.woff2", "FluentFilled.woff2", "LICENSE-Fluent.txt"]) copyFileSync(new URL(`icons/${f}`, root), `${alone}/icons/${f}`);
   writeFileSync(`${alone}/index.html`, html);
 } else writeFileSync(new URL("index.html", here), html);
 console.log(`${chapters.length} chapters, ${(html.match(/data-pic/g) || []).length} pictures`);

@@ -42,7 +42,7 @@ watchEffect(() => {
         :disabled="disabled"
         :aria-describedby="hint ? `${inputId}-hint` : undefined"
       />
-      <SzIcon :name="indeterminate ? 'subtract' : 'check'" class="sz-check-mark" />
+      <SzIcon :name="indeterminate ? 'subtract' : 'checkmark'" class="sz-check-mark" />
     </span>
     <span v-if="label || hint" class="sz-check-text">
       <label v-if="label" class="sz-check-label" :for="inputId">{{ label }}</label>

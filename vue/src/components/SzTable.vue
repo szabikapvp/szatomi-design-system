@@ -75,7 +75,7 @@ function ariaSort(column: TableColumn<Row>) {
 
 function sortIcon(key: string) {
   const dir = sortDir(key);
-  return dir === "asc" ? "arrow-up-s" : dir === "desc" ? "arrow-down-s" : "expand-up-down";
+  return dir === "asc" ? "chevron-up" : dir === "desc" ? "chevron-down" : "chevron-up-down";
 }
 
 function keyOf(row: Row, index: number) {

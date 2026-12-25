@@ -20,7 +20,7 @@ createApp(App).use(Szatomi).mount("#app");
 you need instead, import the styles once and then the components:
 
 ```ts
-import "szatomi-vue"; // styles: Remix Icon, tokens.css with the fonts, base.css
+import "szatomi-vue"; // styles: the icon fonts, tokens.css with the fonts, base.css
 import { SzButton, SzTable } from "szatomi-vue";
 ```
 
@@ -44,6 +44,7 @@ npm run format     # Prettier, with the settings in .prettierrc.json
 | `src/types.ts`           | Shared prop types: options, table columns, menu items, tabs…                      |
 | `src/utils.ts`           | `normaliseOptions`, `setTheme`, `getTheme`, the dot and ASCII drawing, the focusable-element selector        |
 | `src/styles/tokens.css`  | Every design token as a CSS variable, plus the Geist and Geist Mono fonts |
+| `src/styles/icons/`      | The Fluent icons as two fonts, written by `icons/build.py` in the folder above    |
 | `src/styles/base.css`    | Page basics, layout helpers, and the styles shared by fields and by choices       |
 | `src/components/Sz*.vue` | One component per file                                                            |
 
@@ -74,8 +75,8 @@ The components look and behave like the `window.Szatomi` React bundle, with Vue 
 | Status and feedback  | `SzStatusLine`, `SzToastRegion`, `SzProgress`, `SzSpinner`, `SzEmptyState`                |
 | Foundations          | `SzIcon`, `SzGlyph`, `SzAsciiField`, `SzScramble`, `SzThemeToggle`                                                                 |
 
-The rules behind them (fills before borders, 2:1 padding, nested corners, filled icons, circles only as
-centrepieces, no shadows or gradients) are in the design system's [README](../README.md).
+The rules behind them (fills before borders, 2:1 padding, nested corners, thin icons that fill in when on, circles only as
+centrepieces, the main button and clocks or timers on a board, no shadows or gradients) are in the design system's [README](../README.md).
 
 ## Keeping it in step
 

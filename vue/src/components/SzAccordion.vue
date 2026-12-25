@@ -43,7 +43,7 @@ function toggle(value: string) {
           @click="toggle(item.value)"
         >
           <SzIcon
-            :name="isOpen(item.value) ? 'arrow-down-s' : 'arrow-right-s'"
+            :name="isOpen(item.value) ? 'chevron-down' : 'chevron-right'"
             class="sz-acc-chev"
           />
           <span class="sz-acc-title">{{ item.title }}</span>

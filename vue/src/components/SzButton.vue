@@ -13,9 +13,9 @@ const props = withDefaults(
     variant?: "primary" | "secondary" | "ghost" | "danger" | "main";
     /** 32 / 36 / 48 px tall. */
     size?: "sm" | "md" | "lg";
-    /** Remix icon before the label. */
+    /** Icon before the label. */
     icon?: string;
-    /** Remix icon after the label. */
+    /** Icon after the label. */
     iconEnd?: string;
     /** Shortcut hint shown in a key box, e.g. "⏎" or "⌘K". */
     kbd?: string;
@@ -162,6 +162,7 @@ const ariaLabel = computed(
 }
 /* The one main action of a screen: a red circle, icon only */
 .sz-btn-main {
+  --icon: var(--icon-on);
   width: var(--control-main);
   height: var(--control-main);
   padding: 0;

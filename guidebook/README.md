@@ -50,6 +50,7 @@ It is written for two readers: Tomi while designing, and Claude or another AI to
 14. [Keyboard, mouse and touch](14-keyboard-mouse-touch.md)
 15. [Words](15-words.md)
 16. [Kinds of software](16-kinds-of-software.md)
+17. [Icon list](17-icon-list.md)
 
 **The shell**
 

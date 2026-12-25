@@ -8,9 +8,9 @@
 */
 import type { App } from "vue";
 
-// Styles, in order: icon font, tokens (with the fonts), then the shared base.
+// Styles, in order: icon fonts, tokens (with the fonts), then the shared base.
 // Each component carries its own styles in its .vue file.
-import "remixicon/fonts/remixicon.css";
+import "./styles/icons/fluent.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 

@@ -18,11 +18,13 @@ Go through it before something is finished. Every line can be answered with yes 
 - [ ] No shadow, no gradient, nothing see-through, no line thicker than 1 px except the keyboard ring.
 - [ ] No border around a panel or a box.
 - [ ] Inner corners are the outer corner minus the gap, and never below 4.
-- [ ] Circles are only a centrepiece or the round main button.
+- [ ] Circles are only a centrepiece, the round main button, or a clock or timer on a board.
 - [ ] Padding is the same on all four sides.
+- [ ] An icon's square, a picture and the icon in a block are as far from the side as from the top and the bottom.
 - [ ] There are two levels of boxes at most.
 - [ ] Four text sizes at most. Titles and large numbers are Regular.
-- [ ] Icons are Remix, filled, 18 px beside text, with 10 px on their side.
+- [ ] Icons are Fluent, from the list, 18 px beside text, with 10 px on their side.
+- [ ] They are thin lines, and filled only when something is on.
 - [ ] Units are in gray, and large numbers are grouped: 12 480.
 - [ ] Square dots land on whole pixels and are never text.
 - [ ] There is one decoration at most, and there is one if the view is an important one.

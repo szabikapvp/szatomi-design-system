@@ -42,6 +42,9 @@ ul, ol { padding: 0; list-style: none; }
 .text li { position: relative; padding-left: 24px; }
 .text li + li { margin-top: 6px; }
 .text ul > li:not(.todo)::before { content: ""; position: absolute; left: 4px; top: 9px; width: 6px; height: 6px; background: var(--border-strong); }
+.text ul.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 20px 12px; font: var(--text-body-sm); }
+.text ul.icons > li { display: flex; align-items: center; gap: 12px; padding: 0; margin: 0; min-width: 0; } .text ul.icons > li::before { display: none; }
+.icons i { font-size: 24px; flex: none; } .icons code { background: none; padding: 0; font-size: 13px; line-height: 18px; color: var(--muted); }
 .text ol { counter-reset: n; } .text ol > li { counter-increment: n; }
 .text ol > li::before { content: counter(n); position: absolute; left: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 code { font: 14px/20px var(--font-mono); background: var(--control); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }

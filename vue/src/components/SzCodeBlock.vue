@@ -54,7 +54,7 @@ onBeforeUnmount(() => window.clearTimeout(resetTimer));
         v-if="copy"
         variant="ghost"
         size="sm"
-        :icon="copied ? 'check' : 'file-copy'"
+        :icon="copied ? 'checkmark' : 'copy'"
         @click="copyCode"
       >
         {{ copied ? "Copied" : "Copy" }}

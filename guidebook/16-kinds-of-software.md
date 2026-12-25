@@ -41,7 +41,7 @@ The same rules, applied to five kinds. For each: what is special, and the one th
 
 ## Music and video
 
-- The cover or the picture is the largest thing and touches the edge of its box.
+- The cover is the largest thing, with the same space on every side. A video fills its window.
 - The rest stays black and white. The cover's colors never spread.
 - Play is the one round red button.
 - The position is the shape of the song in square dots, with a red pointer.

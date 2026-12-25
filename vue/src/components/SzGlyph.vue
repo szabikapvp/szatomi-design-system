@@ -1,5 +1,5 @@
 <!--
-  SzGlyph — a large centrepiece icon drawn in square dots, made from any Remix icon.
+  SzGlyph — a large centrepiece icon drawn in square dots, made from any icon.
   Use it at 72px and up, one per view. Never draw letters or numbers in dots.
 -->
 <script setup lang="ts">
@@ -8,7 +8,7 @@ import { dotPath } from "../utils";
 
 const props = withDefaults(
   defineProps<{
-    /** Remix name, e.g. "music-2". */
+    /** Icon name, e.g. "music-note-2". */
     name: string;
     size?: number;
     /** Accessible name. Leave it out when text beside it says the same. */

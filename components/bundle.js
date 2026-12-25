@@ -7,11 +7,8 @@
   var uid = 0;
 
   function Icon(p) {
-    var name = p.name.indexOf("ri-") === 0 ? p.name : "ri-" + p.name;
-    name = name.replace(/-line$/, "-fill"); // always the filled style
-    if (p.name.indexOf("ri-") !== 0 && !/-fill$/.test(name)) name += "-fill"; // a full "ri-…" name is kept, because some Remix icons have no filled version
     var style = p.size ? { fontSize: p.size } : undefined;
-    return h("i", { className: cx("sz-icon", name, p.className), style: style,
+    return h("i", { className: cx("sz-icon", "fi-" + p.name, p.on && "fi-on", p.className), style: style,
       role: p.label ? "img" : undefined, "aria-label": p.label, "aria-hidden": p.label ? undefined : "true" });
   }
 
@@ -67,19 +64,19 @@
   /* Only for a button that stands on its own. Labels in a list (menus, tabs, links, options) keep still. */
   function label(x) { return typeof x === "string" || typeof x === "number" ? h(Scramble, { key: "l", text: x }) : x; }
 
-  /* Draws a Remix icon on a canvas and returns an SVG path of square dots. */
+  /* Draws a filled icon on a canvas and returns an SVG path of square dots. */
   function dotPath(name, n, gap) {
     var probe = document.createElement("i");
-    probe.className = "ri-" + name.replace(/^ri-/, "").replace(/-(line|fill)$/, "") + "-fill";
+    probe.className = "fi-" + name;
     document.body.appendChild(probe);
     var char = getComputedStyle(probe, "::before").content.replace(/["']/g, "");
     probe.remove();
     if (!char || char === "none") return Promise.resolve("");
-    return document.fonts.load("24px remixicon", char).then(function () {
+    return document.fonts.load("24px 'Fluent Filled'", char).then(function () {
       var s = 8, px = n * s, canvas = document.createElement("canvas");
       canvas.width = canvas.height = px;
       var ctx = canvas.getContext("2d", { willReadFrequently: true });
-      ctx.font = px + "px remixicon";
+      ctx.font = px + "px 'Fluent Filled'";
       var m = ctx.measureText(char);
       ctx.fillText(char, (px - m.width) / 2, (px + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2);
       var data = ctx.getImageData(0, 0, px, px).data, d = "", w = 1 - gap;
@@ -198,7 +195,7 @@
 
   function ListRow(p) {
     var tag = p.href ? "a" : "button";
-    var lead = p.selected ? h(Icon, { name: "arrow-right-s" }) : (p.icon ? h(Icon, { name: p.icon }) : (p.index != null ? String(p.index) : ""));
+    var lead = p.selected ? h(Icon, { name: "chevron-right" }) : (p.icon ? h(Icon, { name: p.icon }) : (p.index != null ? String(p.index) : ""));
     return h("li", null, h(tag, { className: cx("sz-lrow", p.danger && "sz-lrow-danger", p.className), href: p.href, type: p.href ? undefined : "button",
         onClick: p.onClick, "aria-current": p.selected ? "true" : undefined },
       h("span", { className: "sz-lrow-lead", "aria-hidden": "true" }, lead),
@@ -225,7 +222,7 @@
     return h("div", { className: cx("sz-status", "sz-status-" + tone, p.className), role: tone === "error" ? "alert" : "status" },
       h("span", { className: "sz-status-msg" }, p.children),
       p.action || null,
-      p.onDismiss ? h("button", { type: "button", className: "sz-status-x", "aria-label": "Dismiss", title: "Dismiss (esc)", onClick: p.onDismiss }, h(Icon, { name: "close" })) : null);
+      p.onDismiss ? h("button", { type: "button", className: "sz-status-x", "aria-label": "Dismiss", title: "Dismiss (esc)", onClick: p.onDismiss }, h(Icon, { name: "dismiss" })) : null);
   }
 
   function Name(p) {
@@ -303,7 +300,7 @@
         h("select", Object.assign({ id: id, className: cx("sz-select", empty && "sz-select-empty"), "aria-invalid": p.error ? "true" : undefined, "aria-describedby": desc }, rest),
           p.placeholder ? h("option", { value: "", disabled: true }, p.placeholder) : null,
           opts.map(function (o) { return h("option", { key: o.value, value: o.value, disabled: o.disabled }, o.label); })),
-        h(Icon, { name: "arrow-down-s", className: "sz-select-chev" }));
+        h(Icon, { name: "chevron-down", className: "sz-select-chev" }));
     });
   }
 
@@ -321,7 +318,7 @@
     return h("div", { className: cx("sz-check", p.disabled && "sz-check-disabled", p.className) },
       h("span", { className: "sz-check-box" },
         h("input", Object.assign({ ref: ref, id: id, type: "checkbox", className: "sz-check-input", "aria-describedby": p.hint ? id + "-hint" : undefined }, rest)),
-        h(Icon, { name: p.indeterminate ? "subtract" : "check", className: "sz-check-mark" })),
+        h(Icon, { name: p.indeterminate ? "subtract" : "checkmark", className: "sz-check-mark" })),
       choiceText(id, p.label, p.hint));
   }
 
@@ -406,13 +403,13 @@
     var c = useControlled(p.page, p.defaultPage || 1, p.onChange), page = c[0], set = c[1];
     function go(n) { if (n >= 1 && n <= count && n !== page) set(n); }
     return h("nav", { "aria-label": p.label || "Pagination", className: cx("sz-pages", p.className) },
-      h(Button, { variant: "ghost", size: "sm", icon: "arrow-left-s", "aria-label": "Previous page", title: "Previous page", disabled: page <= 1, onClick: function () { go(page - 1); } }),
+      h(Button, { variant: "ghost", size: "sm", icon: "chevron-left", "aria-label": "Previous page", title: "Previous page", disabled: page <= 1, onClick: function () { go(page - 1); } }),
       pageList(page, count, p.siblings != null ? p.siblings : 1).map(function (x) {
         if (typeof x === "string") return h("span", { key: x, className: "sz-pages-gap", "aria-hidden": "true" }, "…");
         return h("button", { key: x, type: "button", className: "sz-pg", "aria-current": x === page ? "page" : undefined, "aria-label": "Page " + x, onClick: function () { go(x); } }, x);
       }),
       h("span", { className: "sz-pages-count" }, page + " / " + count),
-      h(Button, { variant: "ghost", size: "sm", icon: "arrow-right-s", "aria-label": "Next page", title: "Next page", disabled: page >= count, onClick: function () { go(page + 1); } }));
+      h(Button, { variant: "ghost", size: "sm", icon: "chevron-right", "aria-label": "Next page", title: "Next page", disabled: page >= count, onClick: function () { go(page + 1); } }));
   }
 
   function Menu(p) {
@@ -440,8 +437,8 @@
     }
     var iconOnly = !p.label;
     return h("div", { className: cx("sz-menu-wrap", p.className), ref: wrap },
-      h(Button, { className: "sz-menu-trigger", variant: p.variant || (iconOnly ? "ghost" : "secondary"), size: p.size, icon: p.icon || (iconOnly ? "more-2" : undefined),
-        iconEnd: iconOnly ? undefined : "arrow-down-s", "aria-haspopup": "menu", "aria-expanded": open ? "true" : "false",
+      h(Button, { className: "sz-menu-trigger", variant: p.variant || (iconOnly ? "ghost" : "secondary"), size: p.size, icon: p.icon || (iconOnly ? "more-vertical" : undefined),
+        iconEnd: iconOnly ? undefined : "chevron-down", "aria-haspopup": "menu", "aria-expanded": open ? "true" : "false",
         "aria-label": iconOnly ? (p["aria-label"] || "More") : undefined, title: iconOnly ? (p["aria-label"] || "More") : undefined,
         onClick: function () { wantFocus.current = !open; setOpen(!open); },
         onKeyDown: function (e) { if (e.key === "ArrowDown" && !open) { e.preventDefault(); wantFocus.current = true; setOpen(true); } } }, p.label),
@@ -481,7 +478,7 @@
           return h("th", { key: col.key, scope: "col", style: { width: col.width, textAlign: col.align || "left" },
               "aria-sort": s ? (s === "asc" ? "ascending" : "descending") : (col.sortable ? "none" : undefined) },
             col.sortable ? h("button", { type: "button", className: "sz-th-sort", onClick: function () { toggle(col.key); } },
-              col.label, h(Icon, { name: s === "asc" ? "arrow-up-s" : s === "desc" ? "arrow-down-s" : "expand-up-down" })) : col.label);
+              col.label, h(Icon, { name: s === "asc" ? "chevron-up" : s === "desc" ? "chevron-down" : "chevron-up-down" })) : col.label);
         }))),
         h("tbody", null, rows.length ? rows.map(function (r, i) {
           var k = r[rk] != null ? r[rk] : i;
@@ -517,7 +514,7 @@
       return h("div", { key: it.value, className: cx("sz-acc-item", on && "sz-acc-open") },
         h("h3", { className: "sz-acc-h" },
           h("button", { type: "button", id: id + "-b", className: "sz-acc-btn", "aria-expanded": on ? "true" : "false", "aria-controls": id + "-p", onClick: function () { toggle(it.value); } },
-            h(Icon, { name: on ? "arrow-down-s" : "arrow-right-s", className: "sz-acc-chev" }),
+            h(Icon, { name: on ? "chevron-down" : "chevron-right", className: "sz-acc-chev" }),
             h("span", { className: "sz-acc-title" }, it.title),
             it.meta ? h("span", { className: "sz-acc-meta" }, it.meta) : null)),
         h("div", { id: id + "-p", role: "region", "aria-labelledby": id + "-b", className: "sz-acc-panel", hidden: !on }, it.content));
@@ -552,7 +549,7 @@
           className: cx("sz-modal", "sz-modal-" + (p.size || "md"), p.className) },
         h("div", { className: "sz-modal-head" },
           h("h2", { id: id + "-t", className: "sz-modal-title" }, p.title),
-          p.onClose && p.dismissable !== false ? h(Button, { className: "sz-modal-x", variant: "ghost", size: "sm", icon: "close", "aria-label": "Close", title: "Close (esc)", onClick: p.onClose }) : null),
+          p.onClose && p.dismissable !== false ? h(Button, { className: "sz-modal-x", variant: "ghost", size: "sm", icon: "dismiss", "aria-label": "Close", title: "Close (esc)", onClick: p.onClose }) : null),
         h("div", { id: id + "-d", className: "sz-modal-body" }, p.children),
         p.actions ? h("div", { className: "sz-modal-actions" }, p.actions) : null));
     return window.ReactDOM && window.ReactDOM.createPortal ? window.ReactDOM.createPortal(dialog, document.body) : dialog;
@@ -597,7 +594,7 @@
   function EmptyState(p) {
     return h("div", { className: cx("sz-empty", p.className) },
       h(AsciiField, { clear: 0.8 }),
-      h(Glyph, { name: p.icon || "inbox", size: 96, className: "sz-empty-icon" }),
+      h(Glyph, { name: p.icon || "mail-inbox", size: 96, className: "sz-empty-icon" }),
       p.title ? h("div", { className: "sz-empty-title" }, p.title) : null,
       p.children ? h("div", { className: "sz-empty-text" }, p.children) : null,
       p.action ? h("div", { className: "sz-empty-action" }, p.action) : null);
@@ -617,7 +614,7 @@
     return h("figure", { className: cx("sz-code", p.className) },
       (p.title || p.lang || canCopy) ? h("figcaption", { className: "sz-code-head" },
         h("span", { className: "sz-code-meta" }, p.title ? h(Name, null, p.title) : null, p.lang ? h("span", { className: "sz-code-lang" }, p.lang) : null),
-        canCopy ? h(Button, { variant: "ghost", size: "sm", icon: copied ? "check" : "file-copy", onClick: copy }, copied ? "Copied" : "Copy") : null) : null,
+        canCopy ? h(Button, { variant: "ghost", size: "sm", icon: copied ? "checkmark" : "copy", onClick: copy }, copied ? "Copied" : "Copy") : null) : null,
       h("pre", { className: cx("sz-code-pre", p.wrap && "sz-code-wrap") }, h("code", null,
         p.lineNumbers ? lines.map(function (l, i) {
           return h("span", { key: i, className: "sz-code-line" }, h("span", { className: "sz-code-ln", "aria-hidden": "true" }, i + 1), l + "\n");
@@ -627,7 +624,7 @@
   function ThemeToggle(p) {
     var st = React.useState(function () { return document.documentElement.getAttribute("data-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }), theme = st[0], set = st[1];
     var next = theme === "dark" ? "light" : "dark";
-    return h(Button, { variant: "ghost", size: p.size || "sm", icon: theme === "dark" ? "sun" : "moon", "aria-label": "Switch to " + next + " theme", title: "Switch to " + next + " theme",
+    return h(Button, { variant: "ghost", size: p.size || "sm", icon: theme === "dark" ? "weather-sunny" : "weather-moon", "aria-label": "Switch to " + next + " theme", title: "Switch to " + next + " theme",
       onClick: function () { setTheme(next); set(next); } });
   }
 

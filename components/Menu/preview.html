@@ -10,10 +10,10 @@
   ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-row', style: { alignItems: 'flex-start', gap: 24 } },
     h(S.Menu, { label: 'Actions', defaultOpen: true, items: [
       { label: 'Open', icon: 'folder-open', kbd: '⏎' },
-      { label: 'Rename', icon: 'pencil', kbd: 'r' },
-      { label: 'Download', icon: 'download' },
+      { label: 'Rename', icon: 'edit', kbd: 'r' },
+      { label: 'Download', icon: 'arrow-download' },
       { separator: true },
-      { label: 'Delete', icon: 'delete-bin', kbd: 'del', danger: true }] }),
+      { label: 'Delete', icon: 'delete', kbd: 'del', danger: true }] }),
     h(S.Menu, { 'aria-label': 'More', items: [{ label: 'Copy path' }, { label: 'Show in files' }] })));
 </script>
 </body>

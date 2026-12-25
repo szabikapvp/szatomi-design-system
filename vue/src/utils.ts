@@ -28,15 +28,15 @@ export function getTheme(): "dark" | "light" {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-/** Draws a Remix icon on a canvas and returns an SVG path of square dots. Used by SzGlyph. */
+/** Draws a filled icon on a canvas and returns an SVG path of square dots. Used by SzGlyph. */
 export async function dotPath(name: string, grid: number, gap: number): Promise<string> {
   const probe = document.createElement("i");
-  probe.className = `ri-${name.replace(/^ri-/, "").replace(/-(line|fill)$/, "")}-fill`;
+  probe.className = `fi-${name}`;
   document.body.append(probe);
   const char = getComputedStyle(probe, "::before").content.replace(/["']/g, "");
   probe.remove();
   if (!char || char === "none") return "";
-  await document.fonts.load("24px remixicon", char);
+  await document.fonts.load("24px 'Fluent Filled'", char);
 
   const cell = 8;
   const size = grid * cell;
@@ -44,7 +44,7 @@ export async function dotPath(name: string, grid: number, gap: number): Promise<
   canvas.width = canvas.height = size;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) return "";
-  context.font = `${size}px remixicon`;
+  context.font = `${size}px "Fluent Filled"`;
   const box = context.measureText(char);
   const baseline = (size + box.fontBoundingBoxAscent - box.fontBoundingBoxDescent) / 2;
   context.fillText(char, (size - box.width) / 2, baseline);

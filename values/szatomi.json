@@ -199,6 +199,7 @@
     "radius-sm": 6,
     "radius-md": 10,
     "radius-lg": 20,
+    "radius-board": 32,
     "radius-float": 16,
     "radius-full": 9999,
     "radius-window": 4

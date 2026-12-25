@@ -54,7 +54,7 @@ const isEmpty = computed(() => model.value === "");
           {{ item.label }}
         </option>
       </select>
-      <SzIcon name="arrow-down-s" class="sz-select-chev" />
+      <SzIcon name="chevron-down" class="sz-select-chev" />
     </div>
     <div v-if="message" :id="`${fieldId}-msg`" class="sz-field-hint">{{ message }}</div>
   </div>

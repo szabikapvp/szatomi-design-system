@@ -1,15 +1,17 @@
 import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes } from "react";
 
-/** A Remix Icon glyph (remixicon@4.9.1), inheriting `currentColor`. */
+/** A Fluent icon: a thin line, filled when it is on. Inherits `currentColor`. */
 export interface IconProps {
-  name: string;          // Remix name without the style suffix, e.g. "folder", "terminal-box"; or a full "ri-…" class used as is, e.g. "ri-list-unordered" (editor icons have no filled version). Always drawn filled.
+  name: string;          // Fluent name with dashes, e.g. "folder", "window-console". See guidebook/17-icon-list.md
+  on?: boolean;          // filled, for something that is on, such as a liked song. Inside a selected tab or option it fills in by itself
   size?: number | string;// px; default inherits font-size (16–20px in components)
   label?: string;        // accessible name; omit for decorative icons next to text
 }
 
 /** A large centrepiece icon drawn in square dots (18 x 18 grid). */
 export interface GlyphProps {
-  name: string;          // Remix name, e.g. "music-2"
+  name: string;          // Fluent name with dashes, e.g. "folder", "window-console". See guidebook/17-icon-list.md
+  on?: boolean;          // filled, for something that is on, such as a liked song. Inside a selected tab or option it fills in by itself
   size?: number;         // px; default 112, never below 72
   label?: string;        // accessible name; omit when text beside it says the same
 }
@@ -30,8 +32,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "ghost" | "danger" | "main"; // default "secondary"; "main" is the round red icon-only button, one per screen
   size?: "sm" | "md" | "lg";                                // 32 / 36 / 48px tall (padding 6/12, 8/16, 12/24); default "md"
   kbd?: string;                                             // shortcut hint in a key box, e.g. "⏎" or "⌘K"
-  icon?: string;                                            // Remix name before the label; alone = square icon button (give it aria-label)
-  iconEnd?: string;                                         // Remix name after the label, e.g. "arrow-right"
+  icon?: string;                                            // icon name before the label; alone = square icon button (give it aria-label)
+  iconEnd?: string;                                         // icon name after the label, e.g. "arrow-right"
   href?: string;                                            // renders an <a> styled as a button
   children?: ReactNode;
 }
@@ -75,7 +77,7 @@ export interface ListRowProps {
   title: ReactNode;
   meta?: ReactNode;
   index?: number | string;   // shown in the lead column; replaced by an arrow when selected
-  icon?: string;             // Remix name for the lead column instead of an index
+  icon?: string;             // icon name for the lead column instead of an index
   danger?: boolean;          // destructive row: red text
   trailing?: ReactNode;      // tags, sizes, a key hint
   selected?: boolean;        // current / keyboard-focused item

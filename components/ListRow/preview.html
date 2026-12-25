@@ -13,7 +13,7 @@
       { t: 'groceries.md', m: 'edited 2 min ago', tr: '1.2 KB' },
       { t: 'homelab-setup.md', m: 'edited yesterday', tr: h(S.Tag, { tone: 'warn' }, 'stale') },
       { t: 'ideas.md', m: 'edited 12 Oct', tr: '4.8 KB' },
-      { t: 'Empty trash', m: '14 files · 2.1 MB', icon: 'delete-bin', danger: true }
+      { t: 'Empty trash', m: '14 files · 2.1 MB', icon: 'delete', danger: true }
     ];
     return h(S.Panel, { title: 'Recent', flush: true }, h(S.List, null, rows.map(function (r, i) {
       return h(S.ListRow, { key: r.t, index: i + 1, icon: r.icon, danger: r.danger, title: r.t, meta: r.m, trailing: r.tr, selected: i === sel, onClick: function () { set(i); } });

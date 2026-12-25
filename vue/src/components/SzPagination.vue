@@ -51,7 +51,7 @@ function go(n: number) {
     <SzButton
       variant="ghost"
       size="sm"
-      icon="arrow-left-s"
+      icon="chevron-left"
       aria-label="Previous page"
       title="Previous page"
       :disabled="page <= 1"
@@ -74,7 +74,7 @@ function go(n: number) {
     <SzButton
       variant="ghost"
       size="sm"
-      icon="arrow-right-s"
+      icon="chevron-right"
       aria-label="Next page"
       title="Next page"
       :disabled="page >= count"

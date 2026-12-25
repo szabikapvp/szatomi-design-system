@@ -53,7 +53,7 @@ A field that opens a list. Typing filters it.
 
 - 36 high when it lies down, 72 wide when it stands.
 - It fills in black from the left or from the bottom. The rest is control gray.
-- The icon is at the end where it starts. The value can go inside, at the other end.
+- The icon is at the end where it starts, as far from the side as from the edges beside it: 24 px on three sides when the block stands, 9 when it lies down. The value can go inside, at the other end.
 - Words and icons change color exactly where the fill passes under them.
 
 Both: scrolling over it changes it by 5%, the arrow keys by 1, Page Up and Page Down by 10, a double click sets it back.

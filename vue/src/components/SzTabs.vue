@@ -123,6 +123,7 @@ function onKeydown(event: KeyboardEvent) {
   color: var(--text);
 }
 .sz-tab[aria-selected="true"] {
+  --icon: var(--icon-on);
   background: var(--inverse);
   color: var(--on-inverse);
 }

@@ -1,0 +1,78 @@
+# Tools and prompts
+
+Small things that appear for a moment. They used to be borrowed from other programs. Here they are part of the shell and look like it.
+
+## Screenshot
+
+![Selecting an area: the rest of the screen is darker, dimension lines show 960 and 540, and a small bar of icons sits under the area.](pictures/screenshot.png)
+
+- The screen stands still and gets darker, black at 45%. What you select stays bright.
+- **Dimension lines** along two sides show the size while you drag.
+- A small white toolbar sits 12 px below the area: area, window, display, copy text, read a QR code. Icons with tooltips. The current one is black.
+- Enter or letting go takes it. Arrow keys move the area by 1 px, with Shift by 10.
+- It is copied right away, with a shutter sound. **A small picture waits in the bottom right corner** for 6 seconds: click it to draw on it or to save it, drag it into another window, or throw it to the right to get rid of it.
+- Text and QR codes: what was found is in a small panel at the same place, already copied.
+
+## Recording the screen
+
+- The same selection. The button is the round red one, because it starts something that keeps running.
+- While it runs, the bar shows a red square and the time at the right. A click on it stops.
+- Do not disturb is on by itself.
+
+## Color picker
+
+A separate tool. The pointer becomes a square of 9 × 9 enlarged pixels with the middle one marked, and the color's code under it. A click copies it. The code is in the clipboard with its color.
+
+![The color picker: a square of enlarged pixels, the middle one marked, and #d71921 under it.](pictures/color-picker.png)
+
+## Overview of all windows
+
+![The overview: a strip of small workspaces along the top, the windows of the current one below in rows, each with its name under it.](pictures/overview.png)
+
+- The workspaces are a strip along the top. The current one has its number in black. The windows of the current one are below, as large as they fit.
+- Each window has its icon and name under it. Windows can be dragged to another workspace.
+- Typing filters the windows by name.
+- The ground is plain cream or black, not the wallpaper.
+
+## Alt Tab
+
+Small live pictures in one row, in a cream panel in the middle of the screen. The selected one is black, with its name under it. It is there at once, without movement. Letting go of Alt goes there. More than six become a second row.
+
+![The app switcher: a cream panel with four small live pictures, the second one on black.](pictures/alt-tab.png)
+
+## Clipboard
+
+- It opens next to where you're typing, or at the pointer if there's no text field. 360 wide.
+- The newest is first. Text is on one line, pictures are 72 px high, colors are a small square and their code, files have their icon and name.
+- Pinned things stay at the top and never leave.
+- **It remembers 100 things,** also after a restart. The oldest one goes when a new one comes.
+- What a password manager marks as secret is never remembered.
+- Enter pastes, Ctrl P pins, Delete removes. Typing filters.
+
+The **emoji and symbol picker** is the same panel with a second tab. Emoji are in a grid of 36 px cells, and the name is in the bottom line.
+
+![The clipboard panel next to a text field, with a line of text, a color, a picture and a pinned row.](pictures/clipboard.png)
+
+## Password prompts
+
+- A white panel in the middle, 360 wide, the rest of the screen is darker.
+- It says who asks and what for: "Firefox wants to install updates." The name of the program is in Details.
+- The letters become changing ASCII characters, like on the lock screen.
+- Wrong: "That's not it. Try again." The panel doesn't shake.
+
+![A password prompt in the middle of a darker screen: who asks, what for, a field with ASCII characters, and Cancel and Allow.](pictures/prompt.png)
+
+## Sharing the screen
+
+The same place and look. It says who wants to see it, and shows a small live picture of every display and window. The chosen one is black. Below them is one switch, "Only this once", which is on.
+
+## First start
+
+Four questions, one on each screen: light or dark, wallpaper, Wi-Fi, and the five most important shortcuts to try out. Each can be skipped, and a row of four squares shows how far you are. What you pick changes the real screen behind the panel right away.
+
+## Set while writing
+
+- Moving the area with the keyboard, and where the toolbar sits.
+- The number of windows in a row, and the plain ground of the overview.
+- "Only this once" is on at first.
+- Emoji and clipboard share a panel. You wanted both, not necessarily together.

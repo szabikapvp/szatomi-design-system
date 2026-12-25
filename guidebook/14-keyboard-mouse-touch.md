@@ -1,0 +1,74 @@
+# Keyboard, mouse and touch
+
+Tomi uses the keyboard most. Design that first, then the mouse, and leave room for touch.
+
+## Keys that always do the same
+
+| Key | Does |
+| --- | --- |
+| Esc | Closes the top thing, or clears a search first |
+| Enter | Does the main action |
+| Space | Switches or ticks what you are on |
+| Tab, Shift Tab | Next and previous part |
+| Arrow keys | Move inside a part: a list, a menu, a board, a slider |
+| Home, End | First and last |
+| Delete | Removes what is selected |
+| Ctrl Z | Undoes the last thing |
+| Any letter | Starts a search if there is a list |
+
+- Tab stops once at a list, and the arrows move in it.
+- When a panel opens, the keyboard is already in it. When it closes, it goes back to where it was.
+- The ring is 2 px in ink, 2 px away, and only there while you use the keyboard.
+
+## Searching
+
+- Typing filters any list, without clicking into a field first.
+- The search field is visible only in lists of more than 20. In shorter ones it appears with the first letter.
+- What matches is shown by order, not by a color. The best match is first and already selected.
+
+## Showing shortcuts
+
+- In tooltips and in menus. Nowhere else, and there is no page of shortcuts.
+- Keys are written on small gray boxes, one for each key: `Super` `V`. The tooltip shows the name and then the keys.
+- A tooltip appears after 500 ms, and at once if another one was just open.
+
+![A tooltip that says Clipboard, followed by the keys Super and V.](pictures/tooltip.png)
+
+## The mouse
+
+| Do this | And it |
+| --- | --- |
+| Click | does the main thing, when you let go. Move away first, and nothing happens |
+| Right click | opens more options, on everything |
+| Middle click | closes it, or turns it off |
+| Double click | sets a value back to normal |
+| Scroll over a value | changes it |
+| Drag | moves it, if it can be moved. It starts after 4 px |
+| Throw | puts it somewhere else, or gets rid of it. [Motion](12-motion.md) says what can be thrown |
+
+- Nothing depends on pointing alone. What shows up when you point at something is also there with the keyboard and in the right-click menu.
+- Everything you can click is at least 24 × 24, normally 36 × 36. The space around a small icon belongs to it.
+- The pointer changes only over text, over things you can resize and over numbers you can drag. Buttons keep the arrow.
+
+## The touchpad
+
+- Three fingers sideways change the workspace. It follows your fingers, and you can change your mind halfway.
+- Three fingers up make a window fullscreen, three fingers down bring it back.
+- Two fingers sideways go back in a panel, and throw a notification away when the pointer is on it.
+
+## Touch, later
+
+Don't make it impossible: nothing should need a right click, a hover or a double click as its only way. The spacing for bigger fingers comes when there is a touchscreen to design for.
+
+## For everyone
+
+1. Everything works with only a keyboard.
+2. With less movement switched on, things fade in where they belong, and nothing travels.
+3. Text can be 1.5 times as large without breaking anything. Boxes grow in height, and rows too. Test with `14 → 21`.
+4. Text has a contrast of at least 4.5 to 1. `faint` has less, so it never carries anything you need.
+5. Every icon without a word has a name for screen readers.
+
+## Set while writing
+
+- 20 entries before a search field is visible, 500 ms before a tooltip.
+- Three fingers down for going back.

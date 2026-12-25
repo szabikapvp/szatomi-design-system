@@ -1,0 +1,73 @@
+/* The guidebook's own page. It follows its own rules: a list on the cream, the content in one white box. */
+* { box-sizing: border-box; min-width: 0; }
+html { scrollbar-width: thin; scrollbar-color: var(--control-active) transparent; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--text-body); }
+h1, h2, h3, p, figure, ul, ol { margin: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.app-frame { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 12px; padding: 12px; }
+.side { position: sticky; top: 12px; height: calc(100vh - 24px); display: flex; flex-direction: column; gap: 12px; }
+.brand { display: flex; align-items: center; justify-content: space-between; padding: 0 0 0 16px; color: var(--text); }
+.brand a { color: inherit; display: block; }
+.btn { border: 0; cursor: pointer; font: var(--text-action); }
+.btn:active { transform: scale(0.96); } .btn.g:hover { background: var(--control-hover); } .btn.q:hover { background: var(--control); }
+#theme { font-size: 18px; }
+#find { cursor: text; padding: 0 16px 0 12px; font: var(--text-body-sm); flex: none; }
+#find input { flex: 1; border: 0; background: none; outline: none; height: 36px; padding: 0; }
+#find input::placeholder { color: var(--muted); }
+#find:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+#find i { font-size: 18px; }
+#nav, #found { overflow-y: auto; flex: 1; scrollbar-width: none; margin: 0 -4px; padding: 0 4px; font: var(--text-body-sm); }
+.group { margin-bottom: 16px; }
+.group > span, .toc > span { display: block; padding: 4px 16px; font: var(--text-label); }
+#nav a, #found a, .toc a { display: block; padding: 6px 16px; border-radius: 12px; color: inherit; text-decoration: none; transition: background 120ms ease-out; }
+#nav a:hover, #found a:hover { background: var(--control); }
+#nav a[aria-current], #found a.on { background: var(--inverse); color: var(--on-inverse); }
+#found a span { display: block; font: var(--text-label); color: var(--muted); }
+#found a.on span { color: var(--inverse-muted); }
+#main { outline: none; }
+article { background: var(--surface); border-radius: 20px; padding: 24px; min-height: calc(100vh - 24px); }
+article > h1 { font: var(--text-h1); letter-spacing: -0.03em; margin-bottom: 24px; white-space: pre-wrap; }
+.cols { display: grid; grid-template-columns: minmax(0, 760px) 200px; gap: 48px; justify-content: space-between; }
+.text > * + * { margin-top: 16px; }
+.text p, .text li { max-width: 68ch; }
+h2 { font: var(--text-h2); letter-spacing: -0.03em; }
+h3 { font: var(--text-h3); letter-spacing: -0.01em; }
+.text > * + h2 { margin-top: 48px; } .text > * + h3 { margin-top: 32px; } .text > h2 + *, .text > h3 + * { margin-top: 12px; }
+h2, h3 { scroll-margin-top: 24px; }
+b { font-weight: 500; }
+.text a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.text a:hover { text-decoration-color: currentColor; }
+ul, ol { padding: 0; list-style: none; }
+.text li { position: relative; padding-left: 24px; }
+.text li + li { margin-top: 6px; }
+.text ul > li:not(.todo)::before { content: ""; position: absolute; left: 4px; top: 9px; width: 6px; height: 6px; background: var(--border-strong); }
+.text ol { counter-reset: n; } .text ol > li { counter-increment: n; }
+.text ol > li::before { content: counter(n); position: absolute; left: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+code { font: 14px/20px var(--font-mono); background: var(--control); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font: var(--text-body-sm); }
+th { text-align: left; font: var(--text-label); color: var(--muted); padding: 0 24px 8px 0; }
+td { border-top: 1px solid var(--border); padding: 8px 24px 8px 0; vertical-align: top; } tr:first-child td { border-top: 0; } thead + tbody tr:first-child td { border-top: 1px solid var(--border); }
+td:first-child { font-weight: 500; } td:last-child, th:last-child { padding-right: 0; }
+.note { background: var(--surface-side); border-radius: 10px; padding: 12px 16px; font: var(--text-body-sm); }
+.toc { position: sticky; top: 24px; align-self: start; font: var(--text-label); color: var(--muted); margin: 0 -8px 0 0; }
+.toc a { padding: 5px 16px; } .toc a:hover { color: var(--text); }
+.todo { padding-left: 0 !important; } .todo label { display: flex; gap: 12px; cursor: pointer; padding: 4px 0; }
+.todo input { appearance: none; flex: none; width: 18px; height: 18px; border-radius: 6px; background: var(--control-active); margin: 3px 0 0; cursor: pointer; display: grid; place-items: center; }
+.todo input:checked { background: var(--inverse); } .todo input:checked::after { content: ""; width: 10px; height: 6px; border: solid var(--on-inverse); border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -1px; }
+.todo input:checked + span { color: var(--muted); }
+.code { position: relative; } .code pre { margin: 0; background: var(--bg); border-radius: 10px; padding: 16px; overflow: auto; max-height: 420px; scrollbar-width: thin; scrollbar-color: var(--control-active) transparent; }
+.code code { background: none; padding: 0; white-space: pre; font: 13px/19px var(--font-mono); } .code .btn { position: absolute; right: 8px; top: 8px; min-width: 76px; }
+figure { overflow: hidden; border-radius: 10px; }
+.hero { position: relative; height: 300px; margin: -24px -24px 32px; overflow: hidden; border-radius: 20px 20px 0 0; }
+.hero .asc { bottom: 72px; }
+.hero h1 { position: absolute; left: 24px; bottom: 0; font: var(--text-display); letter-spacing: -0.035em; }
+@media (max-width: 1240px) { .cols { grid-template-columns: minmax(0, 760px); } .toc { display: none; } }
+@media (max-width: 720px) {
+  p code, li code { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .app-frame { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; height: auto; } #nav { max-height: 40vh; background: var(--surface); border-radius: 20px; padding: 16px 8px 0; margin: 0; } .side:not(.open) #nav { display: none; }
+  article { padding: 24px 16px; } .hero { margin: -24px -16px 32px; height: 220px; } .hero h1 { left: 16px; font: var(--text-h2); }
+}

@@ -10,11 +10,11 @@
   --surface: var(--szatomi-white); /* Panels, cards, dialogs and the nav bar: any box on `bg`. Never outlined. */
   --surface-side: #e2e1db; /* A darker area inside a panel that separates by fill, such as a sidebar. */
   --surface-hover: #f5f4f1; /* Hover fill of rows on `surface`. */
-  --surface-active: #ecebe6; /* Pressed or selected row on `surface`. */
+  --surface-active: #ecebe6; /* A pressed row on `surface`. A selected row is `inverse`. */
   --control: #e4e3dd; /* Resting fill of secondary buttons, fields and tags, on `bg` and `surface`. Text on it is `text` or `muted`. */
   --control-hover: #dad9d2; /* Hover fill of `control`. */
   --control-active: #cfcec6; /* Pressed fill of `control`, and the resting fill of unchecked boxes and switches. Use only `text` on it. */
-  --inverse: var(--szatomi-black); /* The opposite box: black in light, near white in dark. Primary buttons, the current nav item, and black boxes in a layout. */
+  --inverse: var(--szatomi-black); /* The opposite box: black in light, near white in dark. The main button, anything selected or on, and the most important box of a view. */
   --inverse-hover: #2a2a29; /* Hover fill of `inverse`. */
   --inverse-active: #40403e; /* Pressed fill of `inverse`. */
   --on-inverse: var(--szatomi-white); /* Text and icons on `inverse` and its steps. */
@@ -22,7 +22,7 @@
   --inverse-control-hover: #353534; /* Hover fill of `inverse-control`. */
   --inverse-muted: #a19f9a; /* Secondary text on `inverse` and `inverse-control`. */
   --inverse-accent-text: #ff4a50; /* Red text on `inverse` and `inverse-control`. */
-  --float: #dfded8; /* Anything that floats: menus, messages and tooltips. One flat step away from the panel under it, with no shadow and no line. */
+  --float: #dfded8; /* Things that are gone after a moment: menus, open dropdown lists, tooltips and short messages. Flat, with no shadow and no line. */
   --float-hover: #cfcec6; /* The highlighted row or a button on `float`. */
   --float-active: #c1c0b8; /* Pressed fill on `float`. */
   --border: #e4e3de; /* The only line: a faint 1px divider between rows of the same list or table. Never around a panel. */
@@ -30,7 +30,7 @@
   --text: var(--szatomi-black); /* Primary text and icons. */
   --muted: #5f5e5a; /* Secondary text: labels, hints, metadata. At least 4.5:1 on `bg`, `surface` and `control`. */
   --faint: #9a9892; /* Disabled text and controls only. Never real content. */
-  --accent: var(--szatomi-red); /* Solid red. Only for the one round main button, errors, something live (recording, playing), and a pointer on a dial or chart. */
+  --accent: var(--szatomi-red); /* Solid red. Only for the one round main button, errors and deleting, something live, a pointer on a dial, ruler or chart, about to lose something, today in a calendar, and the control center button. */
   --accent-hover: #b3141b; /* Hover fill of `accent`. */
   --accent-active: #8e0f15; /* Pressed fill of `accent`. */
   --on-accent: var(--szatomi-white); /* Text and icons on `accent` and its steps. */
@@ -38,7 +38,8 @@
   --accent-text-strong: #b3141b; /* Red text on `control` and `float`, where `accent-text` would be too light to read. */
   --accent-text-hover: #a81219; /* Red text on a hovered or pressed fill: `control-hover`, `float-hover` and their pressed steps. */
   --focus: var(--text); /* The keyboard focus ring, 2px with a 2px gap. Ink, so a focused field never looks like a wrong one. */
-  --scrim: #cfcec6; /* The solid ground behind an open `Modal`. */
+  --scrim: #cfcec6; /* The solid ground behind an open `Modal`. The guidebook now asks for `dim` instead; this one goes when the component changes. */
+  --dim: rgb(0 0 0 / 0.45); /* The dark layer over the same screen, behind a question that has to be answered first. */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -80,6 +81,7 @@
     --accent-text-hover: #ff7075;
     --focus: var(--text);
     --scrim: #000000;
+    --dim: rgb(0 0 0 / 0.45);
   }
 }
 [data-theme="dark"] {
@@ -121,6 +123,7 @@
   --accent-text-hover: #ff7075;
   --focus: var(--text);
   --scrim: #000000;
+  --dim: rgb(0 0 0 / 0.45);
 }
 :root {
   --space-1: 4px; /* Between a small mark and its label, and between tiles of a chart. */
@@ -151,14 +154,47 @@
   --radius-lg: 20px; /* Panels, cards and dialogs. */
   --radius-float: 16px; /* Menus, messages and the command line when it has no list of commands. */
   --radius-full: 9999px; /* Dials, and the one main icon-only button. Nothing else. */
+  --radius-window: 4px; /* Windows. */
   --control-sm: 32px; /* Small controls: 20px label + 2 × `pad-y-sm`. Dense desktop toolbars. */
   --control-md: 36px; /* Default buttons: 20px label + 2 × `pad-y-md`. Inputs are the same height. */
   --control-lg: 48px; /* Large buttons (24px line + 2 × `pad-y-lg`) and the command line when it has no list of commands. Use for primary actions on touch screens. */
   --control-main: 76px; /* The round main icon button, once per screen. */
   --content-max: 960px; /* Maximum width of a tool's main column. */
+  --row: 36px; /* A row in a list. */
+  --row-tight: 32px; /* A row in a bar, a menu or a big table. */
+  --cell: 72px; /* One cell of a board of boxes. Boxes are 72, 156, 240 or 324px, with `space-3` between them. */
+  --control-round: 48px; /* The round main button beside other controls. */
+  --bar: 44px; /* The bar of the shell. Its buttons are `control-md`. */
+  --side-list: 240px; /* The list at the side of an app. It shrinks to 60px below 720px. */
+  --panel-ring: 6px; /* The solid ring in `bg` around a white panel that floats over a window. */
+  --window-gap: 2px; /* Between windows, and between a window and the edge of the screen. */
   --border-1: 1px; /* The thickest a line may be: list dividers and the red line around a wrong field. */
   --border-2: 2px; /* The keyboard focus ring only. */
-  --motion: 160ms ease-out; /* Color, position and size changes. */
+  --motion-color: 120ms cubic-bezier(0, 0, 0.58, 1); /* Colors only, in a fixed time. They never bounce. */
+  --motion: 120ms linear(0, 0.062, 0.191, 0.337, 0.475, 0.594, 0.691, 0.769, 0.829, 0.874, 0.908, 0.934, 0.952, 0.966, 0.976, 0.983, 0.988, 0.991, 0.994, 0.996, 1); /* Small things that open or move: dropdown, right-click menu, switch, rows, a list under the wheel. */
+  --motion-close: 85ms linear(0, 0.062, 0.191, 0.337, 0.475, 0.594, 0.691, 0.769, 0.829, 0.874, 0.908, 0.934, 0.952, 0.966, 0.976, 0.983, 0.988, 0.991, 0.994, 0.996, 1); /* Small things that close. */
+  --motion-panel: 180ms linear(0, 0.062, 0.191, 0.337, 0.475, 0.594, 0.691, 0.769, 0.829, 0.874, 0.908, 0.934, 0.952, 0.966, 0.976, 0.983, 0.988, 0.991, 0.994, 0.996, 1); /* Windows, questions and quick pop-ups that open or move. */
+  --motion-panel-close: 125ms linear(0, 0.062, 0.191, 0.337, 0.475, 0.594, 0.691, 0.769, 0.829, 0.874, 0.908, 0.934, 0.952, 0.966, 0.976, 0.983, 0.988, 0.991, 0.994, 0.996, 1); /* Every panel, window and question that closes. */
+  --motion-bounce: 180ms linear(0, 0.066, 0.215, 0.393, 0.566, 0.715, 0.833, 0.92, 0.978, 1.013, 1.032, 1.038, 1.037, 1.032, 1.026, 1.019, 1.013, 1.008, 1.004, 1.001, 1); /* Big things that go a hair too far: the control center and the menus of the bar opening, a panel changing its size, a notification arriving, a box dropped on the board. */
+  --motion-throw: 300ms linear(0, 0.064, 0.208, 0.375, 0.537, 0.676, 0.787, 0.87, 0.93, 0.969, 0.993, 1.007, 1.013, 1.015, 1.014, 1.012, 1.01, 1.007, 1.005, 1.003, 1); /* What a hand has thrown. It keeps the speed of the hand, which CSS alone can't do. */
+  --motion-reduced: 150ms cubic-bezier(0, 0, 0.58, 1); /* Fading in place, when the computer asks for less movement. */
+  --time-hold: 800ms; /* How long a button is held for something that can’t be undone. */
+  --time-tooltip: 500ms; /* Before a tooltip appears. */
+  --time-loading: 300ms; /* Before a loading sign appears. */
+  --time-popup: 1500ms; /* How long a volume pop-up and the word “Copied” stay. */
+  --time-message: 6000ms; /* How long a message and a notification stay. */
+  --dot-xs: 3px; /* Signal and tiny charts, gap 1px. */
+  --dot-gap-xs: 1px; /* Gap of `dot-xs`. */
+  --dot-sm: 6px; /* Charts and dotted pictures up to 144px, gap 2px. */
+  --dot-gap-sm: 2px; /* Gap of `dot-sm` and `dot-row`. */
+  --dot-row: 8px; /* Single rows: battery, waiting, time left. Gap 2px. */
+  --dot-md: 9px; /* Dotted pictures of 216px, gap 3px. */
+  --dot-gap-md: 3px; /* Gap of `dot-md`. */
+  --dot-lg: 12px; /* Rows in a large box and wallpapers, gap 4px. */
+  --dot-gap-lg: 4px; /* Gap of `dot-lg`. */
+  --dot-off: 0.14; /* Opacity of a square that is off. */
+  --dim-window-light: 0.22; /* How much darker the windows get that aren’t active, in light mode. */
+  --dim-window-dark: 0.4; /* The same in dark mode. */
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --text-display: 400 50px/53px var(--font-sans); /* A landing title or poster line, once per page. Drop it to `h1` below 600px. */

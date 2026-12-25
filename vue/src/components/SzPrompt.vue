@@ -1,0 +1,181 @@
+<!--
+  SzPrompt — the szatomi command line: a red sigil, a mono input and matching commands.
+  ↑/↓ move through the hints, Tab completes, Enter runs, Esc clears the selection.
+-->
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import type { PromptHint } from "../types";
+
+const props = withDefaults(
+  defineProps<{
+    /** The tool's name, shown before "›". */
+    sigil?: string;
+    placeholder?: string;
+    hints?: PromptHint[];
+    /** Accessible name of the input. */
+    label?: string;
+    autofocus?: boolean;
+  }>(),
+  { sigil: "szatomi", placeholder: "type a command", hints: () => [], label: "Command" },
+);
+
+const emit = defineEmits<{ submit: [command: string] }>();
+
+const value = defineModel<string>({ default: "" });
+const active = ref(-1);
+
+const shown = computed(() => {
+  const typed = value.value.toLowerCase();
+  return props.hints.filter((hint) => !typed || hint.cmd.toLowerCase().startsWith(typed));
+});
+
+function submit(command: string) {
+  emit("submit", command);
+  value.value = "";
+  active.value = -1;
+}
+
+function onInput() {
+  active.value = -1;
+}
+
+function onKeydown(event: KeyboardEvent) {
+  const count = shown.value.length;
+  const current = shown.value[active.value];
+
+  switch (event.key) {
+    case "ArrowDown":
+      if (!count) return;
+      event.preventDefault();
+      active.value = (active.value + 1) % count;
+      break;
+    case "ArrowUp":
+      if (!count) return;
+      event.preventDefault();
+      active.value = active.value <= 0 ? count - 1 : active.value - 1;
+      break;
+    case "Tab":
+      if (!current) return;
+      event.preventDefault();
+      value.value = `${current.cmd} `;
+      active.value = -1;
+      break;
+    case "Enter":
+      event.preventDefault();
+      submit(current ? current.cmd : value.value);
+      break;
+    case "Escape":
+      active.value = -1;
+      break;
+  }
+}
+</script>
+
+<template>
+  <div class="sz-prompt">
+    <div class="sz-prompt-line">
+      <span class="sz-prompt-sigil" aria-hidden="true">{{ sigil }} ›</span>
+      <input
+        v-model="value"
+        class="sz-prompt-input"
+        :placeholder="placeholder"
+        :autofocus="autofocus"
+        :aria-label="label"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+        @input="onInput"
+        @keydown="onKeydown"
+      />
+    </div>
+    <ul v-if="shown.length" class="sz-prompt-hints" role="listbox">
+      <li
+        v-for="(hint, index) in shown"
+        :key="hint.cmd"
+        role="option"
+        class="sz-prompt-hint"
+        :aria-selected="index === active ? 'true' : 'false'"
+        @mouseenter="active = index"
+        @click="submit(hint.cmd)"
+      >
+        <span class="sz-prompt-hint-cmd">{{ hint.cmd }}</span>
+        <span v-if="hint.desc" class="sz-prompt-hint-desc">{{ hint.desc }}</span>
+      </li>
+    </ul>
+  </div>
+</template>
+
+<style>
+/* Prompt */
+.sz-prompt {
+  background: var(--control);
+  border-radius: var(--radius-md);
+}
+.sz-prompt:focus-within {
+  outline: var(--border-2) solid var(--focus);
+  outline-offset: 2px;
+}
+.sz-prompt-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--pad-y-lg) var(--pad-x-lg);
+}
+.sz-prompt-sigil {
+  font: 700 15px/24px var(--font-mono);
+  color: var(--accent-text);
+  white-space: nowrap;
+  line-height: 1;
+}
+.sz-prompt-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: 400 15px/24px var(--font-mono);
+  caret-color: var(--accent);
+  padding: 0;
+  line-height: 1;
+}
+.sz-prompt-input::placeholder {
+  color: var(--muted);
+}
+.sz-prompt-hints {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-3);
+}
+.sz-prompt-hint {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--pad-y-sm) var(--pad-x-sm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.sz-prompt-hint:hover {
+  background: var(--control-hover);
+}
+.sz-prompt-hint[aria-selected="true"] {
+  background: var(--control-active);
+}
+.sz-prompt-hint-cmd {
+  font: 700 15px/22px var(--font-mono);
+  color: var(--text);
+  white-space: nowrap;
+  line-height: 1;
+}
+.sz-prompt-hint-desc {
+  font: 400 14px/20px var(--font-sans);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sz-prompt-hint[aria-selected="true"] .sz-prompt-hint-cmd::before {
+  content: "› ";
+  color: var(--accent-text);
+}
+</style>

@@ -1,0 +1,16 @@
+<!-- @dsCard group="Status" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Progress — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-stack', style: { maxWidth: 420, gap: 20 } },
+    h(S.Progress, { label: 'Syncing notes', value: 12, max: 40, valueText: '12 of 40 files' }),
+    h(S.Progress, { label: 'Backup', value: 100, tone: 'ok', valueText: 'Done' }),
+    h(S.Progress, { label: 'Upload to nas', value: 64, tone: 'error', valueText: 'Failed at 64%' })));
+</script>
+</body>
+</html>

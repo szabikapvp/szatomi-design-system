@@ -1,0 +1,17 @@
+<!-- @dsCard group="Forms" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkbox — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-stack' },
+    h(S.Checkbox, { label: 'Keep 7 daily snapshots', defaultChecked: true }),
+    h(S.Checkbox, { label: 'Include hidden files', hint: 'Files starting with a dot.' }),
+    h(S.Checkbox, { label: 'Some hosts selected', indeterminate: true, readOnly: true }),
+    h(S.Checkbox, { label: 'Encrypt (needs a key)', disabled: true })));
+</script>
+</body>
+</html>

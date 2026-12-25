@@ -1,0 +1,30 @@
+<!-- @dsCard group="Data" height=330 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Table — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render((function () {
+    function Demo() {
+      var s = React.useState('h1'), sel = s[0], set = s[1];
+      return h(S.Panel, { title: 'Hosts', flush: true }, h(S.Table, {
+        columns: [
+          { key: 'name', label: 'Name', mono: true, sortable: true },
+          { key: 'ip', label: 'Address', mono: true },
+          { key: 'status', label: 'Status', render: function (v) { return h(S.Tag, { tone: v === 'online' ? 'ok' : v === 'stale' ? 'warn' : 'accent' }, v); } },
+          { key: 'up', label: 'Uptime', mono: true, align: 'right', sortable: true, sortValue: function (r) { return r.days; } }],
+        rows: [
+          { id: 'h1', name: 'homelab-01', ip: '192.168.1.20', status: 'online', up: '14 d', days: 14 },
+          { id: 'h2', name: 'nas', ip: '192.168.1.30', status: 'online', up: '61 d', days: 61 },
+          { id: 'h3', name: 'vps-fra-1', ip: '49.12.80.4', status: 'stale', up: '2 d', days: 2 },
+          { id: 'h4', name: 'pi-garage', ip: '192.168.1.44', status: 'offline', up: '0 d', days: 0 }],
+        defaultSort: { key: 'name', dir: 'asc' }, selectedKey: sel, onRowClick: function (r) { set(r.id); } }));
+    }
+    return h('div', { style: { maxWidth: 620 } }, h(Demo));
+  })());
+</script>
+</body>
+</html>

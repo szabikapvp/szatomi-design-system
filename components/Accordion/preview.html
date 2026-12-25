@@ -1,0 +1,16 @@
+<!-- @dsCard group="Data" height=260 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accordion — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { maxWidth: 520 } }, h(S.Panel, { flush: true }, h(S.Accordion, { defaultOpen: 'net', items: [
+      { value: 'net', title: 'Network', meta: '2 interfaces', content: 'eth0 192.168.1.20 · wg0 10.0.0.2' },
+      { value: 'disks', title: 'Disks', meta: '3', content: 'nvme0 512 GB · sda 4 TB · sdb 4 TB' },
+      { value: 'svc', title: 'Services', meta: '12 running', content: 'nginx, postgres, restic and 9 more.' }] }))));
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Input — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-stack', style: { maxWidth: 420 } },
+    h(S.Input, { label: 'Folder', prefix: '~/', defaultValue: 'notes/2026', hint: 'Relative to your home folder.' }),
+    h(S.Input, { label: 'Port', defaultValue: '80800', error: 'Must be between 1 and 65535.' })));
+</script>
+</body>
+</html>

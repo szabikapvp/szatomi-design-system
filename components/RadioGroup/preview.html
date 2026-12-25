@@ -1,0 +1,16 @@
+<!-- @dsCard group="Forms" height=220 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RadioGroup — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(S.RadioGroup, { label: 'When the disk is full', defaultValue: 'oldest', options: [
+      { value: 'oldest', label: 'Delete the oldest snapshot', hint: 'Default. Keeps the newest 7.' },
+      { value: 'stop', label: 'Stop and warn me' },
+      { value: 'grow', label: 'Grow the volume', disabled: true, hint: 'Not available on this host.' }] }));
+</script>
+</body>
+</html>

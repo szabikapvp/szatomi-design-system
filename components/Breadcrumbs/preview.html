@@ -1,0 +1,15 @@
+<!-- @dsCard group="Navigation" height=110 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Breadcrumbs — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-stack' },
+    h(S.Breadcrumbs, { items: [{ label: 'szatomi', href: '#' }, { label: 'notes', href: '#' }, { label: 'groceries.md' }] }),
+    h(S.Breadcrumbs, { items: [{ label: 'files', href: '#' }, { label: 'homelab-01', href: '#' }, { label: 'backups', href: '#' }, { label: '2026-10-17' }] })));
+</script>
+</body>
+</html>

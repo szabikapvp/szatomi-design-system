@@ -1,0 +1,239 @@
+/* szatomi design tokens, generated from tokens.json. Fonts load from ./fonts next to this file. */
+:root,
+[data-theme="dark"] {
+  --szatomi-black: #040404; /* Brand black. The dark theme's ground and the light theme's ink. Same in both themes. */
+  --szatomi-white: #fdfdfd; /* Brand white. The light theme's ground and the dark theme's ink; text on `accent` fills. Same in both themes. */
+  --szatomi-red: #d71921; /* Brand red, the one signal colour. Use it through the `accent` roles and `focus`, not directly. */
+  --bg: var(
+    --szatomi-black
+  ); /* Page background, and the fill of inputs and prompts, which read as sunken when they sit on `surface`. */
+  --surface: #111111; /* Panels, cards, the nav bar and the status line: anything that sits one level above `bg`. Set apart from `bg` by fill alone, with no outline. */
+  --surface-hover: #1c1c1c; /* Hover fill for list rows, nav links and ghost buttons. */
+  --surface-active: #262626; /* Pressed state, the current nav link, and the current or keyboard-selected row. Use only `text` or `muted` on it. */
+  --control: #1f1f1f; /* Resting fill of borderless controls: secondary buttons, inputs, the prompt, neutral tags and key hints. It reads on both `bg` and `surface`. Text on it is `text`, and placeholders use `muted`. */
+  --control-hover: #2a2a2a; /* Hover fill of `control`. */
+  --control-active: #353535; /* Pressed fill of `control`, and the selected command hint in the prompt. */
+  --inverse: var(
+    --text
+  ); /* Fill of the primary button: the ink colour used as a ground (white in dark, black in light). Text on it is `on-inverse`. */
+  --inverse-hover: #dcdcdc; /* Hover fill of `inverse`. */
+  --inverse-active: #bdbdbd; /* Pressed fill of `inverse`, and the key-hint box inside a primary button. `on-inverse` reads at 10.7:1 or more. */
+  --on-inverse: var(--bg); /* Text and icons on `inverse`, `inverse-hover` and `inverse-active`. */
+  --border: #2a2a2a; /* Rare. A 1px divider only where fill steps can't separate content (inside long text, between table rows). Never around panels, buttons, inputs or tags. */
+  --border-strong: #6b6b6b; /* Rare. The 1px edge of floating layers that cross other content (`Menu`), and the dividers between toggle segments and menu groups. At least 3:1 on `bg` and `surface`. */
+  --text: var(
+    --szatomi-white
+  ); /* Primary text and icons on `bg`, `surface`, `surface-hover`, `surface-active` and `accent-subtle`. */
+  --muted: #a6a6a6; /* Secondary text: hints, metadata, timestamps and key captions on every surface. At least 5.2:1 everywhere. */
+  --faint: #6e6e6e; /* Disabled text and controls only, which are exempt from contrast rules. Never use it for real content or placeholders. */
+  --accent: var(
+    --szatomi-red
+  ); /* Solid red fill: markers such as the status dot. No button uses it. Text on it is `on-accent`. */
+  --accent-hover: #b3141b; /* Hover fill of anything filled with `accent`. Darker in both themes, so `on-accent` stays above 6:1. */
+  --accent-active: #8e0f15; /* Pressed (active) fill of anything filled with `accent`, one step darker than `accent-hover`. `on-accent` reads at 9.3:1. */
+  --on-accent: var(
+    --szatomi-white
+  ); /* Text and icons on `accent`, `accent-hover` and `accent-active` (5.1:1, 6.8:1, 9.3:1). */
+  --accent-text: #ff5c62; /* Red text: the prompt sigil, links, error messages and danger buttons, on `bg`, `surface`, `surface-hover`, `control` and every `accent-subtle` step. */
+  --accent-text-active: #ff8a8f; /* Pressed (active) colour of red text: links and danger outlines while held. On `bg`, `surface`, `surface-hover` and `accent-subtle-active`, at least 6.4:1 in both themes. */
+  --accent-subtle: #2b0a0c; /* Quiet red ground: the danger button's fill, error tags, error status lines and destructive rows on hover. Text on it is `text` or `accent-text`. */
+  --accent-subtle-hover: #3a1014; /* Hover fill of the danger button and anything else on `accent-subtle`. `accent-text` reads at 4.8:1 or more. */
+  --accent-subtle-active: #45121a; /* Pressed state of things on `accent-subtle`: the danger button while held, a selected destructive row. Text on it is `text` or `accent-text`. */
+  --focus: var(
+    --szatomi-red
+  ); /* The keyboard focus ring: a 2px solid outline offset by 2px. It is the one line that is always drawn, at least 3.1:1 on `bg`, `surface` and `control` in both themes. */
+  --scrim: #000000; /* The solid ground behind an open `Modal`. It fully covers the page (szatomi has no translucency), so the dialog on `surface` is the only thing on screen. */
+  --warn: #f2a93b; /* Warning text on `bg`, `surface` and `warn-subtle`, including the status line's message. The words say it is a warning, so colour is never the only signal. */
+  --warn-subtle: #2a1d08; /* Ground for warning tags and warning status lines. */
+  --warn-subtle-active: #3a2a0e; /* Pressed or hovered controls sitting on `warn-subtle`, such as the status line's close button. */
+  --ok: #3ecf7a; /* Success green: success tags, confirmation text and the status line's message, on `bg`, `surface`, `control` and `ok-subtle` (at least 4.5:1 in both themes). The words say what succeeded, so colour is never the only signal. */
+  --ok-subtle: #0d2617; /* Quiet green ground for success status lines and `ok` tags. Text on it is `text` or `ok`. */
+  --ok-subtle-active: #163a24; /* Pressed or hovered controls sitting on `ok-subtle`, such as the status line's close button. */
+}
+[data-theme="light"] {
+  --szatomi-black: #040404;
+  --szatomi-white: #fdfdfd;
+  --szatomi-red: #d71921;
+  --bg: var(--szatomi-white);
+  --surface: #f0f0f0;
+  --surface-hover: #e6e6e6;
+  --surface-active: #dbdbdb;
+  --control: #e4e4e4;
+  --control-hover: #d9d9d9;
+  --control-active: #cecece;
+  --inverse: var(--text);
+  --inverse-hover: #262626;
+  --inverse-active: #3d3d3d;
+  --on-inverse: var(--bg);
+  --border: #dadada;
+  --border-strong: #8c8c8c;
+  --text: var(--szatomi-black);
+  --muted: #595959;
+  --faint: #949494;
+  --accent: var(--szatomi-red);
+  --accent-hover: #b3141b;
+  --accent-active: #8e0f15;
+  --on-accent: var(--szatomi-white);
+  --accent-text: #c4161e;
+  --accent-text-active: #8f0f15;
+  --accent-subtle: #fbe6e7;
+  --accent-subtle-hover: #f9dfe1;
+  --accent-subtle-active: #f8dadc;
+  --focus: var(--szatomi-red);
+  --scrim: #cccccc;
+  --warn: #8f5a00;
+  --warn-subtle: #fbf0dc;
+  --warn-subtle-active: #f6e5c4;
+  --ok: #146c35;
+  --ok-subtle: #e2f4e8;
+  --ok-subtle-active: #cdebd8;
+}
+:root {
+  --space-1: 4px; /* Glyph to text, e.g. a status dot to its label. */
+  --space-2: 8px; /* Gaps inside controls, between tags and between a label and its field. */
+  --space-3: 12px; /* Horizontal padding of buttons, inputs and list rows. */
+  --space-4: 16px; /* Panel padding, and the page gutter on mobile. */
+  --space-5: 24px; /* Between related groups, and the page gutter from 768px. */
+  --space-6: 32px; /* Between sections. */
+  --space-7: 48px; /* Above a page title, between major blocks. */
+  --space-8: 64px; /* Top of a landing page. */
+  --pad-y-2xs: 2px; /* Vertical padding of key hints (with `pad-x-2xs`). */
+  --pad-x-2xs: 4px; /* Horizontal padding of key hints. */
+  --pad-y-xs: 4px; /* Vertical padding of tags and the status line's close button (with `pad-x-xs`). */
+  --pad-x-xs: 8px; /* Horizontal padding of tags. */
+  --pad-y-sm: 6px; /* Vertical padding of small buttons, nav links and prompt hints (with `pad-x-sm`). */
+  --pad-x-sm: 12px; /* Horizontal padding of small buttons, nav links and prompt hints. */
+  --pad-y-md: 8px; /* Vertical padding of default buttons, inputs, list rows and the status line (with `pad-x-md`). */
+  --pad-x-md: 16px; /* Horizontal padding of default buttons, inputs, list rows and the status line. */
+  --pad-y-lg: 12px; /* Vertical padding of large buttons and the prompt (with `pad-x-lg`). */
+  --pad-x-lg: 24px; /* Horizontal padding of large buttons and the prompt. */
+  --radius-sm: 6px; /* Tags, key hints and checkboxes. */
+  --radius-md: 10px; /* Buttons, inputs, the prompt and list rows. */
+  --radius-lg: 14px; /* Panels, cards, dialogs and the status line. */
+  --radius-full: 9999px; /* Status dots only. */
+  --control-sm: 32px; /* Small controls: 20px label + 2 × `pad-y-sm`. Dense desktop toolbars. */
+  --control-md: 36px; /* Default buttons: 20px label + 2 × `pad-y-md`. Inputs come out at 38px. */
+  --control-lg: 48px; /* Large buttons and the prompt: 24px line + 2 × `pad-y-lg`. Use for primary actions on touch screens. */
+  --content-max: 960px; /* Maximum width of a tool's main column. */
+  --border-1: 1px; /* The rare divider or checkbox outline. Most components have no border. */
+  --border-2: 2px; /* The focus outline only. */
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-display: 700 48px/52px var(--font-sans); /* A tool's landing title, once per page. Drop it to `h1` below 600px. */
+  --text-h1: 700 32px/38px var(--font-sans); /* Page title. */
+  --text-h2: 600 24px/30px var(--font-sans); /* Section title. */
+  --text-h3: 600 18px/24px var(--font-sans); /* Panel and dialog titles. */
+  --text-body: 400 16px/24px var(--font-sans); /* Default reading text. Keep it at 16px on mobile too. */
+  --text-body-sm: 400 14px/20px var(--font-sans); /* Supporting text in rows and panels. */
+  --text-label: 500 14px/20px var(--font-sans); /* Field labels and other non-clickable small labels. */
+  --text-action: 700 14px/20px var(--font-sans); /* Everything clickable: buttons, toggle segments, nav links, list row titles, prompt suggestions and links. Always Bold (700); list rows and prompt suggestions use the mono equivalent at 15px. */
+  --text-mono: 400 15px/22px var(--font-mono); /* Anything the user types or the machine prints: inputs, the prompt, command names, paths and IDs. Regular (400) is the base weight; Bold (700) only for emphasis: names, clickable mono text (list row titles, prompt suggestions), the prompt sigil, the selected row marker. */
+  --text-name: 700 15px/22px var(--font-mono); /* Emphasised names: hostnames, file names, tool and project IDs, wherever they appear in a sentence, row or panel. Bold (700) at the size of the text around it; use the `Name` component. Names are never red, underlined or quoted. */
+  --text-mono-sm: 400 13px/18px var(--font-mono); /* Metadata, timestamps, sizes, key hints and tags. */
+  --text-caption: 700 12px/16px var(--font-mono); /* Section captions in panels and lists, in `muted`, Bold for emphasis. Always sentence case: never uppercase. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.action {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.name {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("fonts/SpaceMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("fonts/SpaceMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

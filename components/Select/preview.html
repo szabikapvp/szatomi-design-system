@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Select — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-stack', style: { maxWidth: 360 } },
+    h(S.Select, { label: 'Host', options: ['homelab-01', 'homelab-02', 'nas', 'vps-fra-1'], defaultValue: 'homelab-01', hint: 'Where the backup runs.' }),
+    h(S.Select, { label: 'Schedule', placeholder: 'Pick a schedule', options: [{ value: 'h', label: 'every hour' }, { value: 'd', label: 'every day at 03:00' }, { value: 'w', label: 'every sunday' }] })));
+</script>
+</body>
+</html>

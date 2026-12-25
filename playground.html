@@ -1,0 +1,450 @@
+<!doctype html>
+<html data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>szatomi playground</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+  /* local copy of Space Grotesk (tokens.css points at the design system's online copy) */
+  @font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype"); font-weight: 300 700; }
+  body { padding: 0 0 64px; }
+  .pg-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: var(--surface); }
+  .pg-sec { padding: 24px; }
+  .pg-sec > h2 { margin: 0 0 12px; font: var(--text-caption); color: var(--muted); }
+  .pg-nav { margin: 0 -24px; }
+  .pg-sec { min-height: 80px; }
+   .cell{display:flex;flex-direction:column;align-items:center;gap:6px;width:88px} .cell span{font:400 11px/14px var(--font-mono);color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="pg-bar"><span class="h3">szatomi playground</span><span id="theme"></span></div>
+<section class="pg-sec"><h2>Button</h2><div id="root-Button"></div></section>
+<section class="pg-sec"><h2>Icon</h2><div id="root-Icon"></div></section>
+<section class="pg-sec"><h2>Kbd</h2><div id="root-Kbd"></div></section>
+<section class="pg-sec"><h2>Prompt</h2><div id="root-Prompt"></div></section>
+<section class="pg-sec"><h2>CodeBlock</h2><div id="root-CodeBlock"></div></section>
+<section class="pg-sec"><h2>Input</h2><div id="root-Input"></div></section>
+<section class="pg-sec"><h2>Textarea</h2><div id="root-Textarea"></div></section>
+<section class="pg-sec"><h2>Select</h2><div id="root-Select"></div></section>
+<section class="pg-sec"><h2>Checkbox</h2><div id="root-Checkbox"></div></section>
+<section class="pg-sec"><h2>RadioGroup</h2><div id="root-RadioGroup"></div></section>
+<section class="pg-sec"><h2>Switch</h2><div id="root-Switch"></div></section>
+<section class="pg-sec"><h2>Toggle</h2><div id="root-Toggle"></div></section>
+<section class="pg-sec"><h2>NavBar</h2><div id="root-NavBar" class=pg-nav></div></section>
+<section class="pg-sec"><h2>Tabs</h2><div id="root-Tabs"></div></section>
+<section class="pg-sec"><h2>Breadcrumbs</h2><div id="root-Breadcrumbs"></div></section>
+<section class="pg-sec"><h2>Pagination</h2><div id="root-Pagination"></div></section>
+<section class="pg-sec"><h2>Menu</h2><div id="root-Menu"></div></section>
+<section class="pg-sec"><h2>Panel</h2><div id="root-Panel"></div></section>
+<section class="pg-sec"><h2>Name</h2><div id="root-Name"></div></section>
+<section class="pg-sec"><h2>Tag</h2><div id="root-Tag"></div></section>
+<section class="pg-sec"><h2>ListRow</h2><div id="root-ListRow"></div></section>
+<section class="pg-sec"><h2>Table</h2><div id="root-Table"></div></section>
+<section class="pg-sec"><h2>KeyValue</h2><div id="root-KeyValue"></div></section>
+<section class="pg-sec"><h2>Accordion</h2><div id="root-Accordion"></div></section>
+<section class="pg-sec"><h2>StatusLine</h2><div id="root-StatusLine"></div></section>
+<section class="pg-sec"><h2>Progress</h2><div id="root-Progress"></div></section>
+<section class="pg-sec"><h2>Spinner</h2><div id="root-Spinner"></div></section>
+<section class="pg-sec"><h2>EmptyState</h2><div id="root-EmptyState"></div></section>
+<section class="pg-sec"><h2>Tooltip</h2><div id="root-Tooltip"></div></section>
+<section class="pg-sec"><h2>Modal</h2><div id="root-Modal"></div></section>
+<section class="pg-sec"><h2>ToastRegion</h2><div id="root-ToastRegion"></div></section>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="components/bundle.js"></script>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  try { var saved = localStorage.getItem("szatomi-theme"); if (saved) document.documentElement.setAttribute("data-theme", saved); } catch (e) {}
+  ReactDOM.createRoot(document.getElementById("theme")).render(h(S.ThemeToggle, { size: "md" }));
+  /* ---- Button (from components/Button/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Button')).render(h('div', { className: 'sz-stack' },
+    h('div', { className: 'sz-row' },
+      h(S.Button, { variant: 'primary', icon: 'play', kbd: '⏎' }, 'Run'),
+      h(S.Button, { icon: 'folder-open' }, 'Open'),
+      h(S.Button, { variant: 'ghost' }, 'Cancel'),
+      h(S.Button, { variant: 'danger', icon: 'delete-bin' }, 'Delete'),
+      h(S.Button, { disabled: true }, 'Disabled')),
+    h('div', { className: 'sz-row' },
+      h(S.Button, { size: 'sm', icon: 'add' }, 'Small'),
+      h(S.Button, { variant: 'primary', size: 'lg', iconEnd: 'arrow-right' }, 'Large primary'),
+      h(S.Button, { icon: 'settings-3', 'aria-label': 'Settings' }),
+      h(S.Button, { variant: 'ghost', icon: 'more-2', 'aria-label': 'More' })),
+    h('div', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Links read ', h('a', { className: 'sz-link', href: '#' }, 'like this'), ' and turn darker while pressed.')));
+
+  })();
+
+  /* ---- Icon (from components/Icon/preview.html) ---- */
+  (function () {
+  
+  
+  var names = ['terminal-box','folder','file-text','search','add','delete-bin','settings-3','refresh','upload','server','sun','moon'];
+  ReactDOM.createRoot(document.getElementById('root-Icon')).render(h('div', { className: 'sz-stack' },
+    h('div', { className: 'sz-row', style: { gap: 4 } }, names.map(function (n) {
+      return h('div', { key: n, className: 'cell' }, h(S.Icon, { name: n, size: 20 }), h('span', null, n));
+    })),
+    h('div', { className: 'sz-row' },
+      h(S.Icon, { name: 'star', size: 20 }), h(S.Icon, { name: 'star', fill: true, size: 20, label: 'Pinned' }),
+      h('span', { className: 'mono-sm', style: { color: 'var(--muted)' } }, '-line by default · -fill for the current / selected state'))));
+
+  })();
+
+  /* ---- Kbd (from components/Kbd/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Kbd')).render(h('div', { className: 'body-sm sz-row' }, 'Press ', h(S.Kbd, null, '⌘'), h(S.Kbd, null, 'k'), ' to search, ', h(S.Kbd, null, 'esc'), ' to close.'));
+
+  })();
+
+  /* ---- Prompt (from components/Prompt/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Prompt')).render(h('div', { style: { maxWidth: 560 } },
+    h(S.Prompt, { sigil: 'notes', placeholder: 'type a command — try "n"', hints: [
+      { cmd: 'new', desc: 'Create a note' },
+      { cmd: 'open', desc: 'Open a note by name' },
+      { cmd: 'search', desc: 'Full-text search' },
+      { cmd: 'sync', desc: 'Push changes to the server' }
+    ] })));
+
+  })();
+
+  /* ---- CodeBlock (from components/CodeBlock/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-CodeBlock')).render(h('div', { style: { maxWidth: 560 } }, h(S.CodeBlock, { title: 'backup.sh', lang: 'bash', lineNumbers: true,
+    code: '#!/bin/sh\nset -e\nrestic -r sftp:nas:/backups backup ~/notes\nrestic forget --keep-daily 7 --prune\n' })));
+
+  })();
+
+  /* ---- Input (from components/Input/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Input')).render(h('div', { className: 'sz-stack', style: { maxWidth: 420 } },
+    h(S.Input, { label: 'Folder', prefix: '~/', defaultValue: 'notes/2026', hint: 'Relative to your home folder.' }),
+    h(S.Input, { label: 'Port', defaultValue: '80800', error: 'Must be between 1 and 65535.' })));
+
+  })();
+
+  /* ---- Textarea (from components/Textarea/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Textarea')).render(h('div', { className: 'sz-stack', style: { maxWidth: 440 } },
+    h(S.Textarea, { label: 'Notes', rows: 3, defaultValue: 'milk\neggs\ncoffee beans', hint: 'One item per line.' }),
+    h(S.Textarea, { label: 'Crontab', rows: 2, defaultValue: '0 3 * * * backup', error: 'Unknown command: backup.' })));
+
+  })();
+
+  /* ---- Select (from components/Select/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Select')).render(h('div', { className: 'sz-stack', style: { maxWidth: 360 } },
+    h(S.Select, { label: 'Host', options: ['homelab-01', 'homelab-02', 'nas', 'vps-fra-1'], defaultValue: 'homelab-01', hint: 'Where the backup runs.' }),
+    h(S.Select, { label: 'Schedule', placeholder: 'Pick a schedule', options: [{ value: 'h', label: 'every hour' }, { value: 'd', label: 'every day at 03:00' }, { value: 'w', label: 'every sunday' }] })));
+
+  })();
+
+  /* ---- Checkbox (from components/Checkbox/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Checkbox')).render(h('div', { className: 'sz-stack' },
+    h(S.Checkbox, { label: 'Keep 7 daily snapshots', defaultChecked: true }),
+    h(S.Checkbox, { label: 'Include hidden files', hint: 'Files starting with a dot.' }),
+    h(S.Checkbox, { label: 'Some hosts selected', indeterminate: true, readOnly: true }),
+    h(S.Checkbox, { label: 'Encrypt (needs a key)', disabled: true })));
+
+  })();
+
+  /* ---- RadioGroup (from components/RadioGroup/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-RadioGroup')).render(h(S.RadioGroup, { label: 'When the disk is full', defaultValue: 'oldest', options: [
+      { value: 'oldest', label: 'Delete the oldest snapshot', hint: 'Default. Keeps the newest 7.' },
+      { value: 'stop', label: 'Stop and warn me' },
+      { value: 'grow', label: 'Grow the volume', disabled: true, hint: 'Not available on this host.' }] }));
+
+  })();
+
+  /* ---- Switch (from components/Switch/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Switch')).render(h('div', { className: 'sz-stack' },
+    h(S.Switch, { label: 'Sync automatically', defaultChecked: true }),
+    h(S.Switch, { label: 'Sync over mobile data', hint: 'Can use a lot of data.' }),
+    h(S.Switch, { label: 'Two-factor login', disabled: true, defaultChecked: true })));
+
+  })();
+
+  /* ---- Toggle (from components/Toggle/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Toggle')).render(h('div', { className: 'sz-stack', style: { maxWidth: 420, alignItems: 'flex-start' } },
+    h(S.Toggle, { label: 'Difficulty', options: ['easy', 'medium', 'hard'] }),
+    h(S.Toggle, { label: 'View', size: 'sm', defaultValue: 'list', options: [{ value: 'list', label: 'List', icon: 'ri-list-unordered' }, { value: 'grid', label: 'Grid', icon: 'layout-grid' }] }),
+    h(S.Toggle, { label: 'Sync', block: true, defaultValue: 'manual', options: ['auto', 'manual', { value: 'off', label: 'off', disabled: true }] })));
+
+  })();
+
+  /* ---- NavBar (from components/NavBar/preview.html) ---- */
+  (function () {
+  
+  
+  function DemoNavBar() {
+    return h(S.NavBar, { logoSrc: '/_blob/a15daceb2e9059bb9c6eb26752535edd', tool: 'notes',
+      links: [{ label: 'All', active: true }, { label: 'Pinned' }, { label: 'Archive' }],
+      actions: [h(S.Button, { key: 's', size: 'sm', variant: 'ghost', icon: 'search', 'aria-label': 'Search', title: 'Search' }), h(S.ThemeToggle, { key: 't' })] });
+  }
+  ReactDOM.createRoot(document.getElementById('root-NavBar')).render(h(DemoNavBar));
+
+  })();
+
+  /* ---- Tabs (from components/Tabs/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Tabs')).render(h(S.Tabs, { label: 'Host', tabs: [
+      { value: 'overview', label: 'Overview', content: h('div', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Up for 14 days. 3 services running.') },
+      { value: 'logs', label: 'Logs', count: 128, content: h('div', { className: 'mono-sm' }, '03:00:02 backup finished in 41s') },
+      { value: 'settings', label: 'Settings', content: h('div', { className: 'body-sm' }, 'Nothing to configure yet.') },
+      { value: 'danger', label: 'Remove', disabled: true }] }));
+
+  })();
+
+  /* ---- Breadcrumbs (from components/Breadcrumbs/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Breadcrumbs')).render(h('div', { className: 'sz-stack' },
+    h(S.Breadcrumbs, { items: [{ label: 'szatomi', href: '#' }, { label: 'notes', href: '#' }, { label: 'groceries.md' }] }),
+    h(S.Breadcrumbs, { items: [{ label: 'files', href: '#' }, { label: 'homelab-01', href: '#' }, { label: 'backups', href: '#' }, { label: '2026-10-17' }] })));
+
+  })();
+
+  /* ---- Pagination (from components/Pagination/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Pagination')).render(h('div', { className: 'sz-stack' },
+    h(S.Pagination, { pageCount: 12, defaultPage: 5 }),
+    h(S.Pagination, { pageCount: 4, defaultPage: 1 })));
+
+  })();
+
+  /* ---- Menu (from components/Menu/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Menu')).render(h('div', { className: 'sz-row', style: { alignItems: 'flex-start', gap: 24 } },
+    h(S.Menu, { label: 'Actions', defaultOpen: true, items: [
+      { label: 'Open', icon: 'folder-open', kbd: '⏎' },
+      { label: 'Rename', icon: 'pencil', kbd: 'r' },
+      { label: 'Download', icon: 'download' },
+      { separator: true },
+      { label: 'Delete', icon: 'delete-bin', kbd: 'del', danger: true }] }),
+    h(S.Menu, { 'aria-label': 'More', items: [{ label: 'Copy path' }, { label: 'Show in files' }] })));
+
+  })();
+
+  /* ---- Panel (from components/Panel/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Panel')).render(h('div', { style: { maxWidth: 480 } },
+    h(S.Panel, { title: 'Server', actions: h(S.Button, { size: 'sm', variant: 'ghost' }, 'Edit') },
+      h('div', { className: 'sz-stack' },
+        h('div', { className: 'mono' }, h(S.Name, null, 'homelab-01'), ' · 192.168.1.20'),
+        h('div', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'Up for 14 days. Last backup ran at 03:00.'),
+        h('div', { className: 'sz-row' }, h(S.Tag, { tone: 'ok' }, 'online'), h(S.Tag, null, 'debian 13'))))));
+
+  })();
+
+  /* ---- Name (from components/Name/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Name')).render(h('div', { className: 'sz-stack' },
+    h('div', { className: 'mono' }, 'ssh ', h(S.Name, null, 'homelab-01'), ' --path ~/notes'),
+    h('div', { className: 'body' }, 'Open ', h(S.Name, null, 'groceries.md'), ' or create a new note.'),
+    h('div', { className: 'mono-sm', style: { color: 'var(--muted)' } }, h(S.Name, null, 'ideas.md'), ' · edited 12 Oct · 4.8 KB')));
+
+  })();
+
+  /* ---- Tag (from components/Tag/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Tag')).render(h('div', { className: 'sz-row' },
+    h(S.Tag, null, 'draft'), h(S.Tag, { tone: 'ok' }, 'synced'), h(S.Tag, { tone: 'warn' }, 'stale'), h(S.Tag, { tone: 'accent' }, 'failed')));
+
+  })();
+
+  /* ---- ListRow (from components/ListRow/preview.html) ---- */
+  (function () {
+  
+  
+  function DemoListRow() {
+    var s = React.useState(1), sel = s[0], set = s[1];
+    var rows = [
+      { t: 'groceries.md', m: 'edited 2 min ago', tr: '1.2 KB' },
+      { t: 'homelab-setup.md', m: 'edited yesterday', tr: h(S.Tag, { tone: 'warn' }, 'stale') },
+      { t: 'ideas.md', m: 'edited 12 Oct', tr: '4.8 KB' },
+      { t: 'Empty trash', m: '14 files · 2.1 MB', icon: 'delete-bin', danger: true }
+    ];
+    return h(S.Panel, { title: 'Recent', flush: true }, h(S.List, null, rows.map(function (r, i) {
+      return h(S.ListRow, { key: r.t, index: i + 1, icon: r.icon, danger: r.danger, title: r.t, meta: r.m, trailing: r.tr, selected: i === sel, onClick: function () { set(i); } });
+    })));
+  }
+  ReactDOM.createRoot(document.getElementById('root-ListRow')).render(h('div', { style: { maxWidth: 520 } }, h(DemoListRow)));
+
+  })();
+
+  /* ---- Table (from components/Table/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Table')).render((function () {
+    function DemoTable() {
+      var s = React.useState('h1'), sel = s[0], set = s[1];
+      return h(S.Panel, { title: 'Hosts', flush: true }, h(S.Table, {
+        columns: [
+          { key: 'name', label: 'Name', mono: true, sortable: true },
+          { key: 'ip', label: 'Address', mono: true },
+          { key: 'status', label: 'Status', render: function (v) { return h(S.Tag, { tone: v === 'online' ? 'ok' : v === 'stale' ? 'warn' : 'accent' }, v); } },
+          { key: 'up', label: 'Uptime', mono: true, align: 'right', sortable: true, sortValue: function (r) { return r.days; } }],
+        rows: [
+          { id: 'h1', name: 'homelab-01', ip: '192.168.1.20', status: 'online', up: '14 d', days: 14 },
+          { id: 'h2', name: 'nas', ip: '192.168.1.30', status: 'online', up: '61 d', days: 61 },
+          { id: 'h3', name: 'vps-fra-1', ip: '49.12.80.4', status: 'stale', up: '2 d', days: 2 },
+          { id: 'h4', name: 'pi-garage', ip: '192.168.1.44', status: 'offline', up: '0 d', days: 0 }],
+        defaultSort: { key: 'name', dir: 'asc' }, selectedKey: sel, onRowClick: function (r) { set(r.id); } }));
+    }
+    return h('div', { style: { maxWidth: 620 } }, h(DemoTable));
+  })());
+
+  })();
+
+  /* ---- KeyValue (from components/KeyValue/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-KeyValue')).render(h('div', { style: { maxWidth: 480 } }, h(S.Panel, { title: 'homelab-01' }, h(S.KeyValue, { items: [
+      { label: 'Address', value: '192.168.1.20', mono: true },
+      { label: 'System', value: 'Debian 13, kernel 6.12' },
+      { label: 'Status', value: h(S.Tag, { tone: 'ok' }, 'online') },
+      { label: 'Last backup', value: 'today at 03:00 · 41 s', mono: true }] }))));
+
+  })();
+
+  /* ---- Accordion (from components/Accordion/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Accordion')).render(h('div', { style: { maxWidth: 520 } }, h(S.Panel, { flush: true }, h(S.Accordion, { defaultOpen: 'net', items: [
+      { value: 'net', title: 'Network', meta: '2 interfaces', content: 'eth0 192.168.1.20 · wg0 10.0.0.2' },
+      { value: 'disks', title: 'Disks', meta: '3', content: 'nvme0 512 GB · sda 4 TB · sdb 4 TB' },
+      { value: 'svc', title: 'Services', meta: '12 running', content: 'nginx, postgres, restic and 9 more.' }] }))));
+
+  })();
+
+  /* ---- StatusLine (from components/StatusLine/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-StatusLine')).render(h('div', { className: 'sz-stack', style: { maxWidth: 520 } },
+    h(S.StatusLine, { tone: 'ok', onDismiss: function () {} }, 'Saved 3 files to ', h(S.Name, null, 'groceries.md'), '.'),
+    h(S.StatusLine, { tone: 'info' }, 'Syncing… 12 of 40'),
+    h(S.StatusLine, { tone: 'warn' }, 'Backup is 3 days old.'),
+    h(S.StatusLine, { tone: 'error', action: h(S.Button, { size: 'sm' }, 'Retry') }, 'Could not reach ', h(S.Name, null, 'homelab-01'), '.')));
+
+  })();
+
+  /* ---- Progress (from components/Progress/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Progress')).render(h('div', { className: 'sz-stack', style: { maxWidth: 420, gap: 20 } },
+    h(S.Progress, { label: 'Syncing notes', value: 12, max: 40, valueText: '12 of 40 files' }),
+    h(S.Progress, { label: 'Backup', value: 100, tone: 'ok', valueText: 'Done' }),
+    h(S.Progress, { label: 'Upload to nas', value: 64, tone: 'error', valueText: 'Failed at 64%' })));
+
+  })();
+
+  /* ---- Spinner (from components/Spinner/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Spinner')).render(h('div', { className: 'sz-stack' },
+    h(S.Spinner, { label: 'Connecting to homelab-01' }),
+    h(S.Spinner, null)));
+
+  })();
+
+  /* ---- EmptyState (from components/EmptyState/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-EmptyState')).render(h('div', { style: { maxWidth: 480 } }, h(S.Panel, null, h(S.EmptyState, { icon: 'file-text', title: 'No notes yet.',
+    action: h(S.Button, { variant: 'primary', icon: 'add', kbd: 'n' }, 'New note') }, 'Type new in the prompt or press the button.'))));
+
+  })();
+
+  /* ---- Tooltip (from components/Tooltip/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Tooltip')).render(h('div', { className: 'sz-row', style: { paddingTop: 44, paddingLeft: 24, gap: 16 } },
+    h(S.Tooltip, { open: true, content: ['Search ', h(S.Kbd, { key: 'k' }, '/')] }, h(S.Button, { variant: 'ghost', icon: 'search', 'aria-label': 'Search' })),
+    h(S.Tooltip, { content: 'Settings' }, h(S.Button, { icon: 'settings-3', 'aria-label': 'Settings' }))));
+
+  })();
+
+  /* ---- Modal (from components/Modal/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-Modal')).render((function () {
+    function DemoModal() {
+      var s = React.useState(false), open = s[0], set = s[1];
+      return h('div', null,
+        h(S.Button, { variant: 'danger', icon: 'delete-bin', onClick: function () { set(true); } }, 'Delete note'),
+        h(S.Modal, { open: open, onClose: function () { set(false); }, alert: true, title: 'Delete groceries.md?',
+          actions: [h(S.Button, { key: 'c', variant: 'ghost', onClick: function () { set(false); } }, 'Cancel'), h(S.Button, { key: 'd', variant: 'danger', onClick: function () { set(false); } }, 'Delete')] },
+          'The note and its 3 attachments go to the trash. You can restore them for 30 days.'));
+    }
+    return h(DemoModal);
+  })());
+
+  })();
+
+  /* ---- ToastRegion (from components/ToastRegion/preview.html) ---- */
+  (function () {
+  
+  
+  ReactDOM.createRoot(document.getElementById('root-ToastRegion')).render((function () {
+    function DemoToastRegion() {
+      var s = React.useState([1, 2]), list = s[0], set = s[1];
+      function drop(id) { set(list.filter(function (x) { return x !== id; })); }
+      return h(S.ToastRegion, null,
+        list.indexOf(1) >= 0 ? h(S.StatusLine, { key: 1, tone: 'ok', onDismiss: function () { drop(1); } }, 'Saved ', h(S.Name, null, 'groceries.md'), '.') : null,
+        list.indexOf(2) >= 0 ? h(S.StatusLine, { key: 2, tone: 'error', onDismiss: function () { drop(2); } }, 'Could not reach ', h(S.Name, null, 'nas'), '.') : null);
+    }
+    return h(DemoToastRegion);
+  })());
+
+  })();
+</script>
+</body>
+</html>

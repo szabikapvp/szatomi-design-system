@@ -1,0 +1,14 @@
+<!-- @dsCard group="Status" height=56 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tag — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-row' },
+    h(S.Tag, null, 'draft'), h(S.Tag, { tone: 'ok' }, 'synced'), h(S.Tag, { tone: 'warn' }, 'stale'), h(S.Tag, { tone: 'accent' }, 'failed')));
+</script>
+</body>
+</html>

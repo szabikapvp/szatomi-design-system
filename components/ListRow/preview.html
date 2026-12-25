@@ -1,0 +1,25 @@
+<!-- @dsCard group="Data" height=290 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ListRow — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  function Demo() {
+    var s = React.useState(1), sel = s[0], set = s[1];
+    var rows = [
+      { t: 'groceries.md', m: 'edited 2 min ago', tr: '1.2 KB' },
+      { t: 'homelab-setup.md', m: 'edited yesterday', tr: h(S.Tag, { tone: 'warn' }, 'stale') },
+      { t: 'ideas.md', m: 'edited 12 Oct', tr: '4.8 KB' },
+      { t: 'Empty trash', m: '14 files · 2.1 MB', icon: 'delete-bin', danger: true }
+    ];
+    return h(S.Panel, { title: 'Recent', flush: true }, h(S.List, null, rows.map(function (r, i) {
+      return h(S.ListRow, { key: r.t, index: i + 1, icon: r.icon, danger: r.danger, title: r.t, meta: r.m, trailing: r.tr, selected: i === sel, onClick: function () { set(i); } });
+    })));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { maxWidth: 520 } }, h(Demo)));
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!-- @dsCard group="Forms" height=170 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Switch — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-stack' },
+    h(S.Switch, { label: 'Sync automatically', defaultChecked: true }),
+    h(S.Switch, { label: 'Sync over mobile data', hint: 'Can use a lot of data.' }),
+    h(S.Switch, { label: 'Two-factor login', disabled: true, defaultChecked: true })));
+</script>
+</body>
+</html>

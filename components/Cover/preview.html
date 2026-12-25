@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>szatomi — cover</title>
+<style>
+  html, body { margin: 0; background: var(--bg); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--bg); }
+  svg { position: absolute; inset: 0; }
+  .red { fill: var(--accent); }
+  .ink { fill: var(--text); }
+  .tint { fill: var(--surface-active); }
+  .mid { fill: var(--border-strong); }
+  .r-lg { rx: var(--radius-lg); }
+  .r-md { rx: var(--radius-md); }
+  .chev { fill: none; stroke: var(--bg); stroke-width: 4px; stroke-linecap: square; }
+  .text { position: absolute; left: 40px; bottom: 32px; max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-sans); font-weight: 700; font-size: 104px; line-height: .92; letter-spacing: -0.03em; color: var(--text); }
+  .tag { margin: 16px 0 0; font-family: var(--font-mono); font-weight: 700; font-size: 14px; line-height: 20px; color: var(--muted); }
+</style></head>
+<body>
+<div class="cover">
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!--
+      blocks: accent 288×192 (space-8×3 by space-8×3), text slab 184×232, surface-active 176×96, border-strong 96×96 — on bg
+      arrangement: one red slab top-left of the zone, an ink slab bleeding off the top and right, two small blocks bleeding off the bottom
+      pattern: the terminal prompt row; "keyboard-first, a terminal with good manners" → 12 › chevrons cut from the red in bg, pitch space-6 (32px)
+      steps and radii: gaps space-4 (16px), pitch space-6, corners radius-lg on slabs, radius-md on small blocks
+    -->
+    <rect class="red r-lg" x="480" y="0" width="288" height="192"/>
+    <rect class="ink r-lg" x="784" y="-16" width="192" height="232"/>
+    <rect class="tint r-md" x="480" y="208" width="176" height="96"/>
+    <rect class="mid r-md" x="672" y="208" width="96" height="96"/>
+    <g>
+      <polyline class="chev" points="512,104 522,114 512,124"/>
+      <polyline class="chev" points="544,104 554,114 544,124"/>
+      <polyline class="chev" points="576,104 586,114 576,124"/>
+      <polyline class="chev" points="608,104 618,114 608,124"/>
+      <polyline class="chev" points="640,104 650,114 640,124"/>
+      <polyline class="chev" points="672,104 682,114 672,124"/>
+      <polyline class="chev" points="512,136 522,146 512,156"/>
+      <polyline class="chev" points="544,136 554,146 544,156"/>
+      <polyline class="chev" points="576,136 586,146 576,156"/>
+      <polyline class="chev" points="608,136 618,146 608,156"/>
+      <polyline class="chev" points="640,136 650,146 640,156"/>
+      <polyline class="chev" points="672,136 682,146 672,156"/>
+    </g>
+  </svg>
+  <div class="text">
+    <h1 class="name">szatomi</h1>
+    <p class="tag">small tools that do one thing, straight away.</p>
+  </div>
+</div>
+</body>
+</html>

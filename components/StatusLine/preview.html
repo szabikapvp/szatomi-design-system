@@ -1,0 +1,17 @@
+<!-- @dsCard group="Status" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StatusLine — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-stack', style: { maxWidth: 520 } },
+    h(S.StatusLine, { tone: 'ok', onDismiss: function () {} }, 'Saved 3 files to ', h(S.Name, null, 'groceries.md'), '.'),
+    h(S.StatusLine, { tone: 'info' }, 'Syncing… 12 of 40'),
+    h(S.StatusLine, { tone: 'warn' }, 'Backup is 3 days old.'),
+    h(S.StatusLine, { tone: 'error', action: h(S.Button, { size: 'sm' }, 'Retry') }, 'Could not reach ', h(S.Name, null, 'homelab-01'), '.')));
+</script>
+</body>
+</html>

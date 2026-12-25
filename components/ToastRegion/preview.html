@@ -1,0 +1,22 @@
+<!-- @dsCard group="Overlays" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ToastRegion — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render((function () {
+    function Demo() {
+      var s = React.useState([1, 2]), list = s[0], set = s[1];
+      function drop(id) { set(list.filter(function (x) { return x !== id; })); }
+      return h(S.ToastRegion, null,
+        list.indexOf(1) >= 0 ? h(S.StatusLine, { key: 1, tone: 'ok', onDismiss: function () { drop(1); } }, 'Saved ', h(S.Name, null, 'groceries.md'), '.') : null,
+        list.indexOf(2) >= 0 ? h(S.StatusLine, { key: 2, tone: 'error', onDismiss: function () { drop(2); } }, 'Could not reach ', h(S.Name, null, 'nas'), '.') : null);
+    }
+    return h(Demo);
+  })());
+</script>
+</body>
+</html>

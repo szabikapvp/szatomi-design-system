@@ -1,0 +1,20 @@
+<!-- @dsCard group="Overlays" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menu — preview</title>
+<style>body{padding:16px}</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.Szatomi, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'sz-row', style: { alignItems: 'flex-start', gap: 24 } },
+    h(S.Menu, { label: 'Actions', defaultOpen: true, items: [
+      { label: 'Open', icon: 'folder-open', kbd: '⏎' },
+      { label: 'Rename', icon: 'pencil', kbd: 'r' },
+      { label: 'Download', icon: 'download' },
+      { separator: true },
+      { label: 'Delete', icon: 'delete-bin', kbd: 'del', danger: true }] }),
+    h(S.Menu, { 'aria-label': 'More', items: [{ label: 'Copy path' }, { label: 'Show in files' }] })));
+</script>
+</body>
+</html>

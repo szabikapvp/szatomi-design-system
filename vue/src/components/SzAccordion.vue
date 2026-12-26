@@ -80,24 +80,24 @@ function toggle(value: string) {
   width: 100%;
   padding: var(--pad-y-md) var(--pad-x-md) var(--pad-y-md) var(--pad-icon-md);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   background: transparent;
   color: var(--text);
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   text-align: left;
   cursor: pointer;
   transition:
-    background-color var(--motion),
-    color var(--motion);
+    background-color var(--motion-color),
+    color var(--motion-color);
 }
 .sz-acc-btn:hover {
   background: var(--control);
 }
 .sz-acc-btn:active {
-  background: var(--control-hover);
+  background: var(--control);
 }
 .sz-acc-chev {
-  font-size: 18px;
+  font-size: 16px;
   color: var(--muted);
 }
 .sz-acc-title {
@@ -105,14 +105,14 @@ function toggle(value: string) {
   min-width: 0;
 }
 .sz-acc-meta {
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--muted);
 }
 .sz-acc-panel {
   padding: var(--space-1) var(--pad-x-md) var(--space-3)
-    calc(var(--pad-icon-md) + 18px + var(--space-2));
-  font: 400 14px/20px var(--font-sans);
-  color: var(--muted);
+    calc(var(--pad-icon-md) + 16px + var(--space-2));
+  font: 400 13px/18px var(--font-sans);
+  color: var(--text);
   animation: sz-fade var(--motion);
 }
 .sz-acc-item {

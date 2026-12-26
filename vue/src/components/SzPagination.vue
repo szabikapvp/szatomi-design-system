@@ -91,39 +91,39 @@ function go(n: number) {
   gap: var(--space-1);
 }
 .sz-pg {
-  min-width: var(--control-sm);
-  height: var(--control-sm);
+  min-width: var(--control-md);
+  height: var(--control-md);
   padding: 0 var(--pad-y-sm);
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--text);
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   cursor: pointer;
   font-variant-numeric: tabular-nums;
   transition:
-    background-color var(--motion),
-    color var(--motion);
+    background-color var(--motion-color),
+    color var(--motion-color);
 }
 .sz-pg:hover {
   background: var(--control);
 }
 .sz-pg:active {
-  background: var(--control-hover);
+  background: var(--control);
 }
 .sz-pg[aria-current="page"] {
   background: var(--inverse);
   color: var(--on-inverse);
 }
 .sz-pages-gap {
-  min-width: var(--control-sm);
+  min-width: var(--control-md);
   text-align: center;
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
 }
 .sz-pages-count {
   display: none;
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
   padding: 0 var(--space-2);
   font-variant-numeric: tabular-nums;

@@ -65,8 +65,8 @@ const items = computed(() => normaliseOptions(props.options));
 /* RadioGroup (shares the choice styles in base.css) */
 .sz-radio-dot {
   position: absolute;
-  left: 6px;
-  top: 6px;
+  left: 4px;
+  top: 4px;
   width: 8px;
   height: 8px;
   border-radius: var(--radius-mark);
@@ -93,6 +93,6 @@ const items = computed(() => normaliseOptions(props.options));
 .sz-radios-inline .sz-radios-list {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
+  gap: var(--space-3) var(--space-4);
 }
 </style>

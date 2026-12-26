@@ -15,7 +15,7 @@ const props = withDefaults(
     rows: Row[];
     /** The property that identifies a row. */
     rowKey?: string;
-    /** Key of the selected row (filled with surface-active). */
+    /** Key of the selected row (it turns black). */
     selectedKey?: string | number;
     /** Make rows clickable; they emit `row-click`. */
     clickable?: boolean;
@@ -156,7 +156,7 @@ function activate(row: Row) {
 <style>
 /* Table: rows divided by the one allowed divider */
 .sz-td-mono {
-  font: 400 13px/20px var(--font-mono);
+  font: 400 12px/18px var(--font-mono);
 }
 .sz-th-sort {
   display: inline-flex;
@@ -175,7 +175,7 @@ th[aria-sort="descending"] .sz-th-sort {
   color: var(--text);
 }
 .sz-th-sort .sz-icon {
-  font-size: 18px;
+  font-size: 16px;
 }
 .sz-tr-click {
   cursor: pointer;
@@ -183,17 +183,17 @@ th[aria-sort="descending"] .sz-th-sort {
 .sz-tr-click:hover td {
   background: var(--surface-hover);
 }
-.sz-tr-click:active td,
 .sz-table tr[aria-selected="true"] td {
-  background: var(--surface-active);
+  background: var(--inverse);
+  color: var(--on-inverse);
 }
 .sz-tr-click td:first-child,
 .sz-table tr[aria-selected="true"] td:first-child {
-  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  border-radius: 12px 0 0 12px;
 }
 .sz-tr-click td:last-child,
 .sz-table tr[aria-selected="true"] td:last-child {
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  border-radius: 0 12px 12px 0;
 }
 .sz-tr-click:hover td,
 .sz-tr-click:hover + tr td,

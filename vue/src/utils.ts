@@ -81,3 +81,18 @@ export function asciiField(columns: number, rows: number, clear = 0): string {
   }
   return text;
 }
+
+/** A pressed thing loses 4px on its longer side, whatever its size. The styles read --press. */
+export function trackPress(): void {
+  if (typeof document === "undefined") return;
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      const el = (event.target as Element).closest<HTMLElement>("button, a, .sz-check-input");
+      if (!el) return;
+      const side = Math.max(el.offsetWidth, el.offsetHeight, 40);
+      el.style.setProperty("--press", (1 - 4 / side).toFixed(4));
+    },
+    true,
+  );
+}

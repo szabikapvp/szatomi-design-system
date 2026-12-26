@@ -6,16 +6,19 @@ These make software recognizable as szatomi. They only work when they are rare.
 
 **One decoration in a view.** An ASCII field, a large dotted picture or a scrambling text, not two of them.
 
-Only decoration counts. Squares that say something are free: a chart, the battery, a wait, dots that follow music.
+Only decoration counts. Squares that say something are free: a chart, the battery, a wait, dots that follow music. So is the scramble of a button, because it only happens when you point at it.
+
+In a tool, a chart or a dial can be the one thing worth looking at. Then it needs no decoration.
 
 ## Square dots
 
-- Always square, always on a grid, with a quarter of each cell left empty. Never round.
+- Always square, always on a grid, with a fifth to a quarter of each cell left empty. Never round. Posters may use other sizes.
 - Squares have to land on whole pixels. Use these cells:
 
 | Cell | Square and gap | For |
 | --- | --- | --- |
 | 4 | 3 + 1 | Wi-Fi signal, tiny charts |
+| 5 | 4 + 1 | Someone's pattern |
 | 8 | 6 + 2 | Charts, dotted pictures up to 144 px |
 | 10 | 8 + 2 | Single rows: battery, waiting, time left |
 | 12 | 9 + 3 | Dotted pictures of 216 px |
@@ -23,6 +26,7 @@ Only decoration counts. Squares that say something are free: a chart, the batter
 
 - A square that is off is the same color at 14%. It has no outline.
 - **Dotted pictures** are filled Fluent icons on a grid of 18 × 18. The smallest is 72 px (cells of 4). They need that much room, so they are never in a volume pop-up or a button.
+- **How to make one:** draw the filled icon over a grid of 18 × 18. A square is on if the icon covers more than half of it. If a thin part gets lost, take less than half. If a hole closes, take more.
 - They are for: empty screens, music without a cover, the lock screen, startup, weather, notifications without a picture, and widgets.
 - Never for text, numbers or the logo.
 
@@ -63,6 +67,6 @@ All of it stands still with reduced motion and in power saver mode. Nothing is h
 
 ## Set while writing
 
-- The five cell sizes. They are the ones where squares stay sharp.
+- The cell sizes. They are the ones where squares stay sharp.
 - Six cells around the pointer.
 - "Rarely" means less than once a minute.

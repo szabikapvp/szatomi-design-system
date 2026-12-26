@@ -113,24 +113,18 @@ document.addEventListener('click', async e => {
   if (sound) play(sound.dataset.sound);
 });
 
-/* ---- sounds: a short burst of noise twice, and a knock under it ---- */
-let audio;
-const click = (when, kind) => {
-  const high = kind === 2 ? 1.35 : 1, deep = kind <= 0;
-  const burst = (t, freq, gain) => {
-    const n = audio.sampleRate * 0.03 | 0, b = audio.createBuffer(1, n, audio.sampleRate), d = b.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
-    const s = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
-    s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 2.2; g.gain.value = gain;
-    s.connect(f).connect(g).connect(audio.destination); s.start(t);
-  };
-  burst(when, 2600 * high * (deep ? 0.5 : 1), deep ? 0.25 : 0.7); burst(when + 0.075, 1700 * high * (deep ? 0.5 : 1), deep ? 0.15 : 0.45);
-  const o = audio.createOscillator(), g = audio.createGain();
-  o.frequency.value = kind === -1 ? 95 : deep ? 130 : 190 * high;
-  g.gain.setValueAtTime(deep ? 0.5 : 0.25, when); g.gain.exponentialRampToValueAtTime(0.001, when + (deep ? 0.09 : 0.05));
-  o.connect(g).connect(audio.destination); o.start(when); o.stop(when + 0.1);
+/* ---- sounds: the recordings in sounds/, one at a time ---- */
+const SOUND_FOLDER = $('link[href$="tokens.css"]').getAttribute('href').replace('tokens.css', 'sounds/');
+let playing;
+const play = id => {
+  playing?.end();
+  const audio = new Audio(`${SOUND_FOLDER}${id}.wav`), tile = $(`[data-sound="${id}"]`);
+  const end = () => { audio.pause(); tile?.style.removeProperty('--icon'); };
+  playing = { end };
+  tile?.style.setProperty('--icon', 'var(--icon-on)');
+  audio.addEventListener('ended', end);
+  audio.play().catch(end);
 };
-const play = id => { audio ||= new AudioContext(); audio.resume(); SOUNDS.find(s => s[0] === id)[2].forEach(([x, y]) => click(audio.currentTime + 0.03 + x * 0.17, y)); };
 
 /* ---- what moves ---- */
 const pointer = { x: -9999, y: -9999 };

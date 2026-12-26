@@ -8,7 +8,7 @@ import SzIcon from "./SzIcon.vue";
 defineProps<{
   title: string;
   meta?: string;
-  /** Shown in the lead column (a number or shortcut key). Replaced by an arrow when selected. */
+  /** Shown in the lead column (a number or shortcut key). */
   index?: number | string;
   /** Icon for the lead column instead of an index. */
   icon?: string;
@@ -16,7 +16,7 @@ defineProps<{
   trailing?: string;
   /** Destructive row: red text. */
   danger?: boolean;
-  /** The current or keyboard-selected item. */
+  /** The current or keyboard-selected item. It turns black. */
   selected?: boolean;
   href?: string;
 }>();
@@ -35,8 +35,7 @@ defineEmits<{ click: [event: MouseEvent] }>();
       @click="$emit('click', $event)"
     >
       <span class="sz-lrow-lead" aria-hidden="true">
-        <SzIcon v-if="selected" name="chevron-right" />
-        <SzIcon v-else-if="icon" :name="icon" />
+        <SzIcon v-if="icon" :name="icon" />
         <template v-else-if="index != null">{{ index }}</template>
       </span>
       <span class="sz-lrow-main">
@@ -57,7 +56,7 @@ defineEmits<{ click: [event: MouseEvent] }>();
   align-items: center;
   gap: var(--space-3);
   padding: var(--pad-y-md) var(--pad-x-md);
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   color: var(--text);
   text-decoration: none;
   cursor: pointer;
@@ -67,17 +66,19 @@ defineEmits<{ click: [event: MouseEvent] }>();
   text-align: left;
   font: inherit;
   transition:
-    background-color var(--motion),
-    color var(--motion);
+    background-color var(--motion-color),
+    color var(--motion-color);
 }
 .sz-lrow:hover {
   background: var(--surface-hover);
 }
 .sz-lrow[aria-current="true"] {
-  background: var(--surface-active);
+  background: var(--inverse);
+  color: var(--on-inverse);
+  --icon: var(--icon-on);
 }
 .sz-lrow-lead {
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--muted);
   width: 20px;
   flex: none;
@@ -89,11 +90,10 @@ defineEmits<{ click: [event: MouseEvent] }>();
   color: var(--accent-text);
 }
 .sz-lrow-lead .sz-icon {
-  font-size: 18px;
+  font-size: 16px;
 }
 .sz-lrow[aria-current="true"] .sz-lrow-lead {
-  color: var(--text);
-  font-weight: 400;
+  color: var(--on-inverse);
 }
 .sz-lrow-main {
   flex: 1;
@@ -102,13 +102,13 @@ defineEmits<{ click: [event: MouseEvent] }>();
   flex-direction: column;
 }
 .sz-lrow-title {
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .sz-lrow-meta {
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -119,7 +119,7 @@ defineEmits<{ click: [event: MouseEvent] }>();
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -127,5 +127,15 @@ defineEmits<{ click: [event: MouseEvent] }>();
   .sz-lrow {
     padding: var(--pad-y-lg) var(--pad-x-lg);
   }
+}
+.sz-lrow:active {
+  scale: var(--press, 0.99);
+}
+.sz-lrow[aria-current="true"] :is(.sz-lrow-meta, .sz-lrow-trail) {
+  color: var(--inverse-muted);
+}
+.sz-lrow-danger[aria-current="true"],
+.sz-lrow-danger[aria-current="true"] .sz-lrow-lead {
+  color: var(--inverse-accent-text);
 }
 </style>

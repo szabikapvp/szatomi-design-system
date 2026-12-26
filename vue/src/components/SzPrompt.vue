@@ -127,13 +127,13 @@ function onKeydown(event: KeyboardEvent) {
   border-radius: var(--radius-lg);
 }
 .sz-prompt-list .sz-prompt-line {
-  padding: 20px var(--space-5) var(--space-2);
+  padding: var(--space-4) var(--space-4) var(--space-2);
 }
 .sz-prompt-list .sz-prompt-line:last-child {
-  padding-bottom: 20px;
+  padding-bottom: var(--space-4);
 }
 .sz-prompt-sigil {
-  font: 400 14px/20px var(--font-mono);
+  font: 400 13px/18px var(--font-mono);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -144,7 +144,7 @@ function onKeydown(event: KeyboardEvent) {
   outline: 0;
   background: transparent;
   color: var(--text);
-  font: 400 14px/20px var(--font-mono);
+  font: 400 13px/18px var(--font-mono);
   caret-color: var(--text);
   padding: 0;
 }
@@ -154,33 +154,39 @@ function onKeydown(event: KeyboardEvent) {
 .sz-prompt-hints {
   list-style: none;
   margin: 0;
-  padding: 0 var(--space-2) var(--space-2);
+  padding: 0 var(--space-1) var(--space-1);
 }
 .sz-prompt-hint {
   display: flex;
   gap: var(--space-3);
   align-items: baseline;
-  padding: var(--space-2) var(--space-4);
-  border-radius: calc(var(--radius-lg) - var(--space-2));
+  padding: var(--pad-y-md) var(--pad-x-md);
+  border-radius: calc(var(--radius-lg) - var(--space-1));
   cursor: pointer;
-  transition: background-color var(--motion);
+  transition: background-color var(--motion-color);
 }
 .sz-prompt-hint:hover {
   background: var(--control-hover);
 }
 .sz-prompt-hint[aria-selected="true"] {
-  background: var(--control-active);
+  background: var(--inverse);
 }
 .sz-prompt-hint-cmd {
-  font: 400 14px/20px var(--font-mono);
+  font: 400 13px/18px var(--font-mono);
   color: var(--text);
   white-space: nowrap;
 }
 .sz-prompt-hint-desc {
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.sz-prompt-hint[aria-selected="true"] .sz-prompt-hint-cmd {
+  color: var(--on-inverse);
+}
+.sz-prompt-hint[aria-selected="true"] .sz-prompt-hint-desc {
+  color: var(--inverse-muted);
 }
 </style>

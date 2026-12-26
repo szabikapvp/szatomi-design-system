@@ -93,6 +93,9 @@ export {
 export * from "./types";
 export { setTheme, getTheme } from "./utils";
 
+import { trackPress } from "./utils";
+trackPress();
+
 const components = {
   SzIcon,
   SzGlyph,

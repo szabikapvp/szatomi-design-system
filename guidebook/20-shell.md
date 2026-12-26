@@ -4,7 +4,7 @@ The shell is made for Tomi first and for others later. It runs on Hyprland only,
 
 What somebody should see in one screenshot, in Tomi's words: "a professional, and polished shell for power-users that also have aesthetic standards."
 
-![The whole screen: a cream bar along the bottom edge, 44 high, two windows 2 px apart with 4 px corners, the right one darker, and the control center open at the bottom right.](pictures/screen.png)
+![The whole screen: a cream bar along the bottom edge, 38 high, two windows 2 px apart with 4 px corners, the right one darker, and the control center open at the bottom right.](pictures/screen.png)
 
 ## The screen
 

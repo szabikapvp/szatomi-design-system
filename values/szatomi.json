@@ -37,7 +37,6 @@
     "accent-text-strong": "#b3141b",
     "accent-text-hover": "#a81219",
     "focus": "#0a0a0a",
-    "scrim": "#cfcec6",
     "dim": "rgb(0 0 0 / 0.45)"
   },
   "dark": {
@@ -77,7 +76,6 @@
     "accent-text-strong": "#ff4a50",
     "accent-text-hover": "#ff7075",
     "focus": "#f3f2ee",
-    "scrim": "#000000",
     "dim": "rgb(0 0 0 / 0.45)"
   },
   "fonts": {
@@ -89,27 +87,27 @@
       "font": "Geist",
       "size": 50,
       "line": 53,
-      "weight": 400,
+      "weight": 500,
       "spacingEm": -0.035
     },
     "h1": {
       "font": "Geist",
       "size": 34,
       "line": 38,
-      "weight": 400,
+      "weight": 500,
       "spacingEm": -0.03
     },
     "h2": {
       "font": "Geist",
       "size": 27,
       "line": 32,
-      "weight": 400,
+      "weight": 500,
       "spacingEm": -0.03
     },
     "h3": {
       "font": "Geist",
-      "size": 18,
-      "line": 24,
+      "size": 16,
+      "line": 22,
       "weight": 500,
       "spacingEm": -0.01
     },
@@ -122,51 +120,58 @@
     },
     "body-sm": {
       "font": "Geist",
-      "size": 14,
-      "line": 20,
+      "size": 13,
+      "line": 18,
       "weight": 400,
       "spacingEm": 0
     },
     "label": {
       "font": "Geist",
-      "size": 13,
-      "line": 18,
+      "size": 12,
+      "line": 16,
       "weight": 400,
       "spacingEm": 0
     },
     "action": {
       "font": "Geist",
-      "size": 14,
-      "line": 20,
+      "size": 13,
+      "line": 18,
       "weight": 500,
       "spacingEm": 0
     },
     "mono": {
-      "font": "Geist Mono",
-      "size": 14,
-      "line": 20,
-      "weight": 400,
-      "spacingEm": 0
-    },
-    "mono-sm": {
       "font": "Geist Mono",
       "size": 13,
       "line": 18,
       "weight": 400,
       "spacingEm": 0
     },
+    "mono-sm": {
+      "font": "Geist Mono",
+      "size": 12,
+      "line": 16,
+      "weight": 400,
+      "spacingEm": 0
+    },
+    "num-xl": {
+      "font": "Geist",
+      "size": 88,
+      "line": 80,
+      "weight": 500,
+      "spacingEm": -0.06
+    },
     "num-lg": {
       "font": "Geist",
       "size": 66,
       "line": 66,
-      "weight": 400,
+      "weight": 500,
       "spacingEm": -0.05
     },
     "num": {
       "font": "Geist",
       "size": 44,
       "line": 44,
-      "weight": 400,
+      "weight": 500,
       "spacingEm": -0.05
     }
   },
@@ -181,40 +186,41 @@
     "space-8": 64,
     "pad-y-2xs": 2,
     "pad-x-2xs": 4,
-    "pad-y-xs": 4,
-    "pad-x-xs": 8,
-    "pad-y-sm": 6,
-    "pad-x-sm": 12,
-    "pad-y-md": 8,
-    "pad-x-md": 16,
-    "pad-y-lg": 12,
-    "pad-x-lg": 24,
-    "pad-icon-sm": 8,
-    "pad-icon-md": 10,
-    "pad-icon-lg": 14
+    "pad-y-xs": 2,
+    "pad-x-xs": 6,
+    "pad-y-sm": 3,
+    "pad-x-sm": 8,
+    "pad-y-md": 6,
+    "pad-x-md": 12,
+    "pad-y-lg": 10,
+    "pad-x-lg": 16,
+    "pad-icon-sm": 6,
+    "pad-icon-md": 8,
+    "pad-icon-lg": 12
   },
   "radius": {
     "radius-mark": 2,
     "radius-xs": 4,
-    "radius-sm": 6,
-    "radius-md": 10,
-    "radius-lg": 20,
+    "radius-sm": 5,
+    "radius-md": 8,
+    "radius-row": 12,
+    "radius-lg": 16,
+    "radius-box": 20,
     "radius-board": 32,
-    "radius-float": 16,
+    "radius-float": 12,
     "radius-full": 9999,
     "radius-window": 4
   },
   "size": {
-    "control-sm": 32,
-    "control-md": 36,
-    "control-lg": 48,
+    "control-sm": 24,
+    "control-md": 30,
+    "control-lg": 44,
     "control-main": 76,
     "content-max": 960,
-    "row": 36,
-    "row-tight": 32,
+    "row": 30,
     "cell": 72,
     "control-round": 48,
-    "bar": 44,
+    "bar": 38,
     "side-list": 240,
     "panel-ring": 6,
     "window-gap": 2

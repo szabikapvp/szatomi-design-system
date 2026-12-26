@@ -36,12 +36,12 @@ withDefaults(defineProps<{ title?: string; icon?: string }>(), { icon: "mail-inb
   margin-bottom: var(--space-2);
 }
 .sz-empty-title {
-  font: 500 18px/24px var(--font-sans);
+  font: 500 16px/22px var(--font-sans);
   color: var(--text);
   letter-spacing: -0.01em;
 }
 .sz-empty-text {
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
   max-width: 42ch;
 }

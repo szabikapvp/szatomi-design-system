@@ -53,6 +53,6 @@ const message = computed(() => props.error || props.hint);
 }
 .sz-textarea {
   resize: vertical;
-  min-height: 66px;
+  min-height: 60px;
 }
 </style>

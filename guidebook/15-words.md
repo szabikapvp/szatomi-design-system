@@ -5,7 +5,7 @@ A friendly, competent person who gets to the point. Interfaces are in English.
 ## How it sounds
 
 - Short sentences, simple words, contractions. "Couldn't back up. Your NAS seems to be offline."
-- Talk to one person: you, your files. The software doesn't call itself "I" or "we". The assistant is the only one who says "I".
+- Talk to one person: you, your files. The software doesn't call itself "I" or "we". The assistant is the only one who says "I", and people may say "we" on their own website.
 - No jokes in errors, no "Oops", no exclamation marks, no emoji.
 - Sentence case. A full stop after a sentence, none after a label.
 

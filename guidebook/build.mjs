@@ -74,7 +74,7 @@ const markdown = (source, { skipTitle = true } = {}) => {
 /* ---- the chapters ---- */
 
 const files = readdirSync(here).filter((f) => /^\d\d-.*\.md$/.test(f)).sort();
-const groups = [["Any software", (n) => n < 20], ["The shell", (n) => n < 90], ["At the end", () => true]];
+const groups = [["The rules", (n) => n < 20], ["The shell", (n) => n < 90], ["At the end", () => true]];
 const chapters = [{ id: "start", source: read("README.md") }, ...files.map((f) => ({ id: f.slice(0, -3), n: parseInt(f), source: read(f) }))];
 for (const c of chapters) {
   c.title = c.source.match(/^# (.+)$/m)[1];
@@ -121,17 +121,18 @@ ${chapters.map((c) => `<article id="c-${c.id}" data-title="${esc(c.title)}" hidd
   </main>
 </div>
 <script>const LOGO = "${logo}";</script>
-${["glyphs", "kit", "rules", "shell", "page"].map((f) => `<script src="${page}${f}.js"></script>`).join("\n")}
+${["glyphs", "kit", "rules", "beyond", "shell", "page"].map((f) => `<script src="${page}${f}.js"></script>`).join("\n")}
 </body>
 </html>
 `;
 
 if (alone) {
-  for (const f of ["fonts", "icons"]) mkdirSync(`${alone}/${f}`, { recursive: true });
+  for (const f of ["fonts", "icons", "sounds"]) mkdirSync(`${alone}/${f}`, { recursive: true });
   cpSync(new URL("page/", here), `${alone}/page`, { recursive: true });
   copyFileSync(new URL("tokens.css", root), `${alone}/tokens.css`);
   for (const f of ["Geist-Variable.woff2", "GeistMono-Variable.woff2", "LICENSE-Geist.txt"]) copyFileSync(new URL(`fonts/${f}`, root), `${alone}/fonts/${f}`);
   for (const f of ["fluent.css", "FluentLine.woff2", "FluentFilled.woff2", "LICENSE-Fluent.txt"]) copyFileSync(new URL(`icons/${f}`, root), `${alone}/icons/${f}`);
+  for (const f of readdirSync(new URL("sounds/", root)).filter((f) => f.endsWith(".wav"))) copyFileSync(new URL(`sounds/${f}`, root), `${alone}/sounds/${f}`);
   writeFileSync(`${alone}/index.html`, html);
 } else writeFileSync(new URL("index.html", here), html);
 console.log(`${chapters.length} chapters, ${(html.match(/data-pic/g) || []).length} pictures`);

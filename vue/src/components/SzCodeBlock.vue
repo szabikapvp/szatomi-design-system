@@ -80,13 +80,13 @@ onBeforeUnmount(() => window.clearTimeout(resetTimer));
   justify-content: space-between;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-1) 0 var(--pad-x-md);
-  min-height: 40px;
+  min-height: 34px;
 }
 .sz-code-meta {
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-2);
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--text);
   min-width: 0;
 }
@@ -97,7 +97,7 @@ onBeforeUnmount(() => window.clearTimeout(resetTimer));
   margin: 0;
   padding: var(--pad-y-md) var(--pad-x-md) var(--space-4);
   overflow-x: auto;
-  font: 400 13px/20px var(--font-mono);
+  font: var(--text-mono-sm);
   color: var(--text);
   tab-size: 2;
 }

@@ -91,7 +91,7 @@ It lives inside the control center. A shortcut opens the panel with the keyboard
 - One list. What kind of thing it is, is written on the right in gray.
 - The first result is selected, so it's black. Enter does the main thing.
 - **More than one thing:** the bottom line shows the other actions with their keys: Enter Open, Ctrl Enter Open here, Ctrl C Copy path. It changes with the selected row.
-- Rows are 36 high. Seven fit and the eighth is cut in half.
+- Rows are 30 high. Seven fit and the eighth is cut in half.
 - The answer to a calculation is a large number, and Enter copies it.
 
 ![The launcher with disp typed in. The first of three results is black, its kind is written on the right, and the bottom line shows Enter Open and two more keys.](pictures/launcher.png)
@@ -100,7 +100,7 @@ It lives inside the control center. A shortcut opens the panel with the keyboard
 
 - It runs on your own computer. Nothing you ask leaves it.
 - You just type a question in the launcher. If nothing else matches, or if it ends with a question mark, "Ask" is the first result.
-- The answer is in the same panel as plain text, 14 px, with the question in gray above it. While it is thinking, there are the eight squares.
+- The answer is in the same panel as plain text, 13 px, with the question in gray above it. While it is thinking, there are the eight squares.
 - It never does anything on its own. If it suggests an action, that is a row you press Enter on.
 - If the model isn't there yet, the row says so and how large it is: "Get the assistant, 4.1 GB".
 

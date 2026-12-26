@@ -1,32 +1,46 @@
 # Sound
 
-Short mechanical clicks, like a good switch or a camera. Quiet, dry, and over in a tenth of a second. No melodies, no voices, no echo.
+Short recordings of real, mechanical things: a switch, a lock, a camera. Quiet, dry, and most are over in a third of a second. No voices and no echo. Only startup has a melody.
 
 ## When there is a sound
 
-| Moment | Sound |
-| --- | --- |
-| A notification | One click |
-| An urgent notification | Two clicks, a little louder |
-| A timer ending | Four clicks, a pause, repeated until you stop it or 30 seconds pass |
-| Taking a screenshot | A shutter: two clicks close together |
-| Plugging in the charger | A deep click |
-| Low battery | Two deep clicks, the second one deeper |
-| A device connecting | Two clicks, the second one higher |
-| Recording starts | Two clicks, the second one higher |
-| Recording stops | Two clicks, the second one lower |
-| Locking | A deep click |
-| Unlocking | A deep click and a higher one |
-| Startup | Three clicks, each one higher |
+| Moment | What you hear | File |
+| --- | --- | --- |
+| A notification | One metal click | `notification.wav` |
+| An urgent notification | An old radio switch, twice | `urgent.wav` |
+| A timer ending | The hammer of a kitchen timer, four times, a pause, repeated until you stop it or 30 seconds pass | `timer.wav` |
+| Taking a screenshot | A camera shutter | `screenshot.wav` |
+| Plugging in the charger | A cord pushed into a power supply | `charger.wav` |
+| Low battery | A button on a remote control, pressed and released | `low-battery.wav` |
+| A device connecting | A USB plug going in: two clicks, the second one higher | `connecting.wav` |
+| A device disconnecting | The same plug: two clicks, the second one much deeper | `disconnecting.wav` |
+| Recording starts | Two buttons of a cassette player, the second one higher | `recording-starts.wav` |
+| Recording stops | The same player, the second one lower | `recording-stops.wav` |
+| Locking | The lock of a metal briefcase | `locking.wav` |
+| Unlocking | Two metal clicks, the second one higher | `unlocking.wav` |
+| Startup | A chime: vibraphone bars played with a bow, with two very quiet clicks under it | `startup.wav` |
 
 Nothing else makes a sound: no hover, no button, no error, and nothing that lands after a throw.
 
-![Every sound as a drawing: squares for each click, higher ones for higher clicks.](pictures/sounds.png)
+![Every sound as a drawing: squares that are higher where the sound is louder.](pictures/sounds.png)
 
-## How a click is made
+The files are in the `sounds/` folder, and its README names where each one comes from.
 
-- 30 ms of noise through a narrow filter at 2 600 Hz, then again at 1 700 Hz after 75 ms.
-- Under it a short knock: a 190 Hz tone that is gone after 50 ms. A deep click is mostly this knock.
+## Choosing a sound
+
+- **Always a recording, never made by a computer.** Clicks can be cut, moved closer together or put in another order, but their pitch stays as it was recorded.
+- It has to be free for commercial use without naming anyone (CC0).
+- Take the thing itself where there is one: a camera for a screenshot, a plug for a device. Otherwise use a switch, a button or a lock.
+- **Moments that belong together share a recording,** like connecting and disconnecting. Something beginning goes up, something ending goes down.
+- Two clicks are about 0.2 seconds apart. Only a timer and startup are longer than half a second.
+- A new sound is a question for Tomi: find a few and let Tomi choose by ear.
+
+## Loudness
+
+- **All sounds seem equally loud,** also the urgent one. None of them sticks out.
+- They are matched by how loud they seem to the ear, not by their peaks: weighted like BS.1770, the average of the loudest 125 ms and the loudest 400 ms is -30 dB.
+- A long sound stays level. It doesn't swell, it only fades out at the end.
+- In a chime, the mechanical noises are 16 to 20 dB quieter than the notes.
 - Never louder than half of the computer's volume.
 
 ## Rules
@@ -38,5 +52,5 @@ Nothing else makes a sound: no hover, no button, no error, and nothing that land
 
 ## Set while writing
 
-- Which click belongs to which moment. You can hear them on the guidebook's page.
-- The 30 seconds of a timer, and what do not disturb lets through.
+- The 30 seconds of a timer, its pause of 0.7 seconds, and what do not disturb lets through.
+- The exact numbers under Loudness.

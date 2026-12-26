@@ -42,7 +42,7 @@ npm run format     # Prettier, with the settings in .prettierrc.json
 | ------------------------ | --------------------------------------------------------------------------------- |
 | `src/index.ts`           | Imports the styles, exports every component, the types and `setTheme`             |
 | `src/types.ts`           | Shared prop types: options, table columns, menu items, tabs…                      |
-| `src/utils.ts`           | `normaliseOptions`, `setTheme`, `getTheme`, the dot and ASCII drawing, the focusable-element selector        |
+| `src/utils.ts`           | `normaliseOptions`, `setTheme`, `getTheme`, `trackPress`, the dot and ASCII drawing, the focusable-element selector        |
 | `src/styles/tokens.css`  | Every design token as a CSS variable, plus the Geist and Geist Mono fonts |
 | `src/styles/icons/`      | The Fluent icons as two fonts, written by `icons/build.py` in the folder above    |
 | `src/styles/base.css`    | Page basics, layout helpers, and the styles shared by fields and by choices       |

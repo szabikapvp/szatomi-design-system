@@ -48,14 +48,10 @@ withDefaults(
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  height: 56px;
-  padding: 0 var(--space-4);
+  height: 46px;
+  padding: 0 var(--space-2) 0 var(--space-4);
   background: var(--surface);
-}
-@media (min-width: 768px) {
-  .sz-nav {
-    padding: 0 var(--space-5);
-  }
+  border-radius: var(--radius-lg);
 }
 .sz-nav-brand {
   display: flex;
@@ -71,7 +67,7 @@ withDefaults(
   display: block;
 }
 .sz-nav-tool {
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
 }
 .sz-nav-tool::before {
@@ -86,15 +82,15 @@ withDefaults(
   scrollbar-width: none;
 }
 .sz-nav-link {
-  font: 500 14px/20px var(--font-sans);
+  font: 500 13px/18px var(--font-sans);
   color: var(--muted);
   text-decoration: none;
-  padding: var(--pad-y-sm) var(--pad-x-sm);
-  border-radius: var(--radius-md);
+  padding: var(--pad-y-md) var(--pad-x-md);
+  border-radius: calc(var(--radius-lg) - var(--space-2));
   white-space: nowrap;
   transition:
-    background-color var(--motion),
-    color var(--motion);
+    background-color var(--motion-color),
+    color var(--motion-color);
 }
 .sz-nav-link:hover {
   background: var(--control);
@@ -122,5 +118,8 @@ withDefaults(
   :root:not([data-theme="light"]) .sz-logo {
     filter: invert(1);
   }
+}
+.sz-nav .sz-btn {
+  border-radius: calc(var(--radius-lg) - var(--space-2));
 }
 </style>

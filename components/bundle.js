@@ -6,6 +6,12 @@
   function omit(o, keys) { var r = {}; for (var k in o) if (keys.indexOf(k) < 0) r[k] = o[k]; return r; }
   var uid = 0;
 
+  /* A pressed thing loses 4px on its longer side, whatever its size. The styles read --press. */
+  if (typeof document !== "undefined") document.addEventListener("pointerdown", function (e) {
+    var el = e.target.closest && e.target.closest("button, a, .sz-check-input");
+    if (el) el.style.setProperty("--press", (1 - 4 / Math.max(el.offsetWidth, el.offsetHeight, 40)).toFixed(4));
+  }, true);
+
   function Icon(p) {
     var style = p.size ? { fontSize: p.size } : undefined;
     return h("i", { className: cx("sz-icon", "fi-" + p.name, p.on && "fi-on", p.className), style: style,
@@ -195,7 +201,7 @@
 
   function ListRow(p) {
     var tag = p.href ? "a" : "button";
-    var lead = p.selected ? h(Icon, { name: "chevron-right" }) : (p.icon ? h(Icon, { name: p.icon }) : (p.index != null ? String(p.index) : ""));
+    var lead = p.icon ? h(Icon, { name: p.icon }) : (p.index != null ? String(p.index) : "");
     return h("li", null, h(tag, { className: cx("sz-lrow", p.danger && "sz-lrow-danger", p.className), href: p.href, type: p.href ? undefined : "button",
         onClick: p.onClick, "aria-current": p.selected ? "true" : undefined },
       h("span", { className: "sz-lrow-lead", "aria-hidden": "true" }, lead),
@@ -555,15 +561,19 @@
     return window.ReactDOM && window.ReactDOM.createPortal ? window.ReactDOM.createPortal(dialog, document.body) : dialog;
   }
 
+  /* A tooltip waits half a second, and not at all if another one was just open or the keyboard is on it. */
+  var tipClosed = 0;
   function Tooltip(p) {
     var id = useSzId(p.id);
     var st = React.useState(false), show = st[0], set = st[1];
-    var visible = p.open !== undefined ? p.open : show;
+    var visible = p.open !== undefined ? p.open : !!show;
+    function enter() { set(Date.now() - tipClosed < 300 ? "0ms" : "500ms"); }
+    function leave() { if (show) tipClosed = Date.now(); set(false); }
     var child = React.Children.only(p.children);
-    return h("span", { className: "sz-tip-wrap", onMouseEnter: function () { set(true); }, onMouseLeave: function () { set(false); },
-        onFocus: function () { set(true); }, onBlur: function () { set(false); }, onKeyDown: function (e) { if (e.key === "Escape") set(false); } },
+    return h("span", { className: "sz-tip-wrap", onMouseEnter: enter, onMouseLeave: leave,
+        onFocus: function () { set("0ms"); }, onBlur: function () { set(false); }, onKeyDown: function (e) { if (e.key === "Escape") set(false); } },
       React.cloneElement(child, { "aria-describedby": id }),
-      h("span", { role: "tooltip", id: id, hidden: !visible, className: cx("sz-tip", "sz-tip-" + (p.side || "top")) }, p.content));
+      h("span", { role: "tooltip", id: id, hidden: !visible, style: { "--tip-wait": show || "0ms" }, className: cx("sz-tip", "sz-tip-" + (p.side || "top")) }, p.content));
   }
 
   function ToastRegion(p) {
@@ -576,13 +586,13 @@
     var id = useSzId(p.id), max = p.max || 100;
     var pct = Math.max(0, Math.min(100, ((p.value || 0) / max) * 100));
     var showValue = p.showValue !== false;
+    var on = Math.round(pct / 100 * 16);
     return h("div", { className: cx("sz-progress", p.tone && "sz-progress-" + p.tone, p.className) },
-      (p.label || showValue) ? h("div", { className: "sz-progress-row" },
-        p.label ? h("span", { id: id + "-l", className: "sz-progress-label" }, p.label) : h("span"),
-        showValue ? h("span", { className: "sz-progress-value" }, p.valueText || Math.round(pct) + "%") : null) : null,
-      h("div", { className: "sz-progress-track", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": p.value || 0,
+      p.label ? h("span", { id: id + "-l", className: "sz-progress-label" }, p.label) : null,
+      h("div", { className: "sz-progress-row" }, h("div", { className: "sz-progress-track", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": p.value || 0,
           "aria-valuetext": p.valueText, "aria-labelledby": p.label ? id + "-l" : undefined, "aria-label": p.label ? undefined : (p["aria-label"] || "Progress") },
-        h("div", { className: "sz-progress-bar", style: { width: pct + "%" } })));
+        Array.from({ length: 16 }, function (_, i) { return h("i", { key: i, className: i < on ? "on" : undefined }); })),
+        showValue ? h("span", { className: "sz-progress-value" }, p.valueText || Math.round(pct) + "%") : null));
   }
 
   function Spinner(p) {

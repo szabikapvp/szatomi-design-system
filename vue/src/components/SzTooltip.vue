@@ -1,8 +1,13 @@
 <!--
   SzTooltip — a small floating label for an icon-only control or its shortcut.
-  Appears instantly on hover and keyboard focus, hides on Esc.
+  Appears after half a second on hover, at once with the keyboard, hides on Esc.
   Default slot: one focusable element (usually an icon SzButton). Text: `content` or #content.
 -->
+<script lang="ts">
+/** When the last tooltip closed. The next one doesn't wait if that was just now. */
+let lastClosed = 0;
+</script>
+
 <script setup lang="ts">
 import { cloneVNode, computed, ref, useId, useSlots } from "vue";
 
@@ -17,8 +22,18 @@ const props = withDefaults(
 );
 
 const id = useId();
-const hovered = ref(false);
-const visible = computed(() => props.open ?? hovered.value);
+const shown = ref(false);
+const wait = ref("0ms");
+const visible = computed(() => props.open ?? shown.value);
+
+function show(delay: string) {
+  wait.value = delay;
+  shown.value = true;
+}
+function leave() {
+  if (shown.value) lastClosed = Date.now();
+  shown.value = false;
+}
 
 // Point the trigger at the tooltip, so screen readers announce it as a description.
 const slots = useSlots();
@@ -31,14 +46,20 @@ function Trigger() {
 <template>
   <span
     class="sz-tip-wrap"
-    @mouseenter="hovered = true"
-    @mouseleave="hovered = false"
-    @focusin="hovered = true"
-    @focusout="hovered = false"
-    @keydown.esc="hovered = false"
+    @mouseenter="show(Date.now() - lastClosed < 300 ? '0ms' : '500ms')"
+    @mouseleave="leave"
+    @focusin="show('0ms')"
+    @focusout="shown = false"
+    @keydown.esc="shown = false"
   >
     <Trigger />
-    <span :id="id" role="tooltip" :hidden="!visible" :class="['sz-tip', `sz-tip-${side}`]">
+    <span
+      :id="id"
+      role="tooltip"
+      :hidden="!visible"
+      :style="{ '--tip-wait': wait }"
+      :class="['sz-tip', `sz-tip-${side}`]"
+    >
       <slot name="content">{{ content }}</slot>
     </span>
   </span>
@@ -58,14 +79,14 @@ function Trigger() {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 6px var(--pad-x-sm);
+  padding: var(--pad-y-md) var(--pad-x-md);
   border-radius: var(--radius-md);
   background: var(--float);
   color: var(--text);
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   white-space: nowrap;
   pointer-events: none;
-  animation: sz-fade var(--motion);
+  animation: sz-fade var(--motion) var(--tip-wait, 500ms) backwards;
 }
 .sz-tip[hidden] {
   display: none;

@@ -105,11 +105,11 @@ kbd.sz-kbd {
 .sz-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
   min-width: 0;
 }
 .sz-field-label {
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--muted);
 }
 .sz-input-wrap {
@@ -119,7 +119,7 @@ kbd.sz-kbd {
   border-radius: var(--radius-md);
   padding: var(--pad-y-md) var(--pad-x-md);
   gap: var(--space-2);
-  transition: background-color var(--motion);
+  transition: background-color var(--motion-color);
 }
 .sz-input-wrap:hover {
   background: var(--control-hover);
@@ -130,7 +130,7 @@ kbd.sz-kbd {
   outline-offset: 2px;
 }
 .sz-input-prefix {
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
 }
 .sz-input {
@@ -140,7 +140,7 @@ kbd.sz-kbd {
   outline: 0;
   background: transparent;
   color: var(--text);
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   caret-color: var(--text);
   padding: 0;
 }
@@ -148,7 +148,7 @@ kbd.sz-kbd {
   color: var(--muted);
 }
 .sz-field-hint {
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--muted);
 }
 .sz-field-error .sz-input-wrap {
@@ -179,21 +179,21 @@ kbd.sz-kbd {
 .sz-check-box {
   position: relative;
   flex: none;
-  width: 20px;
-  height: 20px;
-  margin-top: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
 }
 .sz-check-input {
   appearance: none;
   -webkit-appearance: none;
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   margin: 0;
   border-radius: var(--radius-sm);
   background: var(--control-active);
   cursor: pointer;
-  transition: background-color var(--motion);
+  transition: background-color var(--motion-color);
 }
 .sz-check-input:hover {
   background: var(--control-hover);
@@ -210,7 +210,7 @@ kbd.sz-kbd {
   --icon: var(--icon-on);
   position: absolute;
   inset: 0;
-  font-size: 18px;
+  font-size: 14px;
   color: var(--on-inverse);
   pointer-events: none;
   visibility: hidden;
@@ -226,12 +226,12 @@ kbd.sz-kbd {
   min-width: 0;
 }
 .sz-check-label {
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--text);
   cursor: pointer;
 }
 .sz-check-hint {
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--muted);
 }
 .sz-check-disabled .sz-check-input,
@@ -302,5 +302,47 @@ kbd.sz-kbd {
   }
   .sz-spinner-dots i {
     opacity: 1;
+    width: 6px;
+    height: 6px;
+  }
+}
+.sz-toggle-opt:active,
+.sz-tab:active,
+.sz-menu-item:active,
+.sz-pg:active,
+.sz-nav-link:active,
+.sz-acc-btn:active,
+.sz-check-input:active,
+.sz-switch:active {
+  scale: var(--press, 0.98);
+}
+:is(.sz-toggle-opt, .sz-tab, .sz-menu-item, .sz-check-input):disabled:active {
+  scale: none;
+}
+
+/* A finger needs more room than a pointer */
+@media (pointer: coarse) {
+  .sz-btn,
+  .sz-lrow,
+  .sz-menu-item,
+  .sz-tab,
+  .sz-acc-btn,
+  .sz-nav-link,
+  .sz-input-wrap,
+  .sz-select {
+    min-height: var(--control-lg);
+  }
+  .sz-btn-icon {
+    min-width: var(--control-lg);
+  }
+  .sz-nav-link {
+    display: inline-flex;
+    align-items: center;
+  }
+  .sz-toggle-opt {
+    min-height: 38px;
+  }
+  .sz-nav {
+    height: 60px !important;
   }
 }

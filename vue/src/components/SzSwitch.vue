@@ -1,6 +1,6 @@
 <!--
   SzSwitch — an on/off setting that applies immediately, with no Save button.
-  A 44 × 26 px filled track, not a pill. The knob jumps; it never slides.
+  A 40 × 24 px filled track, not a pill, with a knob that slides over.
 -->
 <script setup lang="ts">
 import { computed, useId } from "vue";
@@ -45,30 +45,30 @@ const switchId = computed(() => props.id ?? autoId);
 .sz-switch {
   position: relative;
   flex: none;
-  width: 44px;
-  height: 26px;
+  width: 34px;
+  height: 20px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: 7px;
   background: var(--control-active);
   cursor: pointer;
-  margin: -3px 0;
-  transition: background-color var(--motion);
+  margin: -1px 0;
+  transition: background-color var(--motion-color);
 }
 .sz-switch:hover {
   background: var(--control-hover);
 }
 .sz-switch-knob {
   position: absolute;
-  left: 4px;
-  top: 4px;
-  width: 18px;
-  height: 18px;
-  border-radius: calc(var(--radius-md) - var(--space-1));
+  left: 3px;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-xs);
   background: var(--surface);
   transition:
     left var(--motion),
-    background-color var(--motion);
+    background-color var(--motion-color);
 }
 .sz-switch[aria-checked="true"] {
   background: var(--inverse);
@@ -77,7 +77,7 @@ const switchId = computed(() => props.id ?? autoId);
   background: var(--inverse-hover);
 }
 .sz-switch[aria-checked="true"] .sz-switch-knob {
-  left: 22px;
+  left: 17px;
   background: var(--on-inverse);
 }
 </style>

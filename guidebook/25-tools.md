@@ -21,9 +21,9 @@ Small things that appear for a moment. They used to be borrowed from other progr
 
 ## Color picker
 
-A separate tool. The pointer becomes a square of 9 × 9 enlarged pixels with the middle one marked, and the color's code under it. A click copies it. The code is in the clipboard with its color.
+A separate tool. The pointer becomes a circle of 144 px with enlarged pixels in it, 9 from side to side. The middle one is marked, and the color's code is 16 px under the circle. A click copies it. The code is in the clipboard with its color.
 
-![The color picker: a square of enlarged pixels, the middle one marked, and #d71921 under it.](pictures/color-picker.png)
+![The color picker: a circle of enlarged pixels, the middle one marked, and #d71921 under it.](pictures/color-picker.png)
 
 ## Overview of all windows
 
@@ -36,9 +36,15 @@ A separate tool. The pointer becomes a square of 9 × 9 enlarged pixels with the
 
 ## Alt Tab
 
-Small live pictures in one row, in a cream panel in the middle of the screen. The selected one is black, with its name under it. It is there at once, without movement. Letting go of Alt goes there. More than six become a second row.
+It goes between **workspaces,** not windows. The live pictures are large, and nothing else takes up room.
 
-![The app switcher: a cream panel with four small live pictures, the second one on black.](pictures/alt-tab.png)
+- One live picture for each workspace that has windows, in one row, in a cream panel in the middle of the screen. The one you used last is next to the current one, so a short press goes back and forth between two.
+- Each picture is 320 wide in the shape of the screen, with 8 px corners. Under it are only the icons of the apps that are open there, 16 px each and 6 px apart. No names and no titles.
+- The selected one is on black, 4 px around the picture, with 12 px corners. The others have nothing around them. The panel has 4 px of padding and 16 px corners.
+- It is there at once, without movement. Letting go of Alt goes there.
+- More than five become a second row.
+
+![Alt Tab: a cream panel with three large live pictures of workspaces, the second one on black. Under each are the small icons of its apps.](pictures/alt-tab.png)
 
 ## Clipboard
 
@@ -49,7 +55,7 @@ Small live pictures in one row, in a cream panel in the middle of the screen. Th
 - What a password manager marks as secret is never remembered.
 - Enter pastes, Ctrl P pins, Delete removes. Typing filters.
 
-The **emoji and symbol picker** is the same panel with a second tab. Emoji are in a grid of 36 px cells, and the name is in the bottom line.
+The **emoji and symbol picker** is the same panel with a second tab. Emoji are in a grid of 30 px cells, and the name is in the bottom line.
 
 ![The clipboard panel next to a text field, with a line of text, a color, a picture and a pinned row.](pictures/clipboard.png)
 
@@ -74,5 +80,6 @@ Four questions, one on each screen: light or dark, wallpaper, Wi-Fi, and the fiv
 
 - Moving the area with the keyboard, and where the toolbar sits.
 - The number of windows in a row, and the plain ground of the overview.
+- The sizes in Alt Tab, that empty workspaces are left out, and the size of the color picker's circle.
 - "Only this once" is on at first.
 - Emoji and clipboard share a panel. You wanted both, not necessarily together.

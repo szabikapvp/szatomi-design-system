@@ -7,7 +7,7 @@ These fill the whole screen. They are the largest and calmest things in the shel
 ![The lock screen: a blurred wallpaper, a very large clock at the bottom left with the date above it, music at the bottom right.](pictures/lock.png)
 
 - Behind it is your wallpaper, blurred.
-- **The clock is at the bottom left,** 48 px from both edges, 168 px high, in Geist Regular. The date is above it, in 27 px.
+- **The clock is at the bottom left,** 48 px from both edges, 168 px high, in Geist Medium. The date is above it, in 27 px.
 - At the bottom right are the battery and what's playing, with its controls, in one white box.
 - Text on the wallpaper is black or white, whichever is easier to read, and never has a shadow.
 - It doesn't show notifications, not even how many there are.
@@ -27,7 +27,7 @@ The lock screen, plus two things at the top right: which session to start, and b
 
 ## Startup
 
-The logo in the middle on plain cream or black, and a row of 16 squares under it that fills up. If something takes long, a gray line says what. At the end the desktop appears square by square from the middle, with one sound.
+The logo in the middle on plain cream or black, and a row of 16 squares under it that fills up. If something takes long, a gray line says what. At the end the desktop appears square by square from the middle, with the startup [chime](13-sound.md).
 
 ![The logo with a row of 16 squares under it, ten of them filled.](pictures/startup.png)
 

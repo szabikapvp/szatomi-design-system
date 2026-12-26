@@ -2,7 +2,7 @@
 const PICS = {};
 const pic = (name, height, html, o = {}) => { PICS[name] = { height, html, ...o }; };
 
-const icon = (name, size = 18, style = '') => `<i class="fi-${name}" style="font-size:${size}px;${style}"></i>`;
+const icon = (name, size = 16, style = '') => `<i class="fi-${name}" style="font-size:${size}px;${style}"></i>`;
 const el = (cls, style, html = '') => `<div class="${cls}" style="${style}">${html}</div>`;
 const fx = (html, style = '') => el('fx', style, html);
 const co = (html, gap = 8, style = '') => el('co', `gap:${gap}px;${style}`, html);
@@ -62,11 +62,11 @@ const glyphRows = (() => {
 const glyph = (name, s = 6, g = 2, style = '') => { const r = glyphRows(name); return dots(18, 18, (x, y) => r[y][x], s, g, style); };
 
 /* someone's pattern of dots, always the same for the same name */
-const person = (name, s = 4, g = 1, box = 36) => {
+const person = (name, s = 4, g = 1, box = 32) => {
   let h = 2166136261;
   for (const c of name) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
   const on = (x, y) => { const k = (x > 2 ? 4 - x : x) + y * 3; return (Math.imul(h ^ (k * 2654435761), 1597334677) >>> 28) > 7 ? 1 : 0; };
-  return el('C', `width:${box}px;height:${box}px;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--text)`, dots(5, 5, on, s, g));
+  return el('C', `width:${box}px;height:${box}px;border-radius:8px;display:grid;place-items:center;flex:none;color:var(--text)`, dots(5, 5, on, s, g));
 };
 
 /* a quiet field of characters. clear = part left empty in the middle, follow = reacts to the pointer */
@@ -103,12 +103,12 @@ const face = (size, h = 21, m = 45, s = 22) => {
 /* sliders */
 const ruler = (v, w = 241, o = {}) => {
   const n = Math.floor((w - 1) / 6), p = Math.round(v * n * 6) + 0.5;
-  return `<svg width="${w}" height="36" viewBox="0 0 ${w} 36" style="overflow:visible">${Array.from({ length: n + 1 }, (_, i) => { const h = i % 10 ? i % 5 ? 8 : 12 : 18; return `<path d="M${i * 6 + 0.5} 28v${-h}" stroke="currentColor" opacity="${i * 6 <= p ? 1 : 0.4}"/>`; }).join('')}<path d="M${p} 36V0" stroke="${RED}" stroke-width="2"/></svg>`;
+  return `<svg width="${w}" height="30" viewBox="0 0 ${w} 30" style="overflow:visible">${Array.from({ length: n + 1 }, (_, i) => { const h = i % 10 ? i % 5 ? 8 : 12 : 18; return `<path d="M${i * 6 + 0.5} 24v${-h}" stroke="currentColor" opacity="${i * 6 <= p ? 1 : 0.4}"/>`; }).join('')}<path d="M${p} 30V0" stroke="${RED}" stroke-width="2"/></svg>`;
 };
 /* a block that fills up. Words change color exactly where the fill passes */
 const block = (v, w = 240, ico = '', word = '', o = {}) => {
-  const h = o.h || 36, layer = c => `<div class="fx sb ab" style="inset:0;width:${w}px;padding:0 ${ico && !word ? (h - 18) / 2 : 16}px 0 ${ico ? (h - 18) / 2 : 16}px;color:var(--${c})"><span class="fx">${ico ? icon(ico) : ''}</span><span class="md tn">${word}</span></div>`;
-  return `<div class="C" style="position:relative;width:${w}px;height:${h}px;border-radius:10px;overflow:hidden;flex:none">${layer('text')}<div class="I" style="position:absolute;left:0;top:0;bottom:0;width:${v * 100}%;overflow:hidden">${layer('on-inverse')}</div></div>`;
+  const h = o.h || 30, layer = c => `<div class="fx sb ab" style="inset:0;width:${w}px;padding:0 ${ico && !word ? (h - 16) / 2 : 12}px 0 ${ico ? (h - 16) / 2 : 12}px;color:var(--${c})"><span class="fx">${ico ? icon(ico) : ''}</span><span class="md tn">${word}</span></div>`;
+  return `<div class="C" style="position:relative;width:${w}px;height:${h}px;border-radius:8px;overflow:hidden;flex:none">${layer('text')}<div class="I" style="position:absolute;left:0;top:0;bottom:0;width:${v * 100}%;overflow:hidden">${layer('on-inverse')}</div></div>`;
 };
 const tall = (v, w, h, ico, r = 20) => {
   const layer = c => `<div class="ab" style="left:0;bottom:0;width:${w}px;height:${h}px;display:grid;place-items:end center;padding-bottom:${(w - 24) / 2}px;color:var(--${c})">${icon(ico, 24)}</div>`;
@@ -131,7 +131,7 @@ const iconTile = (ico, cls = 'P') => `<div class="${cls}" style="width:72px;heig
 
 /* outside content */
 const APPS = [['firefox', '#e66000'], ['spotify', '#1db954'], ['window-console', '#4b4b52'], ['steam', '#1b4a72'], ['chat', '#3a76f0'], ['discord', '#5865f2']];
-const app = (i, size = 24) => `<span class="app" style="width:${size}px;height:${size}px;border-radius:${size > 30 ? 10 : 6}px;background:${APPS[i][1]}">${MARKS[APPS[i][0]] ? `<svg width="${size * 0.58}" height="${size * 0.58}" viewBox="0 0 24 24"><path fill="currentColor" d="${MARKS[APPS[i][0]]}"/></svg>` : icon(APPS[i][0], size * 0.62)}</span>`;
+const app = (i, size = 24) => `<span class="app" style="width:${size}px;height:${size}px;border-radius:${size > 30 ? 10 : size > 16 ? 6 : 4}px;background:${APPS[i][1]}">${MARKS[APPS[i][0]] ? `<svg width="${size * 0.58}" height="${size * 0.58}" viewBox="0 0 24 24"><path fill="currentColor" d="${MARKS[APPS[i][0]]}"/></svg>` : icon(APPS[i][0], size * 0.62)}</span>`;
 const cover = (w, h = w, r = 0) => el('cov', `width:${w}px;height:${h}px;border-radius:${r}px`);
 
 /* text as gray lines, for windows that aren't the subject */
@@ -156,15 +156,15 @@ const squarePath = (w, h, cell, ox, oy, k) => {
 };
 
 /* ---- the shell, at real size ---- */
-const red20 = '<span style="width:36px;height:36px;display:grid;place-items:center;flex:none"><span class="R" style="width:20px;height:20px;border-radius:6px"></span></span>';
+const red20 = '<span style="width:30px;height:30px;display:grid;place-items:center;flex:none"><span class="R" style="width:20px;height:20px;border-radius:6px"></span></span>';
 /* workspaces: a string such as "1w 2c 3-": w has windows, c is current, - is empty */
 const spaces = list => `<span class="fx" style="gap:6px">${list.split('').map(k => `<span class="${k === '-' ? 'C2' : 'I'}" style="width:${k === 'c' ? 22 : 8}px;height:8px;border-radius:2px;flex:none"></span>`).join('')}</span>`;
-const clock = '<span class="md">21:45</span><span class="m">Dec 25, Friday</span>';
+const clock = '<span class="m">Dec 25, Friday</span><span class="md">21:45</span>';
 const playing = `<span class="fx">${equal()}<span>Weightless</span></span>`;
 const running = `<span class="fx tn">${mark('r live')}18:40</span>`;
 /* note: a line or a block that takes the place of the music. live: anything with a red square */
 const barRight = (o = {}) => `${o.timer === false ? '' : `<span style="margin-right:12px">${running}</span>`}${o.live || ''}${icon('wifi-1')}${icon('speaker-2')}${battery(o.bat ?? 4)}<span class="fx" style="margin-left:4px">${clock}</span>`;
-const bar = (w, o = {}) => `<div class="G nw" style="width:${w}px;height:44px;padding:0 4px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;${o.style || ''}"><div class="fx">${red20}${spaces(o.ws || 'wcw')}</div><div class="fx">${o.note || (o.music === false ? '' : playing)}</div><div class="fx" style="gap:12px;justify-content:flex-end;padding-right:10px">${o.right ?? barRight(o)}</div></div>`;
+const bar = (w, o = {}) => `<div class="G nw" style="width:${w}px;height:38px;padding:0 4px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;${o.style || ''}"><div class="fx">${red20}${spaces(o.ws || 'wcw')}</div><div class="fx">${o.note || (o.music === false ? '' : playing)}</div><div class="fx" style="gap:12px;justify-content:flex-end;padding-right:10px">${o.right ?? barRight(o)}</div></div>`;
 const win = (x, y, w, h, inner, o = {}) => el(`P ab ${o.cls || ''}`, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:4px;overflow:hidden;${o.style || ''}`, inner);
 /* a window with only gray text in it */
 const winText = (x, y, w, h, o = {}) => win(x, y, w, h, el('', 'padding:24px', lines(Math.floor((h - 40) / (o.lh || 24)), 100, x + y, 10, (o.lh || 24) - 10)), o);
@@ -172,4 +172,4 @@ const winText = (x, y, w, h, o = {}) => win(x, y, w, h, el('', 'padding:24px', l
 const SCREEN = 1920;
 const screen = (inner, o = {}) => { const k = (o.w || 760) / SCREEN; return `<div style="width:${o.w || 760}px;height:${Math.round((o.h || 1080) * k)}px;overflow:hidden;position:relative;${o.style || ''}"><div class="wal" style="zoom:${k};width:${SCREEN}px;height:${o.h || 1080}px;position:relative;overflow:hidden">${inner}</div></div>`; };
 const wallpaper = (name = 'weather-moon', s = 36, g = 12) => el('ab', 'right:-60px;top:80px;color:var(--wal2)', glyph(name, s, g));
-const desk = (o = {}) => winText(2, 2, 1150, 1030, { cls: o.dim ? 'dk' : '' }) + winText(1154, 2, 764, 514, { cls: 'dk' }) + winText(1154, 518, 764, 514, { cls: 'dk' }) + at(0, 1036, bar(1920, o.bar));
+const desk = (o = {}) => winText(2, 2, 1150, 1036, { cls: o.dim ? 'dk' : '' }) + winText(1154, 2, 764, 517, { cls: 'dk' }) + winText(1154, 521, 764, 517, { cls: 'dk' }) + at(0, 1042, bar(1920, o.bar));

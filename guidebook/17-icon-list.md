@@ -216,6 +216,7 @@ The name is Fluent's own, with dashes. `icons/names.json` has all 3 025 of them.
 - Watch: `smartwatch`
 - TV: `tv`
 - Games: `games`
+- Something to drink: `drink-bottle`
 - Webcam: `camera-dome`
 - Plug: `plug-connected`
 - Light: `lightbulb`
@@ -295,11 +296,24 @@ The name is Fluent's own, with dashes. `icons/names.json` has all 3 025 of them.
 - Food: `food`
 - Health: `heart-pulse`
 - Fire: `fire`
+- Money: `money`
+- Bank: `building-bank`
+- Bill: `receipt`
+- Savings: `savings`
+- Shopping: `shopping-bag`
+- Clothes: `clothes-hanger`
+- Sport: `person-running`
+- School: `hat-graduation`
+- Drinks: `drink-beer`
+- Pets: `animal-cat`
+- Repair: `wrench`
+- Shop: `building-shop`
+- Everything else: `more-circle`
 - Trophy: `trophy`
 - Compass: `compass-northwest`
 
 ## Set while writing
 
 - Fluent has no icon for five of these, so they use the nearest one: radio, sound file, mouse, graphics card and fan.
-- A file shows what is in it, a picture or a note, because the ones with a page and a small sign on it can't be read at 18 px.
+- A file shows what is in it, a picture or a note, because the ones with a page and a small sign on it can't be read at 16 px.
 - Four icons stand for two things: the moon, the sun, the router and the wind. The two never meet in one place.

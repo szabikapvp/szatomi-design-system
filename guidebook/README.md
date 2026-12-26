@@ -1,6 +1,6 @@
 # The szatomi guidebook
 
-How to design any piece of software so it looks, moves, sounds and speaks like szatomi. The Linux desktop shell is the main example, because it has the most kinds of parts.
+How to design anything so it looks, moves, sounds and speaks like szatomi: software first, and also phones, paper, slides, posters and games. The Linux desktop shell is the main example, because it has the most kinds of parts.
 
 It is written for two readers: Tomi while designing, and Claude or another AI tool while building. Every rule is here in words and numbers, and the pictures show the same thing again.
 
@@ -15,9 +15,10 @@ It is written for two readers: Tomi while designing, and Claude or another AI to
 - Exact sizes, colors and times are fixed. How things are arranged follows principles, so there is room to think.
 - A chapter about the shell can add to a general rule. If it seems to contradict one, the general rule is wrong or incomplete: ask.
 - **If a rule doesn't work for something, change the rule first.** Then everything that uses it follows. Never make a quiet exception.
-- **If a rule is missing, ask Tomi. Never guess.**
+- **If a rule is missing, ask Tomi. Never guess.** If Tomi can't be asked right now, take the closest rule there is, make it easy to change, and list it at the end of the work as a question.
 - "Set while writing" at the end of a chapter lists numbers that follow from Tomi's answers but that Tomi hasn't picked one by one. They count as rules until changed.
-- A line that starts with **Open** waits for an answer. Nothing may be built on it yet. They are collected in [Open and later](91-open-and-later.md).
+- What waits for an answer is in [Open and later](91-open-and-later.md). Nothing may be built on it yet.
+- **If something ready-made looks different, the guidebook is right.** That goes for the web components, for old software and for pictures.
 
 ## Words used here
 
@@ -32,7 +33,7 @@ It is written for two readers: Tomi while designing, and Claude or another AI to
 
 ## Chapters
 
-**Rules for any software**
+**The rules**
 
 1. [Principles](01-principles.md)
 2. [Making a new component](02-new-component.md)
@@ -51,6 +52,8 @@ It is written for two readers: Tomi while designing, and Claude or another AI to
 15. [Words](15-words.md)
 16. [Kinds of software](16-kinds-of-software.md)
 17. [Icon list](17-icon-list.md)
+18. [Smaller parts](18-smaller-parts.md)
+19. [Beyond software](19-beyond-software.md)
 
 **The shell**
 

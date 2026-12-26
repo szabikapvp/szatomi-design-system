@@ -38,7 +38,7 @@ Four small tools that show how the rules work in a real app.
 ## Quick notes
 
 - One shortcut opens a small panel at the pointer with an empty note. Closing it keeps what you wrote.
-- Plain text in 14 px. The first line is the title.
+- Plain text in 13 px. The first line is the title.
 - All notes are a list in the same panel, the newest first, with 5 min ago or the date on the right.
 - Deleting one offers Undo.
 

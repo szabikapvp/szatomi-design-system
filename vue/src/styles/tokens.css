@@ -10,13 +10,13 @@
   --surface: var(--szatomi-white); /* Panels, cards, dialogs and the nav bar: any box on `bg`. Never outlined. */
   --surface-side: #e2e1db; /* A darker area inside a panel that separates by fill, such as a sidebar. */
   --surface-hover: #f5f4f1; /* Hover fill of rows on `surface`. */
-  --surface-active: #ecebe6; /* A pressed row on `surface`. A selected row is `inverse`. */
+  --surface-active: #ecebe6; /* Not for pressing: a pressed row keeps `surface-hover` and gets smaller. A selected row is `inverse`. Only for the web components. */
   --control: #e4e3dd; /* Resting fill of secondary buttons, fields and tags, on `bg` and `surface`. Text on it is `text` or `muted`. */
   --control-hover: #dad9d2; /* Hover fill of `control`. */
-  --control-active: #cfcec6; /* Pressed fill of `control`, and the resting fill of unchecked boxes and switches. Use only `text` on it. */
+  --control-active: #cfcec6; /* The resting fill of unchecked boxes and of switches that are off. Use only `text` on it. Something pressed keeps `control-hover` and gets smaller. */
   --inverse: var(--szatomi-black); /* The opposite box: black in light, near white in dark. The main button, anything selected or on, and the most important box of a view. */
   --inverse-hover: #2a2a29; /* Hover fill of `inverse`. */
-  --inverse-active: #40403e; /* Pressed fill of `inverse`. */
+  --inverse-active: #40403e; /* Not for pressing: a pressed box keeps `inverse-hover` and gets smaller. Only for the web components. */
   --on-inverse: var(--szatomi-white); /* Text and icons on `inverse` and its steps. */
   --inverse-control: #212120; /* Controls and the highlighted row inside an `inverse` box. Text on it is `on-inverse`. */
   --inverse-control-hover: #353534; /* Hover fill of `inverse-control`. */
@@ -24,21 +24,20 @@
   --inverse-accent-text: #ff4a50; /* Red text on `inverse` and `inverse-control`. */
   --float: #dfded8; /* Things that are gone after a moment: menus, open dropdown lists, tooltips and short messages. Flat, with no shadow and no line. */
   --float-hover: #cfcec6; /* The highlighted row or a button on `float`. */
-  --float-active: #c1c0b8; /* Pressed fill on `float`. */
+  --float-active: #c1c0b8; /* Not for pressing: something pressed keeps `float-hover` and gets smaller. Only for the web components. */
   --border: #e4e3de; /* The only line: a faint 1px divider between rows of the same list or table. Never around a panel. */
-  --border-strong: #c9c8c2; /* ASCII fields, and hatching or dots inside charts. Never an outline. */
+  --border-strong: #c9c8c2; /* Lines of a list right on the cream, ASCII fields, and hatching or dots inside charts. Never an outline. */
   --text: var(--szatomi-black); /* Primary text and icons. */
   --muted: #5f5e5a; /* Secondary text: labels, hints, metadata. At least 4.5:1 on `bg`, `surface` and `control`. */
   --faint: #9a9892; /* Disabled text and controls only. Never real content. */
-  --accent: var(--szatomi-red); /* Solid red. Only for the one round main button, errors and deleting, something live, a pointer on a dial, ruler or chart, about to lose something, today in a calendar, and the control center button. */
+  --accent: var(--szatomi-red); /* Solid red. Only for the one round main button, errors and deleting, something live, a pointer on a dial, ruler or chart, about to lose something, today, what matters now in a chart, and the control center button. */
   --accent-hover: #b3141b; /* Hover fill of `accent`. */
-  --accent-active: #8e0f15; /* Pressed fill of `accent`. */
+  --accent-active: #8e0f15; /* Not for pressing: something pressed keeps `accent-hover` and gets smaller. Only for the web components. */
   --on-accent: var(--szatomi-white); /* Text and icons on `accent` and its steps. */
   --accent-text: #d01820; /* Red text on `bg` and `surface`: errors and failed states. */
   --accent-text-strong: #b3141b; /* Red text on `control` and `float`, where `accent-text` would be too light to read. */
   --accent-text-hover: #a81219; /* Red text on a hovered or pressed fill: `control-hover`, `float-hover` and their pressed steps. */
   --focus: var(--text); /* The keyboard focus ring, 2px with a 2px gap. Ink, so a focused field never looks like a wrong one. */
-  --scrim: #cfcec6; /* The solid ground behind an open `Modal`. The guidebook now asks for `dim` instead; this one goes when the component changes. */
   --dim: rgb(0 0 0 / 0.45); /* The dark layer over the same screen, behind a question that has to be answered first. */
 }
 @media (prefers-color-scheme: dark) {
@@ -80,7 +79,6 @@
     --accent-text-strong: #ff4a50;
     --accent-text-hover: #ff7075;
     --focus: var(--text);
-    --scrim: #000000;
     --dim: rgb(0 0 0 / 0.45);
   }
 }
@@ -122,50 +120,50 @@
   --accent-text-strong: #ff4a50;
   --accent-text-hover: #ff7075;
   --focus: var(--text);
-  --scrim: #000000;
   --dim: rgb(0 0 0 / 0.45);
 }
 :root {
   --space-1: 4px; /* Between a small mark and its label, and between tiles of a chart. */
   --space-2: 8px; /* Gaps inside controls, between tags and between a label and its field. */
   --space-3: 12px; /* Between panels, and between items in a stack. */
-  --space-4: 16px; /* Panel padding, and the page gutter on mobile. */
-  --space-5: 24px; /* Panel padding on large screens, and between related groups. */
-  --space-6: 32px; /* Between sections. */
-  --space-7: 48px; /* Above a page title, between major blocks. */
+  --space-4: 16px; /* Panel padding, the same on every side, and between groups in a panel. */
+  --space-5: 24px; /* Around open content, between columns of facts and between parts of a page. */
+  --space-6: 32px; /* Above a new title on a page. */
+  --space-7: 48px; /* Between the columns of an open view. */
   --space-8: 64px; /* Top of a landing page. */
   --pad-y-2xs: 2px; /* Vertical padding of key hints (with `pad-x-2xs`). */
   --pad-x-2xs: 4px; /* Horizontal padding of key hints. */
-  --pad-y-xs: 4px; /* Vertical padding of tags (with `pad-x-xs`). */
-  --pad-x-xs: 8px; /* Horizontal padding of tags. */
-  --pad-y-sm: 6px; /* Vertical padding of small buttons, nav links and prompt hints (with `pad-x-sm`). */
-  --pad-x-sm: 12px; /* Horizontal padding of small buttons, nav links and prompt hints. */
-  --pad-y-md: 8px; /* Vertical padding of default buttons, inputs, list rows and the status line (with `pad-x-md`). */
-  --pad-x-md: 16px; /* Horizontal padding of default buttons, inputs, list rows and the status line. */
-  --pad-y-lg: 12px; /* Vertical padding of large buttons and the prompt (with `pad-x-lg`). */
-  --pad-x-lg: 24px; /* Horizontal padding of large buttons and the prompt. */
-  --pad-icon-sm: 8px; /* The icon side of a small button, menu item or tab. */
-  --pad-icon-md: 10px; /* The icon side of a default button. Text sides use 16px. */
-  --pad-icon-lg: 14px; /* The icon side of a large button. */
+  --pad-y-xs: 2px; /* Vertical padding of tags (with `pad-x-xs`). */
+  --pad-x-xs: 6px; /* Horizontal padding of tags. */
+  --pad-y-sm: 3px; /* Vertical padding of small buttons (with `pad-x-sm`). */
+  --pad-x-sm: 8px; /* Horizontal padding of small buttons. */
+  --pad-y-md: 6px; /* Vertical padding of default buttons, inputs, list rows and the status line (with `pad-x-md`). */
+  --pad-x-md: 12px; /* Horizontal padding of default buttons, inputs, list rows and the status line. */
+  --pad-y-lg: 10px; /* Vertical padding of large buttons and the prompt (with `pad-x-lg`). */
+  --pad-x-lg: 16px; /* Horizontal padding of large buttons and the prompt. */
+  --pad-icon-sm: 6px; /* The icon side of a small button, menu item or tab. */
+  --pad-icon-md: 8px; /* The icon side of a default button. Text sides use 12px. */
+  --pad-icon-lg: 12px; /* The icon side of a large button. */
   --radius-mark: 2px; /* Marks of 8px and smaller, such as the square in a tag. At 4px they would turn into circles. */
   --radius-xs: 4px; /* The least round a nested shape gets, such as a key hint inside a button. */
-  --radius-sm: 6px; /* Tags, key hints, checkboxes, and shapes 4px inside a control. */
-  --radius-md: 10px; /* Buttons, fields, rows and chart tiles. */
-  --radius-lg: 20px; /* Panels, cards, dialogs and the boxes on a board. */
+  --radius-sm: 5px; /* Tags, key hints, checkboxes, small buttons, and shapes 3px inside a control. */
+  --radius-md: 8px; /* Buttons, fields, pictures and chart tiles. */
+  --radius-row: 12px; /* The highlighted row in a panel, 4px from its edge. */
+  --radius-lg: 16px; /* Panels, cards and dialogs. */
+  --radius-box: 20px; /* A box on a board. */
   --radius-board: 32px; /* A panel that holds a grid of boxes: 20 for the box plus the 12px gap. The control center, the launcher, the window switcher. */
-  --radius-float: 16px; /* Menus, messages and the command line when it has no list of commands. */
+  --radius-float: 12px; /* Menus, messages and the command line when it has no list of commands. */
   --radius-full: 9999px; /* Dials, and the one main icon-only button. Nothing else. */
   --radius-window: 4px; /* Windows. */
-  --control-sm: 32px; /* Small controls: 20px label + 2 × `pad-y-sm`. Dense desktop toolbars. */
-  --control-md: 36px; /* Default buttons: 20px label + 2 × `pad-y-md`. Inputs are the same height. */
-  --control-lg: 48px; /* Large buttons (24px line + 2 × `pad-y-lg`) and the command line when it has no list of commands. Use for primary actions on touch screens. */
+  --control-sm: 24px; /* Small controls inside a row or a line: 18px label + 2 × `pad-y-sm`. */
+  --control-md: 30px; /* Buttons and fields: 18px label + 2 × `pad-y-md`. */
+  --control-lg: 44px; /* Large buttons (24px line + 2 × `pad-y-lg`): on touch screens and for the main button of a website. */
   --control-main: 76px; /* The round main icon button, once per screen. */
   --content-max: 960px; /* Maximum width of a tool's main column. */
-  --row: 36px; /* A row in a list. */
-  --row-tight: 32px; /* A row in a bar, a menu or a big table. */
+  --row: 30px; /* A row in a list, a menu or a table. On touch screens it is `control-lg`. */
   --cell: 72px; /* One cell of a board of boxes. Boxes are 72, 156, 240 or 324px, with `space-3` between them. */
   --control-round: 48px; /* The round main button beside other controls. */
-  --bar: 44px; /* The bar of the shell. Its buttons are `control-md`. */
+  --bar: 38px; /* The bar of the shell. Its buttons are `control-md`. */
   --side-list: 240px; /* The list at the side of an app. It shrinks to 60px below 720px. */
   --panel-ring: 6px; /* The solid ring in `bg` around a white panel that floats over a window. */
   --window-gap: 2px; /* Between windows, and between a window and the edge of the screen. */
@@ -198,44 +196,45 @@
   --dim-window-dark: 0.4; /* The same in dark mode. */
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --text-display: 400 50px/53px var(--font-sans); /* A landing title or poster line, once per page. Drop it to `h1` below 600px. */
-  --text-h1: 400 34px/38px var(--font-sans); /* Page title. */
-  --text-h2: 400 27px/32px var(--font-sans); /* Section title, or the title of a large panel. */
-  --text-h3: 500 18px/24px var(--font-sans); /* Dialog and small panel titles. */
+  --text-display: 500 50px/53px var(--font-sans); /* A landing title or poster line, once per page. Drop it to `h1` below 600px. */
+  --text-h1: 500 34px/38px var(--font-sans); /* Page title. */
+  --text-h2: 500 27px/32px var(--font-sans); /* Section title, or the title of a large panel. */
+  --text-h3: 500 16px/22px var(--font-sans); /* Dialog and small panel titles. */
   --text-body: 400 16px/24px var(--font-sans); /* Default reading text. Keep it at 16px on mobile too. */
-  --text-body-sm: 400 14px/20px var(--font-sans); /* Rows, tables and text inside panels. */
-  --text-label: 400 13px/18px var(--font-sans); /* Field labels, hints and captions, in `muted`. Sentence case, never capitals. */
-  --text-action: 500 14px/20px var(--font-sans); /* Buttons, tabs and nav links. */
-  --text-mono: 400 14px/20px var(--font-mono); /* Commands and code. */
-  --text-mono-sm: 400 13px/18px var(--font-mono); /* Code blocks and terminal output. */
-  --text-num-lg: 400 66px/66px var(--font-sans); /* The number inside a dial or on a sign. */
-  --text-num: 400 44px/44px var(--font-sans); /* A smaller centrepiece number. */
+  --text-body-sm: 400 13px/18px var(--font-sans); /* Rows, tables and text inside panels. */
+  --text-label: 400 12px/16px var(--font-sans); /* Field labels, hints and captions, in `muted`. Sentence case, never capitals. */
+  --text-action: 500 13px/18px var(--font-sans); /* Buttons, tabs and nav links. */
+  --text-mono: 400 13px/18px var(--font-mono); /* Commands and code. */
+  --text-mono-sm: 400 12px/16px var(--font-mono); /* Code blocks and terminal output. */
+  --text-num-xl: 500 88px/80px var(--font-sans); /* The one number of an open view. */
+  --text-num-lg: 500 66px/66px var(--font-sans); /* The number inside a dial or on a sign. */
+  --text-num: 500 44px/44px var(--font-sans); /* A smaller centrepiece number. */
 }
 .display {
   font-family: var(--font-sans);
   font-size: 50px;
   line-height: 53px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.035em;
 }
 .h1 {
   font-family: var(--font-sans);
   font-size: 34px;
   line-height: 38px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.03em;
 }
 .h2 {
   font-family: var(--font-sans);
   font-size: 27px;
   line-height: 32px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.03em;
 }
 .h3 {
   font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 24px;
+  font-size: 16px;
+  line-height: 22px;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
@@ -248,51 +247,58 @@
 }
 .body-sm {
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: 18px;
   font-weight: 400;
   letter-spacing: 0;
 }
 .label {
   font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 400;
   letter-spacing: 0;
 }
 .action {
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: 18px;
   font-weight: 500;
   letter-spacing: 0;
 }
 .mono {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.mono-sm {
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 18px;
   font-weight: 400;
   letter-spacing: 0;
 }
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.num-xl {
+  font-family: var(--font-sans);
+  font-size: 88px;
+  line-height: 80px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
 .num-lg {
   font-family: var(--font-sans);
   font-size: 66px;
   line-height: 66px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.05em;
 }
 .num {
   font-family: var(--font-sans);
   font-size: 44px;
   line-height: 44px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.05em;
 }
 @font-face {

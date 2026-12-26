@@ -18,25 +18,25 @@ defineProps<{
 </template>
 
 <style>
-/* Spinner: a stepped terminal spinner, never eased */
+/* Spinner */
 .sz-spinner {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  font: 400 14px/20px var(--font-sans);
+  gap: var(--space-3);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
 }
 /* A ring of eight square dots with one bright dot running round it */
 .sz-spinner-dots {
   display: grid;
-  grid-template-columns: repeat(3, 4px);
-  gap: 1px;
+  grid-template-columns: repeat(3, 6px);
+  gap: 2px;
   color: var(--text);
   flex: none;
 }
 .sz-spinner-dots i {
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
   background: currentColor;
   opacity: 0.18;
   animation: sz-dot 960ms linear infinite;

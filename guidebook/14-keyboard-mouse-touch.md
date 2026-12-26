@@ -23,6 +23,8 @@ Tomi uses the keyboard most. Design that first, then the mouse, and leave room f
 ## Searching
 
 - Typing filters any list, without clicking into a field first.
+- The search field is at the right of the list's title, 240 wide.
+- If the view has a place to write, like a conversation, letters go there, and searching starts with Ctrl F.
 - The search field is visible only in lists of more than 20. In shorter ones it appears with the first letter.
 - What matches is shown by order, not by a color. The best match is first and already selected.
 
@@ -47,7 +49,7 @@ Tomi uses the keyboard most. Design that first, then the mouse, and leave room f
 | Throw | puts it somewhere else, or gets rid of it. [Motion](12-motion.md) says what can be thrown |
 
 - Nothing depends on pointing alone. What shows up when you point at something is also there with the keyboard and in the right-click menu.
-- Everything you can click is at least 24 × 24, normally 36 × 36. The space around a small icon belongs to it.
+- Everything you can click is at least 24 × 24, normally 30 × 30, and 44 × 44 for a finger. The space around a small icon belongs to it.
 - The pointer changes only over text, over things you can resize and over numbers you can drag. Buttons keep the arrow.
 
 ## The touchpad
@@ -64,7 +66,7 @@ Don't make it impossible: nothing should need a right click, a hover or a double
 
 1. Everything works with only a keyboard.
 2. With less movement switched on, things fade in where they belong, and nothing travels.
-3. Text can be 1.5 times as large without breaking anything. Boxes grow in height, and rows too. Test with `14 → 21`.
+3. Text can be 1.5 times as large without breaking anything. Boxes grow in height, and rows too. Test with `13 → 20`.
 4. Text has a contrast of at least 4.5 to 1. `faint` has less, so it never carries anything you need.
 5. Every icon without a word has a name for screen readers.
 

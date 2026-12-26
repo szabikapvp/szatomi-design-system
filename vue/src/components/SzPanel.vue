@@ -38,54 +38,54 @@ defineProps<{
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-3) var(--space-2) var(--space-5);
-  min-height: 56px;
+  padding: var(--space-2) var(--space-2) var(--space-1) var(--space-4);
+  min-height: 42px;
 }
 .sz-panel-title {
   margin: 0;
-  font: 500 14px/20px var(--font-sans);
+  font: 500 13px/18px var(--font-sans);
   color: var(--text);
 }
 .sz-panel-body {
-  padding: var(--space-5);
+  padding: var(--space-4);
 }
 .sz-panel-head + .sz-panel-body {
   padding-top: 0;
 }
-/* Flush: row fills stop 8px from the sides and the bottom, with 16px beside the text. */
+/* Flush: row fills stop 4px from the sides and the bottom, with 12px beside the text. */
 .sz-panel-flush .sz-panel-body {
-  padding: var(--space-2);
+  padding: var(--space-1);
 }
 .sz-panel-flush .sz-panel-body:first-child:has(> .sz-table-wrap) {
-  padding-top: var(--space-4);
+  padding-top: var(--space-2);
 }
 .sz-panel-flush .sz-panel-head + .sz-panel-body {
   padding-top: 0;
 }
 /* Nested shapes: outer radius minus the gap */
 .sz-panel-head .sz-btn {
-  border-radius: calc(var(--radius-lg) - var(--space-3));
+  border-radius: calc(var(--radius-lg) - var(--space-2));
 }
 .sz-panel-flush .sz-lrow,
 .sz-panel-flush .sz-acc-btn {
-  border-radius: calc(var(--radius-lg) - var(--space-2));
+  border-radius: calc(var(--radius-lg) - var(--space-1));
 }
 .sz-panel-flush .sz-lrow {
-  padding-inline: var(--space-4);
+  padding-inline: var(--space-3);
 }
 .sz-panel-flush .sz-table tr > :first-child {
-  padding-left: var(--space-4);
+  padding-left: var(--space-3);
 }
 .sz-panel-flush .sz-table tr > :last-child {
-  padding-right: var(--space-4);
+  padding-right: var(--space-3);
 }
 .sz-panel-flush .sz-panel-body:first-child .sz-table th {
   padding-top: var(--space-2);
 }
 .sz-panel.sz-panel-flush .sz-table tr td:first-child {
-  border-radius: calc(var(--radius-lg) - var(--space-2)) 0 0 calc(var(--radius-lg) - var(--space-2));
+  border-radius: calc(var(--radius-lg) - var(--space-1)) 0 0 calc(var(--radius-lg) - var(--space-1));
 }
 .sz-panel.sz-panel-flush .sz-table tr td:last-child {
-  border-radius: 0 calc(var(--radius-lg) - var(--space-2)) calc(var(--radius-lg) - var(--space-2)) 0;
+  border-radius: 0 calc(var(--radius-lg) - var(--space-1)) calc(var(--radius-lg) - var(--space-1)) 0;
 }
 </style>

@@ -21,13 +21,15 @@ defineProps<{
 /* ToastRegion: StatusLines pinned to the corner */
 .sz-toasts {
   position: fixed;
-  right: var(--space-4);
+
   bottom: var(--space-4);
   z-index: 60;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   width: min(420px, calc(100vw - 2 * var(--space-4)));
+  left: 50%;
+  transform: translateX(-50%);
 }
 @media (max-width: 599px) {
   .sz-toasts {
@@ -35,6 +37,7 @@ defineProps<{
     right: var(--space-2);
     bottom: var(--space-2);
     width: auto;
+    transform: none;
   }
 }
 </style>

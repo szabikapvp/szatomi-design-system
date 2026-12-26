@@ -1,5 +1,5 @@
 <!--
-  SzModal — a blocking dialog on `surface` over the solid scrim (no translucency).
+  SzModal — a blocking dialog on `surface`. The screen behind it gets darker (`dim`).
   Focus moves in when it opens, stays inside, and returns to the opener when it closes.
   Use v-model:open. Slots: default (the body) and #actions (buttons, main action last).
 -->
@@ -136,7 +136,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style>
-/* Modal: a solid scrim, the dialog on surface */
+/* Modal: the screen behind it gets darker, the dialog on surface */
 .sz-scrim {
   position: fixed;
   inset: 0;
@@ -145,7 +145,8 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  background: var(--scrim);
+  background: var(--dim);
+  animation: sz-fade var(--motion-color);
 }
 .sz-modal {
   display: flex;
@@ -156,7 +157,7 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-lg);
   background: var(--surface);
   outline: none;
-  animation: sz-drop var(--motion);
+  animation: sz-drop var(--motion-panel);
 }
 .sz-modal-sm {
   max-width: 360px;
@@ -172,17 +173,17 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-3) var(--space-2) var(--space-5);
-  min-height: 56px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  min-height: 46px;
 }
 .sz-modal-title {
   margin: 0;
-  font: 500 18px/24px var(--font-sans);
+  font: 500 16px/22px var(--font-sans);
   letter-spacing: -0.01em;
 }
 .sz-modal-body {
-  padding: 0 var(--space-5) var(--space-5);
-  font: 400 14px/20px var(--font-sans);
+  padding: 0 var(--space-4) var(--space-4);
+  font: 400 13px/18px var(--font-sans);
   color: var(--text);
 }
 .sz-modal-actions {
@@ -190,7 +191,7 @@ onBeforeUnmount(() => {
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: var(--space-2);
-  padding: 0 var(--space-5) var(--space-5);
+  padding: 0 var(--space-4) var(--space-4);
 }
 @media (max-width: 599px) {
   .sz-scrim {
@@ -206,6 +207,6 @@ onBeforeUnmount(() => {
   }
 }
 .sz-modal-head .sz-btn {
-  border-radius: calc(var(--radius-lg) - var(--space-3));
+  border-radius: calc(var(--radius-lg) - var(--space-2));
 }
 </style>

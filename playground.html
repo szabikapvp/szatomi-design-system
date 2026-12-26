@@ -10,7 +10,7 @@
   .pg-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: var(--surface); }
   .pg-sec { padding: 24px; }
   .pg-sec > h2 { margin: 0 0 12px; font: var(--text-body-sm); color: var(--muted); }
-  .pg-nav { margin: 0 -24px; }
+  .pg-nav { margin: 0; }
   .pg-sec { min-height: 80px; }
    .cell{display:flex;flex-direction:column;align-items:center;gap:6px;width:88px} .cell span{font:400 12px/16px var(--font-sans);color:var(--muted)}
 </style>
@@ -89,9 +89,9 @@
       return h('div', { key: n, className: 'cell' }, h(S.Icon, { name: n, size: 20 }), h('span', null, n));
     })),
     h('div', { className: 'sz-row' },
-      h(S.Icon, { name: 'star', size: 18, label: 'Not a favorite' }),
-      h(S.Icon, { name: 'star', size: 18, on: true, label: 'Favorite' }),
-      h('span', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'A thin line, and filled when it is on. 18px beside normal text'))));
+      h(S.Icon, { name: 'star', size: 16, label: 'Not a favorite' }),
+      h(S.Icon, { name: 'star', size: 16, on: true, label: 'Favorite' }),
+      h('span', { className: 'body-sm', style: { color: 'var(--muted)' } }, 'A thin line, and filled when it is on. 16px beside normal text'))));
 
   })();
 

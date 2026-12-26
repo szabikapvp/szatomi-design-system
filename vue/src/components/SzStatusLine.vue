@@ -42,10 +42,10 @@ defineEmits<{ dismiss: [] }>();
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: 14px 20px;
+  padding: 10px 16px;
   border-radius: var(--radius-float);
   background: var(--float);
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--text);
 }
 .sz-status-msg {
@@ -60,13 +60,13 @@ defineEmits<{ dismiss: [] }>();
   background: transparent;
   border: 0;
   color: var(--muted);
-  font-size: 18px;
+  font-size: 16px;
   cursor: pointer;
-  padding: 9px;
-  border-radius: calc(var(--radius-float) - var(--space-2));
+  padding: 7px;
+  border-radius: calc(var(--radius-float) - var(--pad-y-md));
   transition:
-    background-color var(--motion),
-    color var(--motion);
+    background-color var(--motion-color),
+    color var(--motion-color);
 }
 .sz-status-x:hover {
   color: var(--text);
@@ -76,13 +76,13 @@ defineEmits<{ dismiss: [] }>();
   background: var(--float-hover);
   color: var(--text);
   min-height: var(--control-md);
-  border-radius: calc(var(--radius-float) - var(--space-2));
+  border-radius: calc(var(--radius-float) - var(--pad-y-md));
 }
 .sz-status .sz-btn:hover {
   background: var(--float-active);
 }
 .sz-status:has(> .sz-btn:last-child, > .sz-status-x:last-child) {
-  padding: var(--pad-y-md) var(--pad-y-md) var(--pad-y-md) 20px;
-  min-height: 52px;
+  padding: var(--pad-y-md) var(--pad-y-md) var(--pad-y-md) 16px;
+  min-height: 42px;
 }
 </style>

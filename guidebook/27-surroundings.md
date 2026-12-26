@@ -1,5 +1,7 @@
 # Wallpaper, terminal and other apps
 
+Posters are in [Beyond software](19-beyond-software.md).
+
 ## Wallpapers
 
 Four kinds, each as a pair for light and dark mode. None of them moves.
@@ -28,7 +30,7 @@ Four kinds, each as a pair for light and dark mode. None of them moves.
 
 - The usual bright colors, so that the output of other programs is as it was meant.
 - The ground is white or the dark panel color, the text is ink. Nothing is see-through.
-- Geist Mono, 14 px, with 12 px around.
+- Geist Mono, 13 px, with 12 px around.
 - **The prompt** is the folder and a sign: `~/Dev/shell ›`. The folder is gray and the sign is red if the last command failed.
 - The start screen is an ASCII field with the computer's name and three facts.
 
@@ -49,16 +51,9 @@ The colors are in [values](../values). In light mode they are darker, so they ar
 - It has a soft shadow drawn into it by its makers. It is the only one in the system.
 - It is free under the GPL 3.0 license. If the shell is given to others, its license file has to come with it.
 
-## Posters and other print
-
-- The same rules without states: ground, black and white boxes, one red, one large thing.
-- Sizes are in parts of the short side: margins 1/15, gaps between boxes 1/60, large type 1/6.
-- One dotted picture or one ASCII field.
-
 ## Set while writing
 
 - Cell sizes and tones of the wallpapers, and that the bottom left stays calm.
 - The terminal follows light and dark mode, like everything else.
 - Its exact colors. You chose "the usual bright colors", the values are the closest ones that stay readable.
 - The pointer's size, and which one belongs to which mode.
-- The poster's proportions.

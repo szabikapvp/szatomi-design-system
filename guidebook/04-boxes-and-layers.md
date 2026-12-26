@@ -10,16 +10,19 @@ Try these in order and stop at the first that works.
 
 There are no shadows, no gradients, no borders around panels, and no line thicker than 1 px. The keyboard ring is the only exception, at 2 px. A field with a wrong value gets a 1 px red line.
 
+This is about lines that separate or outline. A pointer on a ruler, the hands of a clock and a line that counts down show a value, so they can be thicker.
+
 ## Corners
 
 | Shape | Corner |
 | --- | --- |
 | Panel that holds a grid of boxes | 32 |
-| Panel, white box on a page, box on a board | 20 |
-| Menu, dropdown, short message | 16 |
-| Button, field, tooltip, chart tile, a line or block in the bar | 10 |
-| Picture | 8 |
-| Tag, key, tick box | 6 |
+| Box on a board | 20 |
+| Panel, white box on a page | 16 |
+| Menu, dropdown, short message | 12 |
+| Highlighted row in a panel or a side list | 12 |
+| Button, field, tooltip, chart tile, picture, a line or block in the bar | 8 |
+| Tag, key, tick box | 5 |
 | Window | 4 |
 | Mark smaller than 10 px | 2 |
 | Square dot | 0 |
@@ -31,19 +34,21 @@ There are no shadows, no gradients, no borders around panels, and no line thicke
 | 32 | 28 | 24 | 20 | 16 | 8 |
 | 20 | 16 | 12 | 8 | 4 | its own |
 | 16 | 12 | 8 | 4 | its own | its own |
-| 10 | 6 | 4 | its own | its own | its own |
+| 12 | 8 | 4 | its own | its own | its own |
+| 8 | 4 | its own | its own | its own | its own |
 
-**When a panel holds boxes, count from the inside out.** The box has 20, and the panel gets 20 + 12 = 32. The other way around, a panel of 20 would leave only 8 for its boxes, and they would look sharp. This goes for the control center, the launcher and the window switcher.
+**When a panel holds boxes, count from the inside out.** The box has 20, and the panel gets 20 + 12 = 32. The other way around, a panel of 16 would leave only 4 for its boxes, and they would look sharp. This goes for the control center, the launcher and the window switcher.
 
-**The larger a shape, the larger its corner.** A quarter of its height is about right: 10 for a control of 36, 20 for a box of 72. A box that covers more cells keeps the 20.
+**The larger a shape, the larger its corner.** A quarter of its height is about right: 8 for a control of 30, 20 for a box of 72. A box that covers more cells keeps the 20.
 
 ![A cream panel, 32 px corners, with 12 px of padding and white boxes 12 px apart with 20 px corners. Each size is written on a thin line beside it.](pictures/nesting.png)
 
-**Circles** are for three things, and for nothing else:
+**Circles** are for four things, and for nothing else:
 
 1. A centrepiece, like a dial or a clock face.
 2. The one round main button.
 3. A box on a board, when a circle fits what's in it better: a clock, a timer.
+4. The color picker's enlarged pixels around the pointer.
 
 A round box is as wide as it is high, with 12 px between its edge and what's in it. A few circles are an accent between the square boxes, so most boxes on a board stay square. A box with words, a list or a switch is never round. No pills, no round tags, no circled numbers.
 
@@ -64,9 +69,11 @@ A box can sit in a box. A third box can't sit in that one.
 
 ![Right: a white box with a gray area inside it. Wrong: a gray box in a white box in a gray box.](pictures/depth.png)
 
+**A panel you fill something in,** like a new event in a calendar: white, with its buttons at the bottom left, the main one first. Only a question that blocks everything has them at the bottom right, with the main one last.
+
 ## What keeps a panel visible
 
-White on white has no edge, so a white panel over a window gets a solid ring in cream: 6 px, all around. Its outer corner is 26, which is the panel's 20 plus the ring.
+White on white has no edge, so a white panel over a window gets a solid ring in cream: 6 px, all around. Its outer corner is 22, which is the panel's 16 plus the ring.
 
 - A cream panel needs no ring, because its own padding already is one.
 - Floats need no ring, because their gray is different from both white and cream.
@@ -93,7 +100,7 @@ Opening something on one level closes everything above it, and everything else o
 ## A question that blocks everything
 
 - The same screen stays visible and gets darker: black at 45%.
-- The question is a white panel in the middle, 360 wide. The main button is last.
+- The question is a white panel in the middle, 360 wide. The main button is last. If you have to fill something in it is 480 wide, and with a list or a picture in it 720.
 - Esc and a click outside mean no. If the answer can lose something, only the buttons close it.
 - Use it rarely. If the action can be undone, just do it and offer Undo.
 
@@ -107,3 +114,4 @@ No glass, no blur, no half transparent panels. Two things are allowed, because n
 - Which boxes can be round. You named the clock and the timer, and said "some".
 - The dark layer is black at 45%.
 - The order of the layers.
+- The two wider questions, from the web components.

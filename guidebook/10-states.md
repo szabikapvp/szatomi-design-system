@@ -12,7 +12,7 @@ How each state looks on a component is in [Making a new component](02-new-compon
 
 - **The eight squares** stand in a square of 3 × 3 with nothing in the middle. Each is 6 px with a 2 px gap. A light runs around them once in 960 ms.
 - Everything that is already known stays readable. Never cover a whole view because one part loads.
-- **The row of squares** has 16 squares, 8 px with a 2 px gap. Next to it are the percent and the time that's left.
+- **The row of squares** has 16 squares, 8 px with a 2 px gap, or 12 with 4 where there is room. Next to it are the percent and the time that's left.
 - Something longer than 10 seconds can be stopped, and says so with a button.
 
 ![The eight squares with a light running around them, next to a row of 16 squares of which 10 are filled, with 62% and About 2 min left.](pictures/loading.png)
@@ -27,7 +27,8 @@ How each state looks on a component is in [Making a new component](02-new-compon
 
 - The button says it for 1.5 seconds: Copied.
 - If the result is visible anyway, say nothing.
-- A short message appears only when it offers something, like Undo, or when the result is somewhere else. It is a float at the bottom middle of the window, 16 px corners, and stays for 6 seconds.
+- After something important was sent, like an order or a booking, the form is replaced by a sentence with what was sent, and a button to change it.
+- A short message appears only when it offers something, like Undo, or when the result is somewhere else. It is a float at the bottom middle of the window, on a phone 12 px above the bar, 12 px corners, and stays for 6 seconds.
 
 ## Something went wrong
 
@@ -48,6 +49,8 @@ How each state looks on a component is in [Making a new component](02-new-compon
 - A red square, 8 px, that blinks: one second on, one second off.
 - Next to it are words that say what is live: "Recording 0:42".
 - With reduced motion and in power saver mode, it stays on.
+
+- **Somebody else is doing something,** like typing: the eight squares and gray words, "Bence is typing".
 
 ## Not available
 

@@ -86,7 +86,7 @@ function onKeydown(event: KeyboardEvent) {
   display: inline-flex;
   align-items: stretch;
   gap: 0;
-  padding: var(--space-1);
+  padding: 3px;
   border-radius: var(--radius-md);
   background: var(--control);
   max-width: 100%;
@@ -103,30 +103,30 @@ function onKeydown(event: KeyboardEvent) {
   gap: var(--space-2);
   padding: var(--pad-y-sm) var(--pad-x-md);
   border: 0;
-  border-radius: calc(var(--radius-md) - var(--space-1));
+  border-radius: calc(var(--radius-md) - 3px);
   background: transparent;
   color: var(--text);
-  font: 500 14px/20px var(--font-sans);
+  font: 500 13px/18px var(--font-sans);
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color var(--motion),
-    color var(--motion);
+    background-color var(--motion-color),
+    color var(--motion-color);
 }
 .sz-toggle-block .sz-toggle-opt {
   flex: 1;
 }
 .sz-toggle-sm .sz-toggle-opt {
-  padding: var(--pad-y-xs) var(--pad-x-sm);
+  padding: 0 var(--pad-x-sm);
 }
 .sz-toggle-opt .sz-icon {
-  font-size: 18px;
+  font-size: 16px;
 }
 .sz-toggle-opt:hover {
   background: var(--control-hover);
 }
 .sz-toggle-opt:active {
-  background: var(--control-active);
+  background: var(--control-hover);
 }
 .sz-toggle-opt[aria-checked="true"],
 .sz-toggle-opt[aria-checked="true"]:hover,
@@ -148,5 +148,31 @@ function onKeydown(event: KeyboardEvent) {
 }
 .sz-toggle-sm .sz-toggle-opt:has(> .sz-icon) {
   padding-left: var(--pad-icon-sm);
+}
+/* The black box slides to the next option, where the browser knows anchors */
+@supports (anchor-scope: all) {
+  .sz-toggle {
+    position: relative;
+    isolation: isolate;
+    anchor-scope: --sz-on;
+  }
+  .sz-toggle-opt[aria-checked="true"],
+  .sz-toggle-opt[aria-checked="true"]:hover,
+  .sz-toggle-opt[aria-checked="true"]:active {
+    background: transparent;
+    anchor-name: --sz-on;
+  }
+  .sz-toggle:has([aria-checked="true"]:not(:disabled))::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    position-anchor: --sz-on;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    border-radius: calc(var(--radius-md) - 3px);
+    background: var(--inverse);
+    transition:
+      left var(--motion),
+      right var(--motion);
+  }
 }
 </style>

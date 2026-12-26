@@ -72,11 +72,11 @@ export interface TagProps {
   children?: ReactNode;
 }
 
-/** One row in a List: an index or arrow, a title, metadata, trailing content. */
+/** One row in a List: an index or icon, a title, metadata, trailing content. */
 export interface ListRowProps {
   title: ReactNode;
   meta?: ReactNode;
-  index?: number | string;   // shown in the lead column; replaced by an arrow when selected
+  index?: number | string;   // shown in the lead column; stays when selected
   icon?: string;             // icon name for the lead column instead of an index
   danger?: boolean;          // destructive row: red text
   trailing?: ReactNode;      // tags, sizes, a key hint

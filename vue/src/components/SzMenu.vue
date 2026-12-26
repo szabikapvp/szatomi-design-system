@@ -175,15 +175,15 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocumentPointe
 }
 .sz-menu {
   position: absolute;
-  top: calc(100% + var(--space-1));
+  top: calc(50% - var(--space-1) - var(--control-md) / 2);
   left: 0;
   z-index: 40;
   min-width: 200px;
   max-width: min(320px, calc(100vw - 2 * var(--space-4)));
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 6px;
+  gap: 0;
+  padding: var(--space-1);
   border-radius: var(--radius-float);
   background: var(--float);
   color: var(--text);
@@ -198,18 +198,18 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocumentPointe
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  padding: var(--pad-y-md) var(--pad-x-sm);
+  padding: var(--pad-y-md) var(--pad-x-md);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: calc(var(--radius-float) - var(--space-1));
   background: transparent;
   color: var(--text);
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   text-align: left;
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color var(--motion),
-    color var(--motion);
+    background-color var(--motion-color),
+    color var(--motion-color);
 }
 .sz-menu-item:hover,
 .sz-menu-item:focus {
@@ -219,10 +219,10 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocumentPointe
   outline-offset: -2px;
 }
 .sz-menu-item:active {
-  background: var(--float-active);
+  background: var(--float-hover);
 }
 .sz-menu-item .sz-icon {
-  font-size: 18px;
+  font-size: 16px;
   color: inherit;
 }
 .sz-menu-label {
@@ -251,10 +251,7 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocumentPointe
 }
 .sz-menu-sep {
   height: var(--border-1);
-  margin: var(--space-1) var(--pad-x-sm);
+  margin: var(--space-1) var(--pad-x-md);
   background: var(--float-hover);
-}
-.sz-menu-item:has(> .sz-icon) {
-  padding-left: var(--pad-icon-md);
 }
 </style>

@@ -2,13 +2,13 @@
 
 ## The bar
 
-Cream, 44 high, along the whole bottom edge. Its buttons are 36 high, 4 px from the edges.
+Cream, 38 high, along the whole bottom edge. Its buttons are 30 high, 4 px from the edges.
 
-![The bar at double size with thin lines: 44 high, 36 for each button, the red square of 20, workspace squares of 8 with 6 between them. On the right a timer, the icons with 12 between them, the battery squares and the clock. Below, the whole bar with music in the middle.](pictures/bar.png)
+![The bar at double size with thin lines: 38 high, 30 for each button, the red square of 20, workspace squares of 8 with 6 between them. On the right a timer, the icons with 12 between them, the battery squares, the date and, at the very end, the time. Below, the whole bar with music in the middle.](pictures/bar.png)
 
 **Left**
 
-1. **The control center button:** a solid red square of 20 px with 6 px corners and nothing in it. It reacts in an area of 36 × 36. This red is always there and doesn't count as a red of the view.
+1. **The control center button:** a solid red square of 20 px with 6 px corners and nothing in it. It reacts in an area of 30 × 30. This red is always there and doesn't count as a red of the view.
 2. **Workspaces:** squares of 8 px, 6 px apart, 2 px corners. The current one is 22 × 8.
 
 **Middle**
@@ -18,10 +18,12 @@ Cream, 44 high, along the whole bottom edge. Its buttons are 36 high, 4 px from 
 
 **Right,** from the edge inward
 
-- **The clock:** the time, then the date in gray: 21:45 Dec 25, Friday.
+- **The clock:** the time in Medium at the very end, and the date in gray to its left: Dec 25, Friday 21:45.
 - Battery, volume and Wi-Fi. Icons only, no numbers. Tooltips have the numbers. The battery is five squares.
 - A small black square means there are updates.
 - **Anything live** comes in at the left of all that: a red square and its time, for a timer or a recording, for as long as it lasts.
+
+**The most important thing is at the edge of the screen,** and the bar gets lighter from there toward the middle: the red square, then the workspaces at the left. The time, then the date, then the icons at the right.
 
 Nothing else is on the bar all the time.
 
@@ -53,7 +55,7 @@ All of them from 1 up to the last one that has windows or is active, including e
 These are panels, not floats. They hold content and stay open.
 
 - They float 12 px above the bar, centered on what opened them, and at least 12 px from the edge of the screen.
-- White, 20 px corners, 24 px of padding, with the cream ring. Usually 320 wide.
+- White, 16 px corners, 16 px of padding, with the cream ring. Usually 320 wide.
 - A click opens them. A click outside, Esc or the same icon closes them.
 - The icon itself turns into the panel, with a little bounce. From one to the next, the same panel slides over and changes its size. More in [Motion](12-motion.md).
 
@@ -75,7 +77,7 @@ A notification is one line in the middle of the bar. **It never leaves the bar,*
 
 ![Five moments of a notification in the bar. It arrives as a black line. You point at it and it gets wider for a Reply button. The line is a text field. It says Sent. And one from Files says Opening Photos.](pictures/notification.png)
 
-1. It is **in the opposite color**: icon, who, and what. 36 high, 10 px corners, at most 480 wide. It arrives with a little bounce.
+1. It is **in the opposite color**: icon, who, and what. 30 high, 8 px corners, at most 480 wide. It arrives with a little bounce.
 2. It stays for 6 seconds. An urgent one looks the same and stays for 20. Nothing shows how much time is left, and the time stands still while you point at it.
 3. **When you point at it,** the line gets wider to both sides and its most important button appears at the end.
 4. **A click on the line** opens the time panel. There it is at the top, with the whole text and all its buttons.
@@ -105,7 +107,7 @@ There is one button or none. It is the thing you most likely want to do now. Eve
 
 **For another kind,** ask what someone does right after reading it, and use that verb. If the answer is "nothing", there is no button.
 
-- The button is 28 high, 4 px from the edges of the line, with 6 px corners.
+- The button is 24 high, 3 px from the edges of the line, with 5 px corners.
 - What has to be held, like deleting for good, is never in the line. The button is then Open, and it leads to the place where you can do it.
 
 ### What the line says afterwards
@@ -126,14 +128,14 @@ Every button answers in the line itself, so you know that it worked without look
 
 One look, then gone. They have the same place as notifications: the middle of the bar.
 
-- A **filled block** of 240 × 36 with 10 px corners. The icon is at the left in the block, the value at the right.
+- A **filled block** of 240 × 30 with 8 px corners. The icon is at the left in the block, the value at the right.
 - It is there for 1.5 seconds after the last change. A second change updates it, there are never two.
 - For volume, brightness, the microphone, caps lock, the charger, a connected device and something copied.
 - Things without an amount fill the whole block when they are on and none of it when they are off, with words: "Microphone off", "Copied".
 - It grows from the middle without a bounce, because it is small and comes often.
 - If a notification is there, the block takes its place for a moment. Then the notification is back with the time it had left.
 - On the display where the pointer is.
-- **In fullscreen there is no bar.** Then a small piece of it is there for the block: cream, 248 × 44, on the lower edge, with 14 px upper corners.
+- **In fullscreen there is no bar.** Then a small piece of it is there for the block: cream, 248 × 38, on the lower edge, with 12 px upper corners.
 
 ![Four pop-ups in the bar: the volume at 64%, the brightness at 45%, Microphone off with an empty block, and Copied with a full one. Below, the same block in fullscreen on a small piece of the bar.](pictures/popups.png)
 

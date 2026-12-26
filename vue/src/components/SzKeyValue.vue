@@ -25,22 +25,22 @@ defineProps<{ items: KeyValueItem[] }>();
 .sz-kv {
   display: grid;
   grid-template-columns: minmax(96px, max-content) 1fr;
-  gap: var(--space-2) var(--space-5);
+  gap: var(--space-2) var(--space-4);
   margin: 0;
 }
 .sz-kv-k {
-  font: 400 13px/22px var(--font-sans);
+  font: 400 12px/18px var(--font-sans);
   color: var(--muted);
 }
 .sz-kv-v {
   margin: 0;
-  font: 400 14px/22px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--text);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 .sz-kv-mono {
-  font: 400 13px/22px var(--font-mono);
+  font: 400 13px/18px var(--font-mono);
 }
 @media (max-width: 599px) {
   .sz-kv {

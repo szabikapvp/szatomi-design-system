@@ -11,7 +11,7 @@ const props = withDefaults(
   defineProps<{
     /** `main` is the round red button: icon only, one per screen. */
     variant?: "primary" | "secondary" | "ghost" | "danger" | "main";
-    /** 32 / 36 / 48 px tall. */
+    /** 24 / 30 / 44 px tall. */
     size?: "sm" | "md" | "lg";
     /** Icon before the label. */
     icon?: string;
@@ -93,21 +93,23 @@ const ariaLabel = computed(
   padding: var(--pad-y-md) var(--pad-x-md);
   border: 0;
   border-radius: var(--radius-md);
-  font: 500 14px/20px var(--font-sans);
+  font: 500 13px/18px var(--font-sans);
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none;
   background: var(--control);
   color: var(--text);
   transition:
-    background-color var(--motion),
-    color var(--motion);
+    background-color var(--motion-color),
+    color var(--motion-color),
+    scale var(--motion);
 }
 .sz-btn:hover {
   background: var(--control-hover);
 }
 .sz-btn:active {
-  background: var(--control-active);
+  background: var(--control-hover);
+  scale: var(--press, 0.98);
 }
 .sz-btn-sm {
   padding: var(--pad-y-sm) var(--pad-x-sm);
@@ -125,7 +127,7 @@ const ariaLabel = computed(
   background: var(--inverse-hover);
 }
 .sz-btn-primary:active {
-  background: var(--inverse-active);
+  background: var(--inverse-hover);
 }
 .sz-btn-ghost {
   background: transparent;
@@ -134,7 +136,7 @@ const ariaLabel = computed(
   background: var(--control);
 }
 .sz-btn-ghost:active {
-  background: var(--control-hover);
+  background: var(--control);
 }
 .sz-btn-danger {
   background: var(--control);
@@ -145,7 +147,8 @@ const ariaLabel = computed(
   color: var(--accent-text-hover);
 }
 .sz-btn-danger:active {
-  background: var(--control-active);
+  background: var(--control-hover);
+  color: var(--accent-text-hover);
 }
 .sz-btn-icon {
   width: var(--control-md);
@@ -174,7 +177,7 @@ const ariaLabel = computed(
   background: var(--accent-hover);
 }
 .sz-btn-main:active {
-  background: var(--accent-active);
+  background: var(--accent-hover);
 }
 .sz-btn:disabled,
 .sz-btn[aria-disabled="true"] {
@@ -189,7 +192,7 @@ const ariaLabel = computed(
   background: var(--control-active);
 }
 .sz-btn .sz-icon {
-  font-size: 18px;
+  font-size: 16px;
 }
 .sz-btn-lg .sz-icon {
   font-size: 20px;
@@ -225,5 +228,8 @@ const ariaLabel = computed(
 }
 .sz-btn .sz-kbd {
   border-radius: var(--radius-xs);
+}
+.sz-btn:is(:disabled, [aria-disabled="true"]):active {
+  scale: none;
 }
 </style>

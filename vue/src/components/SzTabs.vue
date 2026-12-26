@@ -106,17 +106,17 @@ function onKeydown(event: KeyboardEvent) {
   align-items: center;
   gap: var(--space-2);
   flex: none;
-  padding: var(--pad-y-sm) var(--pad-x-sm);
+  padding: var(--pad-y-md) var(--pad-x-md);
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--muted);
-  font: 500 14px/20px var(--font-sans);
+  font: 500 13px/18px var(--font-sans);
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color var(--motion),
-    color var(--motion);
+    background-color var(--motion-color),
+    color var(--motion-color);
 }
 .sz-tab:hover {
   background: var(--control);
@@ -133,10 +133,10 @@ function onKeydown(event: KeyboardEvent) {
   cursor: not-allowed;
 }
 .sz-tab .sz-icon {
-  font-size: 18px;
+  font-size: 16px;
 }
 .sz-tab-count {
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -153,24 +153,25 @@ function onKeydown(event: KeyboardEvent) {
 .sz-table {
   width: 100%;
   border-collapse: collapse;
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 .sz-table-caption {
   caption-side: top;
   text-align: left;
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--muted);
   padding: 0 var(--pad-x-md) var(--space-2);
 }
 .sz-table th {
-  font: 400 13px/18px var(--font-sans);
+  font: 400 12px/16px var(--font-sans);
   color: var(--muted);
   text-align: left;
-  vertical-align: bottom;
-  padding: var(--pad-y-sm) var(--pad-x-md);
+  vertical-align: middle;
+  padding: 0 var(--pad-x-md);
   white-space: nowrap;
+  height: var(--control-md);
 }
 .sz-table td {
   padding: var(--pad-y-md) var(--pad-x-md);
@@ -184,9 +185,10 @@ function onKeydown(event: KeyboardEvent) {
   padding: var(--pad-y-xs) var(--pad-x-xs);
 }
 .sz-table-dense th {
-  padding: var(--pad-y-xs) var(--pad-x-xs);
+  padding: 0 var(--pad-x-xs);
+  height: 28px;
 }
 .sz-tab:has(> .sz-icon) {
-  padding-left: var(--pad-icon-sm);
+  padding-left: var(--pad-icon-md);
 }
 </style>

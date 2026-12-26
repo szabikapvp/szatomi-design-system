@@ -8,11 +8,11 @@ A normal app window that tiles with the others. It is also the pattern for any a
 
 - On the left is the list of pages on the cream, 240 wide, with icons. The current one is black. Typing searches all settings, not only the pages.
 - On the right are white boxes, one for each group of related settings, 12 px apart. Rows in a box have a faint line between them.
-- The title of a group is inside its box, 18 px. The page's title is in the list, so it isn't repeated.
+- The title of a group is inside its box, 16 px. The page's title is in the list, so it isn't repeated.
 
 ## A row
 
-- The name is on the left and the control on the right. 48 high with an explanation, 36 without.
+- The name is on the left and the control on the right. 44 high with an explanation, 30 without.
 - An explanation only where the name isn't enough, in gray under it.
 - **A changed setting has a small black square** in front of its name. A click on it sets it back, and the tooltip says what the normal value is.
 - Everything applies right away.

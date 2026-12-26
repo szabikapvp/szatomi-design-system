@@ -6,8 +6,9 @@ Change the rule first, then whatever follows it.
 | --- | --- | --- |
 | A rule | The chapter in `guidebook/` | `node guidebook/build.mjs` |
 | A color, size, time or text style | `tokens.json` | `node build-tokens.mjs`, then `node guidebook/build.mjs` |
-| A picture in the guidebook | `guidebook/page/rules.js` or `shell.js` | `node guidebook/build.mjs`, then `node guidebook/pictures.mjs <name>` |
+| A picture in the guidebook | `guidebook/page/rules.js`, `beyond.js` or `shell.js` | `node guidebook/build.mjs`, then `node guidebook/pictures.mjs <name>` |
 | A web component | `components/` and `vue/`, both | Nothing. Refresh `playground.html` |
+| A sound | The file in `sounds/`, its README and `guidebook/13-sound.md`. Its drawing is in `guidebook/page/rules.js` | `node guidebook/build.mjs`, then `node guidebook/pictures.mjs sounds` |
 | Which icon means what | `guidebook/17-icon-list.md` | `node guidebook/build.mjs` |
 | The icons, when Fluent has new ones | Nothing | `icons/build.py`. How is written at its top |
 
@@ -22,7 +23,7 @@ These are written by the scripts, so never edit them by hand: `tokens.css`, `vue
 - `guidebook/pictures.mjs` needs Playwright and Chrome. Everything else only needs Node.
 - What each file in `guidebook/page/` does:
   - `kit.js` and `kit.css`: the parts pictures are drawn with, such as a tile, a bar or a dial.
-  - `rules.js` and `shell.js`: the pictures themselves.
+  - `rules.js`, `beyond.js` and `shell.js`: the pictures themselves. `beyond.js` has phones, posters, slides and paper.
   - `glyphs.js`: the dotted icons, and the marks of the four apps that appear in pictures.
   - `page.js` and `page.css`: the page around them.
 

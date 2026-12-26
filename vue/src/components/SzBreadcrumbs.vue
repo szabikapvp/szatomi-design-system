@@ -37,7 +37,7 @@ defineEmits<{ select: [item: Crumb, index: number] }>();
   list-style: none;
   margin: 0;
   padding: 0;
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
 }
 .sz-crumb {
   display: inline-flex;
@@ -46,7 +46,7 @@ defineEmits<{ select: [item: Crumb, index: number] }>();
   min-width: 0;
 }
 .sz-crumb-link {
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/18px var(--font-sans);
   color: var(--muted);
   text-decoration: none;
   background: transparent;
@@ -55,15 +55,15 @@ defineEmits<{ select: [item: Crumb, index: number] }>();
   padding: var(--pad-y-2xs) 6px;
   border-radius: var(--radius-sm);
   transition:
-    background-color var(--motion),
-    color var(--motion);
+    background-color var(--motion-color),
+    color var(--motion-color);
 }
 .sz-crumb-link:hover {
   color: var(--text);
   background: var(--control);
 }
 .sz-crumb-link:active {
-  background: var(--control-hover);
+  background: var(--control);
 }
 .sz-crumb-current {
   font-weight: 500;

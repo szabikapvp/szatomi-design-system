@@ -18,7 +18,7 @@ Cream, 38 high, along the whole bottom edge. Its buttons are 30 high, 4 px from 
 
 **Right,** from the edge inward
 
-- **The clock:** the time in Medium at the very end, and the date in gray to its left: Dec 25, Friday 21:45.
+- **The clock:** the time in Bold at the very end, and the date in gray to its left: Dec 25, Friday 21:45.
 - Battery, volume and Wi-Fi. Icons only, no numbers. Tooltips have the numbers. The battery is five squares.
 - A small black square means there are updates.
 - **Anything live** comes in at the left of all that: a red square and its time, for a timer or a recording, for as long as it lasts.
@@ -55,9 +55,9 @@ All of them from 1 up to the last one that has windows or is active, including e
 These are panels, not floats. They hold content and stay open.
 
 - They float 12 px above the bar, centered on what opened them, and at least 12 px from the edge of the screen.
-- White, 16 px corners, 16 px of padding, with the cream ring. Usually 320 wide.
+- White, 16 px corners, 16 px of padding, with the cream ring. Usually 320 wide. Between the ring and the bar, 6 px stay free. The control center keeps the same distance.
 - A click opens them. A click outside, Esc or the same icon closes them.
-- The icon itself turns into the panel, with a little bounce. From one to the next, the same panel slides over and changes its size. More in [Motion](12-motion.md).
+- The icon itself turns into the panel, without a bounce. From one to the next, the same panel slides over and changes its size. More in [Motion](12-motion.md).
 
 **Only one large panel is open at a time.** A menu of the bar closes the control center, and the control center closes a menu. Nothing ever moves over to make room, so the control center is always where you left it.
 
@@ -132,7 +132,7 @@ One look, then gone. They have the same place as notifications: the middle of th
 - It is there for 1.5 seconds after the last change. A second change updates it, there are never two.
 - For volume, brightness, the microphone, caps lock, the charger, a connected device and something copied.
 - Things without an amount fill the whole block when they are on and none of it when they are off, with words: "Microphone off", "Copied".
-- It grows from the middle without a bounce, because it is small and comes often.
+- It grows from the middle, without a bounce.
 - If a notification is there, the block takes its place for a moment. Then the notification is back with the time it had left.
 - On the display where the pointer is.
 - **In fullscreen there is no bar.** Then a small piece of it is there for the block: cream, 248 × 38, on the lower edge, with 12 px upper corners.

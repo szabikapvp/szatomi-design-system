@@ -19,7 +19,7 @@ This is for software. For posters, paper, slides and games, [Beyond software](19
 - [ ] Every red is on the list in [Color](03-color.md), and there are two at most.
 - [ ] No shadow, no gradient, nothing see-through, no line thicker than 1 px except the keyboard ring.
 - [ ] No border around a panel or a box.
-- [ ] Inner corners are the outer corner minus the gap, and never below 4.
+- [ ] Inner corners are the outer corner minus the gap, and never below 4. Highlighted rows have 8, and nothing in a corner comes close to its curve.
 - [ ] Circles are only a centrepiece, the round main button, a clock or timer on a board, or the color picker.
 - [ ] Padding is the same on all four sides.
 - [ ] An icon's square, a picture and the icon in a block are as far from the side as from the top and the bottom.
@@ -27,7 +27,7 @@ This is for software. For posters, paper, slides and games, [Beyond software](19
 - [ ] If something matters now in a main view, it is red.
 - [ ] Panels have 16 around, rows and buttons are 30 high, 44 on a phone.
 - [ ] There are two levels of boxes at most, and no box around something that is only there to be read.
-- [ ] Four text sizes at most. Titles and large numbers are Medium, and nothing is bolder.
+- [ ] Four text sizes at most. Titles and large numbers are Medium, and only the time on the bar is bolder.
 - [ ] Icons are Fluent, from the list, 16 px beside text. In a button or a field they have 8 px on their side, in a row 12.
 - [ ] They are thin lines, and filled only when something is on.
 - [ ] Units are in gray, and large numbers are grouped: 12 480.
@@ -39,15 +39,16 @@ This is for software. For posters, paper, slides and games, [Beyond software](19
 - [ ] All ten states are drawn, or it says why one can't happen.
 - [ ] Everything works with only the keyboard, and you can see where you are.
 - [ ] Right click, middle click, double click and scrolling do what they do everywhere.
-- [ ] Typing filters every list.
+- [ ] Typing filters every list, and nothing flickers or goes empty between two letters.
+- [ ] The pointer is a hand over everything you can click, and a closed one while you drag.
 - [ ] Changes apply right away. What can be undone offers Undo, what can't has to be held.
 - [ ] Icons without a word have a tooltip with their name and shortcut.
 
 ## How it moves and sounds
 
 - [ ] Everything that moves is a spring. Small things feel like 120 ms, panels 180, a throw 300, and closing is a third faster.
-- [ ] Only big things bounce, and only a little.
-- [ ] A panel grows out of the button that opened it, and goes back into it.
+- [ ] Only throws, drops and notifications bounce, and only a little. Panels never do.
+- [ ] A panel grows out of the button that opened it, and goes back into it, with the bar at the top and at the bottom.
 - [ ] Every movement can be interrupted, and you never wait for one.
 - [ ] What you see all the time doesn't move.
 - [ ] Nothing in a list scrambles: no rows, menus, tabs or links next to each other.

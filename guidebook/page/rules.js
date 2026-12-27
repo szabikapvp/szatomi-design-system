@@ -148,7 +148,7 @@ const RUNS = [['Small, 120 ms', 120, 1], ['Bounce, 180 ms', 180, 0.72], ['Throw,
 pic('springs', 300, () => el('', 'width:640px;position:relative;height:222px', RUNS.map(([name, ms, d], r) => el('ab', `left:0;top:${r * 78}px;width:640px;height:66px`,
   lab(name) + `<div data-run="${ms},${d}" style="position:absolute;left:0;right:0;top:26px;height:36px">${Array.from({ length: 28 }, (_, i) => el('I', `position:absolute;left:${(springAt(ms, d, i / 60) * 560).toFixed(1)}px;top:0;width:36px;height:36px;border-radius:10px;opacity:.1`)).join('')}${el('I', 'position:absolute;left:560px;top:0;width:36px;height:36px;border-radius:10px')}</div>`)).join('') + el('ab', 'left:596px;top:18px;width:0;height:204px;border-left:1px dashed')));
 pic('grow', 310, () => fx([[0, '0 ms'], [33, '33 ms'], [67, '67 ms'], [180, '180 ms']].map(([ms, name]) => {
-  const W = 168, H = 240, p = ms === 180 ? 1 : springAt(180, 0.72, ms / 1000), mix = (a, b) => a + (b - a) * p;
+  const W = 168, H = 240, p = ms === 180 ? 1 : springAt(180, 1, ms / 1000), mix = (a, b) => a + (b - a) * p;
   /* the box starts as the button of 30 and ends as the menu with its ring of 6 */
   const box = [mix(W - 36, 6), mix(H - 34, 14), mix(30, W - 12), mix(30, H - 58)], ring = Math.min(6, 12 * p);
   return under(el('', `width:${W}px;height:${H}px;position:relative;background:var(--wal);border-radius:10px;overflow:hidden`,

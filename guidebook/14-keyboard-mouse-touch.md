@@ -33,6 +33,7 @@ Tomi uses the keyboard most. Design that first, then the mouse, and leave room f
 - In tooltips and in menus. Nowhere else, and there is no page of shortcuts.
 - Keys are written on small gray boxes, one for each key: `Super` `V`. The tooltip shows the name and then the keys.
 - A tooltip appears after 500 ms, and at once if another one was just open.
+- It stands over the middle of what it names and stays there. Pressing the button, or new words in it, doesn't move it.
 
 ![A tooltip that says Clipboard, followed by the keys Super and V.](pictures/tooltip.png)
 
@@ -50,7 +51,15 @@ Tomi uses the keyboard most. Design that first, then the mouse, and leave room f
 
 - Nothing depends on pointing alone. What shows up when you point at something is also there with the keyboard and in the right-click menu.
 - Everything you can click is at least 24 × 24, normally 30 × 30, and 44 × 44 for a finger. The space around a small icon belongs to it.
-- The pointer changes only over text, over things you can resize and over numbers you can drag. Buttons keep the arrow.
+- **The pointer says what a press does.** Everything else keeps the arrow.
+
+| Pointer | Over |
+| --- | --- |
+| Pointing hand | Everything you can click, also if it can be dragged too |
+| Open hand | What is only there to be dragged |
+| Closed hand | Whatever you are dragging, until you let go, also when the pointer is ahead of it |
+| Text | Text you can select or type in |
+| Two arrows | Numbers you can drag, and edges and corners that change a size |
 
 ## The touchpad
 

@@ -5,7 +5,7 @@
 A cream panel full of white boxes that you arrange yourself.
 
 - Cells of 72 px, 12 px apart, 12 px of padding, 20 px corners on the boxes and 32 on the panel.
-- Four cells wide: 348 px. As high as what's in it, and at most as high as the screen without the bar and 12 px around.
+- Four cells wide: 348 px. As high as what's in it, and at most as high as the screen without the bar and 6 px around.
 - It opens where you last put it. The first time, at the bottom left above its button.
 - At the top is the launcher's field. Typing goes into it right away.
 
@@ -13,7 +13,7 @@ A cream panel full of white boxes that you arrange yourself.
 
 ## Its six places
 
-It can be in every corner, and in the middle at the top and at the bottom, always 12 px away from the bar and the edges. You put it there by hand.
+It can be in every corner, and in the middle at the top and at the bottom, always 6 px away from the bar and the edges. That is as close as the menus of the bar with their ring. You put it there by hand.
 
 - Hold it on the cream around the boxes and drag it, or throw it. It lands in the nearest place, and stays there from then on.
 - While you hold it, it is a little smaller. Past the edge of the screen it follows less and less.
@@ -68,7 +68,7 @@ It can be in every corner, and in the middle at the top and at the bottom, alway
 
 ## Pages
 
-A page takes the place of the board in the same panel: a back arrow and the title at the top, a white box with rows under it. The page is there at once, and the panel changes to its size with a little bounce. Two fingers sideways, Esc or the arrow go back.
+A page takes the place of the board in the same panel: a back arrow and the title at the top, a white box with rows under it. The arrow is 24 px from both edges, so it keeps clear of the round corner. The page is there at once, and the panel changes to its size without a bounce. Two fingers sideways, Esc or the arrow go back.
 
 Wi-Fi, Bluetooth and sound have such pages. They are the same as in [Settings](23-settings.md), only narrower.
 
@@ -91,16 +91,18 @@ It lives inside the control center. A shortcut opens the panel with the keyboard
 - One list. What kind of thing it is, is written on the right in gray.
 - The first result is selected, so it's black. Enter does the main thing.
 - **More than one thing:** the bottom line shows the other actions with their keys: Enter Open, Ctrl Enter Open here, Ctrl C Copy path. It changes with the selected row.
-- Rows are 30 high. Seven fit and the eighth is cut in half.
+- **The rows sit right on the cream,** without a white box around them. They are as wide as the field and 30 high, with 8 px corners. Seven fit and the eighth is cut in half.
+- Their icons are under the icon of the field, and their words under what you type.
+- **What was found stays until something new is found.** The list never goes empty between two letters, and "Nothing found" only comes when that is certain.
 - The answer to a calculation is a large number, and Enter copies it.
 
-![The launcher with disp typed in. The first of three results is black, its kind is written on the right, and the bottom line shows Enter Open and two more keys.](pictures/launcher.png)
+![The launcher with disp typed in. The results sit right on the cream. The first of three is black, its kind is written on the right, and the bottom line shows Enter Open and two more keys.](pictures/launcher.png)
 
 ## The assistant
 
 - It runs on your own computer. Nothing you ask leaves it.
 - You just type a question in the launcher. If nothing else matches, or if it ends with a question mark, "Ask" is the first result.
-- The answer is in the same panel as plain text, 13 px, with the question in gray above it. While it is thinking, there are the eight squares.
+- The answer is in the same panel as plain text right on the cream, 13 px, with the question in gray above it. While it is thinking, there are the eight squares.
 - It never does anything on its own. If it suggests an action, that is a row you press Enter on.
 - If the model isn't there yet, the row says so and how large it is: "Get the assistant, 4.1 GB".
 

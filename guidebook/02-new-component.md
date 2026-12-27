@@ -78,7 +78,7 @@ A component isn't finished until each of these is drawn. If one can't happen, wr
 - Is it a small thing, a panel, or can a hand throw it? Each has its own spring: 120, 180 and 300 ms. Closing is a third faster.
 - What does it come out of? The button turns into the panel, and closing is the same backwards.
 - Do you see it fifty times an hour? Then it doesn't move at all.
-- Only big things may bounce, and only a little. A part inside a panel never does.
+- Only what a hand threw or dropped and an arriving notification may bounce, and only a little. A panel never does.
 - More in [Motion](12-motion.md).
 
 ## 8. Decide how the keyboard uses it

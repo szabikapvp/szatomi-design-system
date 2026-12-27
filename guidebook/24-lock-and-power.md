@@ -11,6 +11,7 @@ These fill the whole screen. They are the largest and calmest things in the shel
 - At the bottom right are the battery and what's playing, with its controls, in one white box.
 - Text on the wallpaper is black or white, whichever is easier to read, and never has a shadow.
 - It doesn't show notifications, not even how many there are.
+- **The computer only sleeps once the lock screen can be seen** on every display, also when the lid closes. So the desktop is never there for a moment when it wakes up.
 
 **Unlocking:** the password field isn't there until you type. Then it takes the clock's place, and every letter becomes an ASCII character that keeps changing.
 

@@ -159,7 +159,7 @@ const squarePath = (w, h, cell, ox, oy, k) => {
 const red20 = '<span style="width:30px;height:30px;display:grid;place-items:center;flex:none"><span class="R" style="width:20px;height:20px;border-radius:6px"></span></span>';
 /* workspaces: a string such as "1w 2c 3-": w has windows, c is current, - is empty */
 const spaces = list => `<span class="fx" style="gap:6px">${list.split('').map(k => `<span class="${k === '-' ? 'C2' : 'I'}" style="width:${k === 'c' ? 22 : 8}px;height:8px;border-radius:2px;flex:none"></span>`).join('')}</span>`;
-const clock = '<span class="m">Dec 25, Friday</span><span class="md">21:45</span>';
+const clock = '<span class="m">Dec 25, Friday</span><span style="font-weight:700">21:45</span>';
 const playing = `<span class="fx">${equal()}<span>Weightless</span></span>`;
 const running = `<span class="fx tn">${mark('r live')}18:40</span>`;
 /* note: a line or a block that takes the place of the music. live: anything with a red square */

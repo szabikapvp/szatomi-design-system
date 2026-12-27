@@ -1,6 +1,6 @@
 # Motion
 
-Movement explains where something came from and where it went. It is quick, and you never have to wait for it. Big things may go a hair too far before they stop. Small things never do.
+Movement explains where something came from and where it went. It is quick, and you never have to wait for it. What a hand throws may go a hair too far before it stops. Panels never do.
 
 ## Everything that moves is a spring
 
@@ -15,8 +15,8 @@ Only colors have a fixed time: 120 ms, with the curve `cubic-bezier(0, 0, 0.58, 
 | Spring | How long it feels | Damping | For |
 | --- | --- | --- | --- |
 | Small | 120 ms | 1 | Dropdowns, right-click menus, switches, rows, a list under the wheel |
-| Panel | 180 ms | 1 | Windows, questions, quick pop-ups |
-| Bounce | 180 ms | 0.72 | The control center, the launcher, the menus of the bar, and the other big things below |
+| Panel | 180 ms | 1 | The control center, the launcher, the menus of the bar, windows, questions, quick pop-ups |
+| Bounce | 180 ms | 0.72 | A notification that arrives or gets wider, and a box dropped on the board |
 | Throw | 300 ms | 0.8 | What a hand has thrown |
 | Closing | 85 and 125 ms | 1 | The way it opened, backwards. Always faster, never with a bounce |
 
@@ -28,21 +28,21 @@ A little, about 4% too far, and only once.
 
 | Bounces a little | Never bounces |
 | --- | --- |
-| The control center, the launcher and the menus of the bar, when they open | Buttons, switches, dropdowns, right-click menus |
-| A panel that changes its size | Windows, because you are reading in them |
+| What you throw | The control center, the launcher and the menus of the bar, when they open or change their size |
+| A box you drop on the board | Windows, because you are reading in them |
 | A notification that arrives, or gets wider | Questions, because they are serious |
-| What you throw | What you put down slowly, or move with the keyboard |
-| A box you drop on the board | Quick pop-ups, because they are small and come often |
+| | What you put down slowly, or move with the keyboard |
+| | Buttons, switches, dropdowns, right-click menus, quick pop-ups |
 | | Text, colors, anything that closes |
 
-**For something new, ask three questions.** Did a hand let go of it while it was moving? Is it a large panel that you open yourself? Is it a panel that changes its size? One yes is enough for a little bounce. Without one, it doesn't bounce.
+**For something new, ask three questions.** Did a hand let go of it while it was moving? Did a hand drop it into its place? Is it a message that arrives on its own? One yes is enough for a little bounce. Without one, it doesn't bounce.
 
-It makes the big things feel alive, next to all the strict squares. If the small ones did it too, it would be a toy.
+A bounce answers a hand, or says that something is new. A large panel is opened many times a day, and there it only distracts.
 
 ## How things open
 
 - **The button turns into the menu.** It starts with the exact place, size and corners of the button and grows into the panel. The words inside keep their size, and more of them is uncovered as the box grows.
-- **Closing is the same backwards.** The panel ends as the button it was.
+- **Closing is the same backwards.** The panel ends as the button it was, at the place where the button is now, wherever the bar is. Not a single frame is anywhere else.
 - **From one bar menu to the next**, it is the same panel. It slides over to the next icon and changes its size.
 - **A notification you click** closes, and the time panel grows out of the clock.
 - **What is far away from its button** grows out of its own corner.

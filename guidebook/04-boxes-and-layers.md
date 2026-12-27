@@ -20,8 +20,7 @@ This is about lines that separate or outline. A pointer on a ruler, the hands of
 | Box on a board | 20 |
 | Panel, white box on a page | 16 |
 | Menu, dropdown, short message | 12 |
-| Highlighted row in a panel or a side list | 12 |
-| Button, field, tooltip, chart tile, picture, a line or block in the bar | 8 |
+| Highlighted row, in a panel, a side list or a menu. Button, field, tooltip, chart tile, picture, a line or block in the bar | 8 |
 | Tag, key, tick box | 5 |
 | Window | 4 |
 | Mark smaller than 10 px | 2 |
@@ -36,6 +35,12 @@ This is about lines that separate or outline. A pointer on a ruler, the hands of
 | 16 | 12 | 8 | 4 | its own | its own |
 | 12 | 8 | 4 | its own | its own | its own |
 | 8 | 4 | its own | its own | its own | its own |
+
+**A highlighted row always has 8,** also 4 px from the edge of a panel, where the table would give 12. A row is only 30 high, and 12 would make its ends look round.
+
+**What stands in the corner of a panel keeps away from the curve.** A back arrow of 30 with 8 px corners is 24 px from both edges of a panel of 32, because 32 − 24 = 8. At 12 px it would almost touch the curve.
+
+![The upper corner of a page with a back arrow and the title Wi-Fi. Right: the arrow is 24 px from both edges. Wrong: it is 8 px from them, and its corner almost touches the curve of the panel.](pictures/page-corner.png)
 
 **When a panel holds boxes, count from the inside out.** The box has 20, and the panel gets 20 + 12 = 32. The other way around, a panel of 16 would leave only 4 for its boxes, and they would look sharp. This goes for the control center, the launcher and the window switcher.
 

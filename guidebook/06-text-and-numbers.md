@@ -17,13 +17,14 @@ Geist for everything. Geist Mono only for code, commands and terminal output. No
 | `num` | 44 / 44 | Medium | A large number |
 | `num-lg` | 66 / 66 | Medium | The number in a dial, the words of the power menu |
 | `num-xl` | 88 / 80 | Medium | The one number of an open view |
+| `time` | 13 / 18 | Bold | The time at the end of the bar, and nothing else |
 | `mono` | 13 / 18 | Regular | Commands, and the terminal |
 | `mono-sm` | 12 / 16 | Regular | Blocks of code and long output |
 
 Nothing on a screen has another size, except the clock of the lock screen.
 
 - **A view uses at most four sizes.** The usual four are one title, 13, 12 and one large number.
-- Two weights: Regular to read, Medium for everything that stands out. **Titles and large numbers are Medium,** one step bolder than the text around them, and so are buttons and names. Nothing is bolder than Medium.
+- Two weights: Regular to read, Medium for everything that stands out. **Titles and large numbers are Medium,** one step bolder than the text around them, and so are buttons and names. Nothing is bolder than Medium, except the time on the bar. It is the one thing there you look for from far away.
 - A menu or a panel narrower than 320 has its title in `action`, the size of its text.
 - Sentence case everywhere. No capitals for labels, nothing underlined except links in a text.
 - Large text is set tighter: −0.03 em for titles, −0.05 em for large numbers, −0.06 em for `num-xl`.

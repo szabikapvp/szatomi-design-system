@@ -24,8 +24,7 @@
 .btn.pi { padding-left: 8px; } .btn.io { width: 30px; padding: 0; }
 .I .btn { background: var(--on-inverse); color: var(--inverse); } .I .btn.g { background: var(--inverse-control); color: var(--on-inverse); }
 .main { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; flex: none; }
-.row { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 12px; white-space: nowrap; }
-.row.s, .fl .row { border-radius: 8px; }
+.row { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 8px; white-space: nowrap; }
 .row .e { margin-left: auto; color: var(--muted); padding-left: 16px; } .row.I .e { color: var(--inverse-muted); }
 .row.h { background: var(--surface-active); } .fl .row.h { background: var(--float-hover); }
 .ln > * { position: relative; } .ln > * + *::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--border); } .ln > .row + .row::before { left: 12px; right: 12px; } .ln > .I::before, .ln > .I + *::before { display: none; }

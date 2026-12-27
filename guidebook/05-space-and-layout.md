@@ -66,7 +66,7 @@ How an open view is built:
 - **The number comes first,** in `num-xl`, at the top left. What explains it is at the top right or right under it.
 - **The chart is large.** Square dots in cells of 18, across the whole width, with what matters now in red.
 - **Lists have thin lines** in `border-strong`, because `border` is too pale on cream. Columns are 48 apart, without a line between them.
-- A highlighted row is black, has 12 px corners and reaches 12 px past the text on both sides.
+- A highlighted row is black, has 8 px corners and reaches 12 px past the text on both sides.
 - **What you fill in keeps its box.** A form is one white box, the only one in the view. Buttons and fields look as always.
 - Nothing else gets a box. If you want a second one, the view is about more than one thing: use boxes.
 

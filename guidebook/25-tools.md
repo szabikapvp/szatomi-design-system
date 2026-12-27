@@ -20,6 +20,8 @@ Small things that appear for a moment. They used to be borrowed from other progr
 - The same selection. The button is the round red one, because it starts something that keeps running.
 - While it runs, the bar shows a red square and the time at the right. A click on it stops.
 - Do not disturb is on by itself.
+- It has every sound of the computer except the shell's own: not the one at its start, not a notification, not a timer.
+- It never goes on without the shell. If the shell starts again, the red square is back. If it doesn't, the recording ends after 20 seconds, with everything up to then in the file.
 
 ## Color picker
 

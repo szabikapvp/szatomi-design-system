@@ -92,11 +92,12 @@ It lives inside the control center. A shortcut opens the panel with the keyboard
 - The first result is selected, so it's black. Enter does the main thing.
 - **More than one thing:** the bottom line shows the other actions with their keys: Enter Open, Ctrl Enter Open here, Ctrl C Copy path. It changes with the selected row.
 - **The rows sit right on the cream,** without a white box around them. They are as wide as the field and 30 high, with 8 px corners. Seven fit and the eighth is cut in half.
+- **While something is typed, the panel is always as high as a full list,** also with one result or none. The rows are at the top and the keys at the bottom, so the field stays where it is from letter to letter. On a low screen it is as high as fits.
 - Their icons are under the icon of the field, and their words under what you type.
 - **What was found stays until something new is found.** The list never goes empty between two letters, and "Nothing found" only comes when that is certain.
 - The answer to a calculation is a large number, and Enter copies it.
 
-![The launcher with disp typed in. The results sit right on the cream. The first of three is black, its kind is written on the right, and the bottom line shows Enter Open and two more keys.](pictures/launcher.png)
+![The launcher with disp typed in. The results sit right on the cream. The first of three is black, the space for more stays free, its kind is written on the right, and the bottom line shows Enter Open and two more keys.](pictures/launcher.png)
 
 ## The assistant
 

@@ -58,9 +58,9 @@ pic('box-sizes', 420, () => co([
 
 const results = (rows, foot) => el('G', 'width:348px;border-radius:32px;padding:12px', co(rows + `<div class="fx sm" style="gap:14px;padding:2px 13px 4px">${foot}</div>`, 12));
 const foot = pairs => pairs.map(([k, t]) => `<span class="fx" style="gap:6px">${keys(k)}<span class="m">${t}</span></span>`).join('');
-pic('launcher', 330, () => fx(
+pic('launcher', 420, () => fx(
   under(results(search() + el('', '', row(icon('headphones') + 'Connect headphones', '', 'I', 'padding-left:13px') + row(icon('link') + 'Open the copied link', '', '', 'padding-left:13px') + row(icon('folder') + 'Back to shell', '', '', 'padding-left:13px')), foot([['Enter', 'Connect']])), 'Before you type', 12)
-  + under(results(search('disp') + el('', '', row(icon('desktop') + 'Displays', 'Settings', 'I', 'padding-left:13px') + row(icon('folder') + 'display-test', 'Folder', '', 'padding-left:13px') + row(icon('window-console') + '> displays off', 'Command', '', 'padding-left:13px')), foot([['Enter', 'Open'], ['Ctrl C', 'Copy path']])), 'After four letters', 12), 'gap:24px;align-items:flex-start'), { bg: 'var(--wal)' });
+  + under(results(search('disp') + el('', 'height:225px', row(icon('desktop') + 'Displays', 'Settings', 'I', 'padding-left:13px') + row(icon('folder') + 'display-test', 'Folder', '', 'padding-left:13px') + row(icon('window-console') + '> displays off', 'Command', '', 'padding-left:13px')), foot([['Enter', 'Open'], ['Ctrl C', 'Copy path']])), 'After four letters', 12), 'gap:24px;align-items:flex-start'), { bg: 'var(--wal)' });
 pic('assistant', 360, () => results(search('') .replace('Search or ask', 'Ask more') + el('', 'padding:8px 16px 8px 14px', `<div class="m" style="margin-bottom:8px">Why is my computer so warm?</div><div>The processor has been at 90% for 12 minutes. Most of it is Steam, which is building shaders for a game. It should be over in a few minutes.</div>`) + el('', '', row(icon('pause') + 'Pause Steam', 'Suggestion', 'I', 'padding-left:13px')), foot([['Enter', 'Pause'], ['Ctrl C', 'Copy answer']])), { bg: 'var(--wal)' });
 
 /* 23 settings */

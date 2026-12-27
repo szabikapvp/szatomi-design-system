@@ -9,7 +9,7 @@ Cream, 38 high, along the whole bottom edge. Its buttons are 30 high, 4 px from 
 **Left**
 
 1. **The control center button:** a solid red square of 20 px with 6 px corners and nothing in it. It reacts in an area of 30 × 30. This red is always there and doesn't count as a red of the view.
-2. **Workspaces:** squares of 8 px, 6 px apart, 2 px corners. The current one is 22 × 8.
+2. **Workspaces:** squares of 8 px, 6 px apart, 2 px corners. The current one is 22 × 8. When it changes, what one square gives the other gets at the same moment, so the 6 px between them never change.
 
 **Middle**
 

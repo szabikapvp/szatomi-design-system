@@ -133,6 +133,10 @@ Everything that moves follows the display's own speed, every frame. If it can't 
 - **Power saver mode:** everything is just there.
 - Software has to be clear without any movement.
 
+## Slower and faster
+
+Movement can be slow, normal or fast. Slow makes every spring and color take 1.5 times as long, fast 0.67 times.
+
 ## How to build it
 
 "How long it feels" is the time until you can't see it move anymore. Divided by 1273 it is the spring's **response** in seconds.

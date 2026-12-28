@@ -13,6 +13,7 @@ What somebody should see in one screenshot, in Tomi's words: "a professional, an
 - An empty workspace shows the wallpaper and nothing else.
 - **A second display** has only wallpaper and windows. No bar.
 - The launcher, menus and pop-ups open on the display where the pointer is.
+- **A laptop's own display starts at 100%.** From 180 pixels per inch on, it starts at the scale that comes closest to 150 per inch without half pixels. The settings can change it.
 
 ## Windows
 

@@ -9,6 +9,8 @@ A normal app window that tiles with the others. It is also the pattern for any a
 - On the left is the list of pages on the cream, 240 wide, with icons. The current one is black. Typing searches all settings, not only the pages.
 - On the right are white boxes, one for each group of related settings, 12 px apart. Rows in a box have a faint line between them.
 - The title of a group is inside its box, 16 px. The page's title is in the list, so it isn't repeated.
+- **Below 680 px** the list shows only its icons, and a control without room beside its name goes below it.
+- **Searching** shows the pages by their name, then every setting that fits, with its control, so you can change it right there.
 
 ## A row
 
@@ -22,9 +24,14 @@ A normal app window that tiles with the others. It is also the pattern for any a
 
 ## The pages
 
-Appearance, Theme, Wallpaper, Fonts, Displays, Bar, Control center, Launcher, Animations, Notifications, Lock and login, Wi-Fi, Bluetooth, Audio, Input, Shortcuts, Battery and power, Storage, Default apps, Apps that start by themselves, Date and time, Updates, About.
+Theme, Wallpaper, Fonts, Displays, Bar, Control center, Launcher, Animations, Notifications, Lock and login, Wi-Fi, Bluetooth, Audio, Input, Shortcuts, Battery and power, Storage, Default apps, Apps that start by themselves, Date and time, Updates, About.
 
 They stand in this order, with some space between what's about looks, what's about connections and hardware, and what's about the system. There are no titles for those groups.
+
+- **Theme** has everything about looks: light and dark, the accent, the size, the text size and the corners.
+- **Default apps, apps that start by themselves and storage** are the usual rows. Emptying the trash has to be held.
+- **Your servers** are edited on the control center's page. The list is empty at first.
+- **A shortcut that is taken** says under its name who has it, and keeps listening.
 
 ## Wi-Fi
 
@@ -50,6 +57,10 @@ They stand in this order, with some space between what's about looks, what's abo
 
 - **A plan with sizes:** every display is a white box in its real proportions, with its name in it and dimension lines beside it. You drag them next to each other and they snap.
 - After a change, a question in the middle: "Keep these display settings?" with a black line that gets shorter for 15 seconds. If nobody answers, everything goes back.
+- Only what could leave a display dark asks: resolution, refresh rate, size, rotation and turning off. Moving one doesn't.
+- A display that is off, or shows the picture of another one, is a row below the plan with a button to turn it on.
+- While the page is open, every display has its name at its lower left.
+- "Forget these changes" goes back to the displays in the Hyprland config.
 
 ![A plan of two displays, 1920 × 1080 and 2560 × 1440, with dimension lines. Below, the question with a line that gets shorter.](pictures/displays.png)
 
@@ -62,15 +73,23 @@ The real wallpaper changes while you choose. Small pictures are in one row at th
 - Every font is a row with its name written in itself, and how many styles it has.
 - **Installing a downloaded one:** the page finds font files in Downloads by itself and shows them first: "3 new fonts in Downloads", with a button Install. Dropping files on the window does the same.
 - Before installing you see the font in a large line of text that you can change.
-- Removing one offers Undo.
+- With more than three new ones, three are shown in their own letters and the rest by name.
+- Removing one only moves it aside, and offers Undo.
 
 ![The fonts page: at the top a black box that says 3 new fonts in Downloads with an Install button, below rows with font names written in their own font.](pictures/fonts.png)
 
 ## Updates
 
 - The bar has a small black square when there are updates. This page has the list: name, old and new version.
+- **The order:** the shell, then the system, then the AUR, which is marked. The first 12 are shown, the rest is behind "Show all".
+- A new version of the shell has a box of its own that says what is new.
+- **Only the shell sends a notification,** one for each version. For packages, which are new every day, the black square is enough.
 - One black button: Update. It says how large the download is and whether you have to restart.
 - While it runs: a row of 16 squares and what it is doing, in words. Details has the full output.
+- **If the shell's update fails,** the version before comes back, and the page says so. Packages can't be taken back, so there it says that it didn't finish, and Details has the reason.
+- If the password prompt is closed, nothing more is installed, and nothing is said about it.
+- Files of the shell that were changed by hand are never overwritten. The update stops and says why.
+- **The installer** is plain text in the terminal, red only for what failed.
 
 ## About
 

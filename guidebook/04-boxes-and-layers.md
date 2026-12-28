@@ -48,6 +48,8 @@ This is about lines that separate or outline. A pointer on a ruler, the hands of
 
 ![A cream panel, 32 px corners, with 12 px of padding and white boxes 12 px apart with 20 px corners. Each size is written on a thin line beside it.](pictures/nesting.png)
 
+**Corners can be small, normal or large.** Small is half and large is 1.3 times the table. A panel that holds boxes is still counted from the inside out.
+
 **Circles** are for four things, and for nothing else:
 
 1. A centrepiece, like a dial or a clock face.

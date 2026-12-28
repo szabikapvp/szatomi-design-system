@@ -2,13 +2,13 @@
 
 ## The bar
 
-Cream, 38 high, along the whole bottom edge. Its buttons are 30 high, 4 px from the edges.
+Cream, 38 high, along the whole bottom edge. Its buttons are 30 high, 4 px from the edges. A button with only an icon is a square of 30 × 30.
 
 ![The bar at double size with thin lines: 38 high, 30 for each button, the red square of 20, workspace squares of 8 with 6 between them. On the right a timer, the icons with 12 between them, the battery squares, the date and, at the very end, the time. Below, the whole bar with music in the middle.](pictures/bar.png)
 
 **Left**
 
-1. **The control center button:** a solid red square of 20 px with 6 px corners and nothing in it. It reacts in an area of 30 × 30. This red is always there and doesn't count as a red of the view.
+1. **The control center button:** a solid red square of 20 px with 4 px corners and nothing in it. It reacts in an area of 30 × 30. This red is always there and doesn't count as a red of the view.
 2. **Workspaces:** squares of 8 px, 6 px apart, 2 px corners. The current one is 22 × 8. When it changes, what one square gives the other gets at the same moment, so the 6 px between them never change.
 
 **Middle**
@@ -21,11 +21,27 @@ Cream, 38 high, along the whole bottom edge. Its buttons are 30 high, 4 px from 
 - **The clock:** the time in Bold at the very end, and the date in gray to its left: Dec 25, Friday 21:45.
 - Battery, volume and Wi-Fi. Icons only, no numbers. Tooltips have the numbers. The battery is five squares.
 - A small black square means there are updates.
-- **Anything live** comes in at the left of all that: a red square and its time, for a timer or a recording, for as long as it lasts.
+- **Anything live** comes in at the left of all that, for as long as it lasts:
+
+| | |
+| --- | --- |
+| Recording, sharing the screen | A red square that blinks, and the time of a recording |
+| Timer | `hourglass` and the time left |
+| Stopwatch | `timer` and its time |
+| Autoclicker | `cursor-click` |
+
+Only a recording and a shared screen are red. The other icons are lines in the color of the text.
 
 **The most important thing is at the edge of the screen,** and the bar gets lighter from there toward the middle: the red square, then the workspaces at the left. The time, then the date, then the icons at the right.
 
 Nothing else is on the bar all the time.
+
+**Two more can be switched on** in the settings, and are off at first: Bluetooth, and the keyboard's language as two letters, like HU. A click on the letters changes to the next one.
+
+### At the top, or floating
+
+- **A bar at the top** mirrors everything: menus open below it, and the small piece in fullscreen hangs from the upper edge.
+- **A floating bar** is like a window: 2 px from the edges and from the windows, with 4 px corners.
 
 ### Which workspaces are shown
 
@@ -57,6 +73,8 @@ These are panels, not floats. They hold content and stay open.
 - They float 12 px above the bar, centered on what opened them, and at least 12 px from the edge of the screen.
 - White, 16 px corners, 16 px of padding, with the cream ring. Usually 320 wide. Between the ring and the bar, 6 px stay free. The control center keeps the same distance.
 - A click opens them. A click outside, Esc or the same icon closes them.
+- With larger text they get wider, half as much as the text.
+- One that is taller than the screen scrolls as a whole. In the time panel the notifications scroll first, so the month stays in view.
 - The icon itself turns into the panel, without a bounce. From one to the next, the same panel slides over and changes its size. More in [Motion](12-motion.md).
 
 **Only one large panel is open at a time.** A menu of the bar closes the control center, and the control center closes a menu. Nothing ever moves over to make room, so the control center is always where you left it.
@@ -71,6 +89,8 @@ These are panels, not floats. They hold content and stay open.
 
 **The Wi-Fi menu:** the networks around you with their signal, a switch, and a button to the full page.
 
+**The music's menu:** cover, title and artist, a row of squares for the position, and back, play and next. Play is the main button, in the opposite color with a filled icon.
+
 ## Notifications
 
 A notification is one line in the middle of the bar. **It never leaves the bar,** so it never covers a window or the control center.
@@ -84,7 +104,8 @@ A notification is one line in the middle of the bar. **It never leaves the bar,*
 5. **Throw it left or right** and it's gone, also from the time panel. A middle click does the same.
 6. Otherwise it waits in the time panel, sorted by app, until you clear it.
 
-- Several from the same app become one: "3 messages from Anna".
+- Several from the same app become one: "3 messages from Anna" from one person, otherwise "3 messages from Mail".
+- "Clear all" is in the time panel from the first notification on.
 - Someone without a picture is shown as their dot pattern, an app as its icon.
 - With the keyboard, one shortcut goes to the line and shows its button. Enter presses the button, the up arrow opens the time panel, Delete throws the line away, and Esc goes back.
 
@@ -130,7 +151,7 @@ One look, then gone. They have the same place as notifications: the middle of th
 
 - A **filled block** of 240 × 30 with 8 px corners. The icon is at the left in the block, the value at the right.
 - It is there for 1.5 seconds after the last change. A second change updates it, there are never two.
-- For volume, brightness, the microphone, caps lock, the charger, a connected device and something copied.
+- For volume, brightness, the microphone, caps lock, the charger, a connected Bluetooth device and something copied.
 - Things without an amount fill the whole block when they are on and none of it when they are off, with words: "Microphone off", "Copied".
 - It grows from the middle, without a bounce.
 - If a notification is there, the block takes its place for a moment. Then the notification is back with the time it had left.
@@ -143,10 +164,11 @@ One look, then gone. They have the same place as notifications: the middle of th
 
 - At 15%, a normal notification: "About 25 minutes left." Its button is Save power.
 - At 5%, a red one: the line is black with red words and stays until the charger is in. The bar's squares are red too.
+- This one goes ahead of a notification that is there, which comes back after it.
 
 ## Set while writing
 
-- The order of the icons on the right, and that a timer is there too. The clock moved to the end, so the timer no longer stands next to it.
+- The order of the icons on the right.
 - The list of buttons and what the line says after each of them.
 - A line you throw away is gone from the time panel too.
 - The keys for a notification.

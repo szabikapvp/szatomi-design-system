@@ -86,7 +86,7 @@ pic('numbers', 230, () => fx([[val(84, '%', 'n'), 'Percent, no space'], [val('9.
 /* 8 icons and pictures */
 pic('icon-on', 200, () => fx([['Wi-Fi', iconTile('wifi-1'), iconTile('wifi-1', 'I')], ['A song you like', ...['heart', 'heart fi-on'].map(i => el('', 'width:72px;height:72px;display:grid;place-items:center', icon(i, 24)))], ['The current page', ...['', 'I'].map(c => el('P', 'width:140px;border-radius:16px;padding:8px', row(icon('folder') + 'Pictures', '', c, 'padding:0 12px')))]].map(([t, off, on]) => under(fx(off + on, 'gap:12px;height:72px'), t, 12)).join(''), 'gap:44px'));
 pic('icons', 270, () => rw(
-  co(el('fl', 'border-radius:10px;padding:8px 8px 8px 12px;margin-left:36px;align-self:flex-start', `<span class="fx">Screenshot <span>${keys('Super', 'S')}</span></span>`) + el('P fx', 'border-radius:16px;padding:8px;gap:4px', ['crop', 'camera', 'eyedropper', 'clipboard', 'record'].map((n, i) => btn('', i === 1 ? 'g' : 'q', n)).join('')), 8),
+  co(el('fl', 'border-radius:8px;padding:4px 4px 4px 8px;margin-left:36px;align-self:flex-start', `<span class="fx sm">Screenshot <span>${keys('Super', 'S')}</span></span>`) + el('P fx', 'border-radius:16px;padding:8px;gap:4px', ['crop', 'camera', 'eyedropper', 'clipboard', 'record'].map((n, i) => btn('', i === 1 ? 'g' : 'q', n)).join('')), 8),
   el('P pan', 'width:280px;height:150px', `<div class="t3">Backup</div><div class="fx" style="margin-top:28px;gap:24px">${icon('shapes')}${icon('cube')}${icon('link')}</div>`)));
 
 pic('pictures', 330, () => rw(
@@ -194,7 +194,7 @@ const loudness = levels => `<svg width="${levels.length * 4}" height="27" shape-
 pic('sounds', 488, () => grid(3, SOUNDS.map(([id, name, levels]) => `<button type="button" class="P" data-sound="${id}" style="${id === 'startup' ? 'grid-column:1/-1' : 'width:224px'};height:80px;border:0;border-radius:20px;padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font:inherit;color:inherit;position:relative;cursor:pointer">${name}${loudness(levels)}<span class="ab" style="right:12px;bottom:10px">${icon('speaker-2')}</span></button>`).join(''), 12));
 
 /* 15 keys */
-pic('tooltip', 150, () => co(el('fl', 'border-radius:10px;padding:8px 8px 8px 12px', `<span class="fx">Clipboard <span>${keys('Super', 'V')}</span></span>`) + btn('', 'g', 'clipboard'), 8, 'align-items:center'));
+pic('tooltip', 150, () => co(el('fl', 'border-radius:8px;padding:4px 4px 4px 8px', `<span class="fx sm">Clipboard <span>${keys('Super', 'V')}</span></span>`) + btn('', 'g', 'clipboard'), 8, 'align-items:center'));
 
 /* 16 words */
 pic('words', 280, () => rw(

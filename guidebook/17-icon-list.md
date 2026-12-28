@@ -38,7 +38,8 @@ The name is Fluent's own, with dashes. `icons/names.json` has all 3 025 of them.
 - Cast the screen: `cast`
 - Hotspot: `router`
 - Keep awake: `drink-coffee`
-- Timer: `timer`
+- Timer: `hourglass`
+- Stopwatch: `timer`
 - Waiting: `hourglass`
 - Alarm: `clock-alarm`
 - Calendar: `calendar`

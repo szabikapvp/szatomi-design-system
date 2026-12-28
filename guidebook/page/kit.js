@@ -7,7 +7,7 @@ const el = (cls, style, html = '') => `<div class="${cls}" style="${style}">${ht
 const fx = (html, style = '') => el('fx', style, html);
 const co = (html, gap = 8, style = '') => el('co', `gap:${gap}px;${style}`, html);
 const btn = (text, kind = '', ico = '', style = '') => `<span class="btn ${kind} ${ico ? (text ? 'pi' : 'io') : ''}" style="${style}">${ico ? icon(ico) : ''}${text}</span>`;
-const keys = (...k) => k.map(x => `<span class="key">${x}</span>`).join(' ');
+const keys = (...k) => k.map(x => `<span class="key${x.length === 1 ? ' one' : ''}">${x}</span>`).join(' ');
 const mark = (kind = '') => `<span class="mk ${kind}"></span>`;
 const sw = on => `<span class="sw ${on ? 'y' : ''}"></span>`;
 const seg = (list, on = 0, style = '') => `<span class="seg" style="${style}">${list.map((x, i) => `<span class="${i === on ? 'I' : ''}">${x}</span>`).join('')}</span>`;
@@ -107,11 +107,11 @@ const ruler = (v, w = 241, o = {}) => {
 };
 /* a block that fills up. Words change color exactly where the fill passes */
 const block = (v, w = 240, ico = '', word = '', o = {}) => {
-  const h = o.h || 30, layer = c => `<div class="fx sb ab" style="inset:0;width:${w}px;padding:0 ${ico && !word ? (h - 16) / 2 : 12}px 0 ${ico ? (h - 16) / 2 : 12}px;color:var(--${c})"><span class="fx">${ico ? icon(ico) : ''}</span><span class="md tn">${word}</span></div>`;
+  const h = o.h || 30, layer = c => `<div class="fx sb ab" style="inset:0;width:${w}px;padding:0 ${ico && !word ? (h - 16) / 2 : 10}px 0 ${ico ? (h - 16) / 2 : 12}px;color:var(--${c})"><span class="fx">${ico ? icon(ico) : ''}</span><span class="md tn">${word}</span></div>`;
   return `<div class="C" style="position:relative;width:${w}px;height:${h}px;border-radius:8px;overflow:hidden;flex:none">${layer('text')}<div class="I" style="position:absolute;left:0;top:0;bottom:0;width:${v * 100}%;overflow:hidden">${layer('on-inverse')}</div></div>`;
 };
 const tall = (v, w, h, ico, r = 20) => {
-  const layer = c => `<div class="ab" style="left:0;bottom:0;width:${w}px;height:${h}px;display:grid;place-items:end center;padding-bottom:${(w - 24) / 2}px;color:var(--${c})">${icon(ico, 24)}</div>`;
+  const layer = c => `<div class="ab" style="left:0;bottom:0;width:${w}px;height:${h}px;display:grid;place-items:end center;padding-bottom:${(w - 24) / 2}px;color:var(--${c})">${icon(ico, 24)}<span class="ab tn" style="left:0;right:0;top:18px;text-align:center">${Math.round(v * 100)}%</span></div>`;
   return `<div class="P" style="position:relative;width:${w}px;height:${h}px;border-radius:${r}px;overflow:hidden">${layer('text')}<div class="I" style="position:absolute;left:0;right:0;bottom:0;height:${v * 100}%;overflow:hidden">${layer('on-inverse')}</div></div>`;
 };
 
@@ -156,12 +156,12 @@ const squarePath = (w, h, cell, ox, oy, k) => {
 };
 
 /* ---- the shell, at real size ---- */
-const red20 = '<span style="width:30px;height:30px;display:grid;place-items:center;flex:none"><span class="R" style="width:20px;height:20px;border-radius:6px"></span></span>';
+const red20 = '<span style="width:30px;height:30px;display:grid;place-items:center;flex:none"><span class="R" style="width:20px;height:20px;border-radius:4px"></span></span>';
 /* workspaces: a string such as "1w 2c 3-": w has windows, c is current, - is empty */
 const spaces = list => `<span class="fx" style="gap:6px">${list.split('').map(k => `<span class="${k === '-' ? 'C2' : 'I'}" style="width:${k === 'c' ? 22 : 8}px;height:8px;border-radius:2px;flex:none"></span>`).join('')}</span>`;
 const clock = '<span class="m">Dec 25, Friday</span><span style="font-weight:700">21:45</span>';
 const playing = `<span class="fx">${equal()}<span>Weightless</span></span>`;
-const running = `<span class="fx tn">${mark('r live')}18:40</span>`;
+const running = `<span class="fx tn">${icon('hourglass')}18:40</span>`;
 /* note: a line or a block that takes the place of the music. live: anything with a red square */
 const barRight = (o = {}) => `${o.timer === false ? '' : `<span style="margin-right:12px">${running}</span>`}${o.live || ''}${icon('wifi-1')}${icon('speaker-2')}${battery(o.bat ?? 4)}<span class="fx" style="margin-left:4px">${clock}</span>`;
 const bar = (w, o = {}) => `<div class="G nw" style="width:${w}px;height:38px;padding:0 4px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;${o.style || ''}"><div class="fx">${red20}${spaces(o.ws || 'wcw')}</div><div class="fx">${o.note || (o.music === false ? '' : playing)}</div><div class="fx" style="gap:12px;justify-content:flex-end;padding-right:10px">${o.right ?? barRight(o)}</div></div>`;

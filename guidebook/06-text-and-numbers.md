@@ -30,6 +30,8 @@ Nothing on a screen has another size, except the clock of the lock screen.
 - Large text is set tighter: −0.03 em for titles, −0.05 em for large numbers, −0.06 em for `num-xl`.
 - Text starts on the left. Only the number in a dial and the words of an empty screen are centered.
 
+- **Text can be up to 1.5 times as large.** Icons beside text grow with it, icons alone in a box don't.
+
 ![A panel that uses its four sizes: Battery in 16, 84% in 44, About 5 hours left in 13, and a gray 12 px line.](pictures/type.png)
 
 ## Text that's too long

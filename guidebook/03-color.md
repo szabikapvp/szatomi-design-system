@@ -47,7 +47,7 @@ Everything swaps. What is black on white elsewhere is white here.
 
 1. The one round main button, when it starts something that keeps running, like play or record.
 2. Errors, and deleting.
-3. Something live: recording, a microphone in use, a running timer, a running autoclicker.
+3. Something live: recording, a shared screen, a microphone in use, a running autoclicker. A timer isn't red, so nobody takes it for a recording.
 4. The pointer on a dial, a ruler or a chart, the second hand of a clock, and the line for the current time in a calendar.
 5. You are about to lose something: the battery at 5%, a full disk.
 6. Today's number in a calendar.
@@ -73,6 +73,12 @@ There is no green, amber or blue for states. A word says it, with a small square
 
 Outside content keeps its own colors. App icons, album covers and photos are never tinted, and they never change the colors around them.
 
+## Another accent
+
+Whoever doesn't want red can choose another accent. Live things, today, pointers and the square on the bar take it. **Errors and deleting stay red.**
+
+Accent text is made lighter or darker until it has a contrast of 4.5 to 1 with what is under it.
+
 ## Light and dark
 
 - Both are equal. Every component has to work in both, and software follows the computer's setting.
@@ -82,4 +88,4 @@ Outside content keeps its own colors. App icons, album covers and photos are nev
 ## Set while writing
 
 - The limit of two reds in one view.
-- A running timer and a running autoclicker count as live, from your answers about live things and the autoclicker.
+- A running autoclicker counts as live, from your answer about it.

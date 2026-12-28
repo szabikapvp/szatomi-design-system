@@ -50,6 +50,7 @@ For timers, countdowns and one important value.
 
 - A ring of 60 ticks, 1 px wide. Every fifth one is longer. A red pointer, 2 px wide.
 - The number is in the middle, in `num-lg` or `num`, with a gray word under it.
+- With larger text the number stops growing at 72% of the ring's width, so it never touches the ticks.
 - At least 156 px wide. One dial in a view.
 - For time, the ticks that have passed are gray and the ones ahead are black.
 

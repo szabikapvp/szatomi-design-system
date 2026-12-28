@@ -12,8 +12,8 @@ Short recordings of real, mechanical things: a switch, a lock, a camera. Quiet, 
 | Taking a screenshot | A camera shutter | `screenshot.wav` |
 | Plugging in the charger | A cord pushed into a power supply | `charger.wav` |
 | Low battery | A button on a remote control, pressed and released | `low-battery.wav` |
-| A device connecting | A USB plug going in: two clicks, the second one higher | `connecting.wav` |
-| A device disconnecting | The same plug: two clicks, the second one much deeper | `disconnecting.wav` |
+| An external device connecting | A USB plug going in: two clicks, the second one higher | `connecting.wav` |
+| An external device disconnecting | The same plug: two clicks, the second one much deeper | `disconnecting.wav` |
 | Recording starts | Two buttons of a cassette player, the second one higher | `recording-starts.wav` |
 | Recording stops | The same player, the second one lower | `recording-stops.wav` |
 | Locking | The lock of a metal briefcase | `locking.wav` |
@@ -25,6 +25,12 @@ Nothing else makes a sound: no hover, no button, no error, and nothing that land
 ![Every sound as a drawing: squares that are higher where the sound is louder.](pictures/sounds.png)
 
 The files are in the `sounds/` folder, and its README names where each one comes from.
+
+**Every external device has these two sounds:** a keyboard, speakers, a USB stick, a MIDI instrument, a display, Bluetooth headphones.
+
+- One thing you plug in is one sound, also a dock with several things in it.
+- Nothing is heard for what is built in, for what is already there when you log in, and for what comes back when the computer wakes up.
+- Only a Bluetooth device also has a pop-up.
 
 ## Choosing a sound
 

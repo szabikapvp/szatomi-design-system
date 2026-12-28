@@ -104,6 +104,14 @@ A program can have both. The money app opens with an open view, and its settings
 - **When it gets narrow:** below 720 px the side list shrinks to its icons, 60 wide, with the names in tooltips.
 - Only floating windows have a title bar. It is 30 high, cream, with the name on the left and a close button on the right.
 
+**The title bar**
+
+- The name is in 13 px, gray while the window isn't in use, and cut with dots.
+- The close button is a square as high as the bar. Pointing at it shows a smaller square in it.
+- Dragging the bar moves the window. The ring of 6 px goes around the bar and the window together.
+- It grows with the scale and the text size, and it can be switched off.
+- A program that draws its own title bar keeps it and doesn't get a second one.
+
 ![A window three times: narrow with a column of icons, normal with a list of names, and wide with the content in two columns.](pictures/window.png)
 
 ## Where actions go

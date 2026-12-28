@@ -33,6 +33,7 @@ A black box on a gray track. For 2 to 4 short options, all visible.
 
 - The track is control gray, 30 high, with 3 px of padding. The black box in it has 5 px corners.
 - The black box slides to the next option, as a small thing: 120 ms.
+- With too little room the options scroll sideways, and the chosen one stays in view.
 
 ## One of many
 
@@ -55,8 +56,9 @@ A field that opens a list. Typing filters it. Closed, it shows the current optio
 
 - 30 high when it lies down, 72 wide when it stands.
 - It fills in black from the left or from the bottom. The rest is control gray. On a board the block is itself a box, so the rest is white.
-- The icon is at the end where it starts, as far from the side as from the edges beside it: 24 px on three sides when the block stands, 7 when it lies down. The value can go inside, at the other end.
+- The icon is at the end where it starts, as far from the side as from the edges beside it: 24 px on three sides when the block stands, 7 when it lies down. **The percentage is always in the block,** at the other end, as far from there as from the edges beside it. In a single cell with text at 125% or more it leaves out the % sign.
 - Words and icons change color exactly where the fill passes under them.
+- It moves with your hand from where the value was. Touching it doesn't make the value jump to the pointer.
 
 Both: scrolling over it changes it by 5%, the arrow keys by 1, Page Up and Page Down by 10, a double click sets it back.
 

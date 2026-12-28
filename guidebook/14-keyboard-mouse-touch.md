@@ -32,6 +32,8 @@ Tomi uses the keyboard most. Design that first, then the mouse, and leave room f
 
 - In tooltips and in menus. Nowhere else, and there is no page of shortcuts.
 - Keys are written on small gray boxes, one for each key: `Super` `V`. The tooltip shows the name and then the keys.
+- **The key's box has the space beside its word,** 8 px. So the tooltip ends 4 px after the last box, as far as above and below it. A key with one letter is a square.
+- A tooltip isn't there while the menu of the same icon is open, because it would lie on the menu.
 - A tooltip appears after 500 ms, and at once if another one was just open.
 - It stands over the middle of what it names and stays there. Pressing the button, or new words in it, doesn't move it.
 

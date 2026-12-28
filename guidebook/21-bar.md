@@ -89,7 +89,7 @@ These are panels, not floats. They hold content and stay open.
 
 **The Wi-Fi menu:** the networks around you with their signal, a switch, and a button to the full page.
 
-**The music's menu:** cover, title and artist, a row of squares for the position, and back, play and next. Play is the main button, in the opposite color with a filled icon.
+**The music's menu:** cover, title and artist, a row of squares for the position, and back, play and next.
 
 ## Notifications
 

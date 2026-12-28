@@ -65,7 +65,7 @@ It can be in every corner, and in the middle at the top and at the bottom, alway
 | Clock | Round: a face with a red second hand |
 | Calendar | The month, today in red |
 | Timer | Round: a dial with the time left |
-| Music | Always black: title, moving dots, buttons. From 4 × 2 on with the cover, 12 px from the edges. In three columns there is no room for it. Play is white with a filled black icon |
+| Music | Always black: title, moving dots, buttons. From 4 × 2 on with the cover, 12 px from the edges. In three columns there is no room for it |
 | Visualizer | Only the moving dots |
 | Notes | The first lines of the newest one |
 | Your servers | "14 of 14" and the name. Red words if one is down. There is no page behind it |

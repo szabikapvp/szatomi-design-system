@@ -13,10 +13,10 @@
 
 1. In a black box, because black means on, selected or happening now: Wi-Fi that is on, the current page in a list, the chosen tool, a notification in the bar.
 2. When the icon itself is the switch: the heart of a song you like, the pin of something you pinned.
-3. In the round main button, and for play and pause in every main button.
+3. In the round main button.
 4. When it is a large one in square dots, on or off, because squares need a solid shape to be recognized.
 
-Any other black main button isn't on, so its icon stays a line. So do the icons in the bar, which only tell you something. In a block that fills up, the icon fills exactly where the black passes under it. Batteries and the record sign always stay lines, because Fluent draws their filled ones reversed: a full battery would look empty.
+A black main button isn't on, so its icon stays a line. So do the icons in the bar, which only tell you something. In a block that fills up, the icon fills exactly where the black passes under it. Batteries and the record sign always stay lines, because Fluent draws their filled ones reversed: a full battery would look empty.
 
 ![Three pairs, first off and then on. The Wi-Fi box is white with a thin icon, then black with a filled one. The heart is a thin line, then filled. A row with a folder is white with a thin icon, then black with a filled one.](pictures/icon-on.png)
 

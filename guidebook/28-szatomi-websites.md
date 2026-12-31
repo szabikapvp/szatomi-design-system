@@ -18,7 +18,7 @@ The art of both sites: a word made of loose square bricks.
 
 - Moving the pointer through it knocks bricks out. A click or a tap blows a hole into it. The bricks fall, pile up at the bottom, and fly back once it has been calm for a moment.
 - About a third of the bricks are red while they fly. On red they are white.
-- The first screen of szatomi.hu is only the header and the logo in bricks. There is no name and no sentence.
+- The first screen of szatomi.hu is only the header and the logo in bricks. There is no name and no sentence. The logo is about 78% as wide as the window, and 94% on a phone.
 - On every other page the title is made of the same bricks, in a strip at the top. The real title is in the page as text too.
 - When a page opens, one short sweep shows that the bricks are loose. After that nothing moves until somebody touches it.
 - The pointer stays the normal one, and there is no sound.

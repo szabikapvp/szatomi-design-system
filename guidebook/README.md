@@ -66,6 +66,10 @@ It is written for two readers: Tomi while designing, and Claude or another AI to
 26. [Music, autoclicker, timer and notes](26-small-apps.md)
 27. [Wallpaper, terminal and other apps](27-surroundings.md)
 
+**The websites**
+
+28. [The szatomi websites](28-szatomi-websites.md)
+
 **At the end**
 
 - [Checklist](90-checklist.md)

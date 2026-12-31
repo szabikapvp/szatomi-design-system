@@ -17,7 +17,7 @@ This is for software. For posters, paper, slides and games, [Beyond software](19
 - [ ] There is one black main button at most, and in a black box it is white.
 - [ ] Every black box is selected, on, the most important, or happening now.
 - [ ] Every red is on the list in [Color](03-color.md), and there are two at most.
-- [ ] No shadow, no gradient, nothing see-through, no line thicker than 1 px except the keyboard ring.
+- [ ] No shadow, no gradient, nothing see-through, no line thicker than 1 px except the keyboard ring and the one around a screenshot.
 - [ ] No border around a panel or a box.
 - [ ] Inner corners are the outer corner minus the gap, and never below 4. Highlighted rows have 8, and nothing in a corner comes close to its curve.
 - [ ] Circles are only a centrepiece, the round main button, a clock or timer on a board, or the color picker.

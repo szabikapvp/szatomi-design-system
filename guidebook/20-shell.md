@@ -60,7 +60,7 @@ A new part of the shell belongs to one of these. If it fits none of them, ask be
 
 ## Still to come
 
-A tray for background apps (behind one button on the bar) and a dock are planned for later. Don't design around them, but leave the right side of the bar room for one more button.
+A dock is planned for later. Don't design around it.
 
 ## Set while writing
 

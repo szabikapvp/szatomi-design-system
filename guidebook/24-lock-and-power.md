@@ -8,18 +8,19 @@ These fill the whole screen. They are the largest and calmest things in the shel
 
 - Behind it is your wallpaper, blurred.
 - **The clock is at the bottom left,** 48 px from both edges, 168 px high, in Geist Medium. The date is above it, in 27 px.
-- At the bottom right are the battery and what's playing, with its controls, in one white box.
-- Text on the wallpaper is black or white, whichever is easier to read, and never has a shadow.
+- At the bottom right are the battery and what's playing, with its controls.
+- **Nothing has a box.** Everything is right on the wallpaper, in one color: black or white, whichever changes the picture less. Nothing is gray, and nothing has a shadow.
+- **The wallpaper gets darker or lighter as a whole** until its hardest part has a contrast of at least 7 to 1 with the text.
 - It doesn't show notifications, not even how many there are.
-- On a narrow or enlarged screen the box with the music goes to the top, and away while you type a password.
+- On a narrow or enlarged screen the music goes to the top, and away while you type a password.
 - Another lock screen can take its place, with the setting `lockCommand`. Then the computer isn't locked before it sleeps.
 - **The computer only sleeps once the lock screen can be seen** on every display, also when the lid closes. So the desktop is never there for a moment when it wakes up.
 
 **Unlocking:** the password field isn't there until you type. Then it takes the clock's place, and every letter becomes an ASCII character that keeps changing.
 
 - Enter unlocks. The desktop appears [square by square](12-motion.md) from the password field, and you can use it right away, before the last square is gone. Locking is the same: from where you clicked, or from the middle.
-- Wrong: "That's not it. Try again." in red, and the field is empty again.
-- Caps lock is said in words, in a box above the password: "Caps lock is on."
+- Wrong: "That's not it. Try again." in red, lighter on a dark picture and darker on a bright one, and the field is empty again.
+- Caps lock is said in words above the password: "Caps lock is on."
 - What the computer says about the password, like how long an account is locked, is shown in its own words.
 - Esc clears the field, and the clock comes back at once. A password you don't finish is forgotten after 30 seconds.
 
@@ -27,7 +28,9 @@ These fill the whole screen. They are the largest and calmest things in the shel
 
 ## Login screen
 
-The lock screen, plus two things at the top right: which session to start, and buttons for sleep, restart and shut down. If more than one person uses the computer, their names are a list above the field. A click on the session's name chooses another one.
+The lock screen, plus two things at the top right: which session to start, and buttons for sleep, restart and shut down. If more than one person uses the computer, their names are a list above the field. A click on the session's name chooses another one. These have no box either, and the chosen person has a check mark.
+
+If something other than the password goes wrong, it says "The login didn't work. Try again." Never a code or a message from a program.
 
 ## Startup
 
@@ -70,6 +73,7 @@ The whole screen in large words.
 ## Set while writing
 
 - Sizes and distances of the clock and the words.
+- 7 to 1, and the two reds on a wallpaper.
 - 5, 10 and 15 minutes.
 - The order of the bottom right of the lock screen. You picked what it shows, not where.
 - Lock and Sleep don't have to be held, because nothing is lost.

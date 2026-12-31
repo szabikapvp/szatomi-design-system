@@ -159,12 +159,12 @@ const squarePath = (w, h, cell, ox, oy, k) => {
 const red20 = '<span style="width:30px;height:30px;display:grid;place-items:center;flex:none"><span class="R" style="width:20px;height:20px;border-radius:4px"></span></span>';
 /* workspaces: a string such as "1w 2c 3-": w has windows, c is current, - is empty */
 const spaces = list => `<span class="fx" style="gap:6px">${list.split('').map(k => `<span class="${k === '-' ? 'C2' : 'I'}" style="width:${k === 'c' ? 22 : 8}px;height:8px;border-radius:2px;flex:none"></span>`).join('')}</span>`;
-const clock = '<span class="m">Dec 25, Friday</span><span style="font-weight:700">21:45</span>';
+const clock = '<span class="m">Dec 25, Fri</span><span style="font-weight:700">21:45</span>';
 const playing = `<span class="fx">${equal()}<span>Weightless</span></span>`;
 const running = `<span class="fx tn">${icon('hourglass')}18:40</span>`;
 /* note: a line or a block that takes the place of the music. live: anything with a red square */
 const barRight = (o = {}) => `${o.timer === false ? '' : `<span style="margin-right:12px">${running}</span>`}${o.live || ''}${icon('wifi-1')}${icon('speaker-2')}${battery(o.bat ?? 4)}<span class="fx" style="margin-left:4px">${clock}</span>`;
-const bar = (w, o = {}) => `<div class="G nw" style="width:${w}px;height:38px;padding:0 4px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;${o.style || ''}"><div class="fx">${red20}${spaces(o.ws || 'wcw')}</div><div class="fx">${o.note || (o.music === false ? '' : playing)}</div><div class="fx" style="gap:12px;justify-content:flex-end;padding-right:10px">${o.right ?? barRight(o)}</div></div>`;
+const bar = (w, o = {}) => `<div class="G nw" style="width:${w}px;height:38px;padding:0 4px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;${o.style || ''}"><div class="fx">${red20}${spaces(o.ws || 'wcw')}</div><div class="fx">${o.note || (o.music === false ? '' : playing)}</div><div class="fx" style="gap:12px;justify-content:flex-end;padding-right:14px">${o.right ?? barRight(o)}</div></div>`;
 const win = (x, y, w, h, inner, o = {}) => el(`P ab ${o.cls || ''}`, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:4px;overflow:hidden;${o.style || ''}`, inner);
 /* a window with only gray text in it */
 const winText = (x, y, w, h, o = {}) => win(x, y, w, h, el('', 'padding:24px', lines(Math.floor((h - 40) / (o.lh || 24)), 100, x + y, 10, (o.lh || 24) - 10)), o);

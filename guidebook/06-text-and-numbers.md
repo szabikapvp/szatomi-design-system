@@ -43,7 +43,7 @@ It is cut with three dots on one line. The tooltip has the whole text.
 
 ## Numbers
 
-- Numbers that change or stand under each other have figures of equal width.
+- Numbers that change or stand under each other have figures of equal width. The one exception is the time on the [bar](21-bar.md): it has the font's own narrow figures.
 - Large numbers are grouped with a thin space, from four digits up: 1 480, 12 480. The decimal sign is a point: 9.2 GB.
 - A unit next to a large number has the same size, in gray: **84**%. In normal text it is just text, with a space before it: 9.2 GB. Percent has no space.
 - Use the largest unit that keeps the number under 1 000: 1.4 GB, not 1 400 MB.
@@ -61,7 +61,7 @@ It is cut with three dots on one line. The tooltip has the whole text.
 
 - Time: 21:45, and 09:00 with a zero. Seconds only where they matter. From one to another: 09:00 to 18:00.
 - In a conversation every message has its time, not how long ago it was.
-- Date, when it stands for itself, like on the bar, in a calendar or on the lock screen: Dec 25, Friday.
+- Date, when it stands for itself, like in the time panel, in a calendar or on the lock screen: Dec 25, Friday. On the bar the day has three letters: Dec 25, Fri.
 - Something that happened today: just now, 5 min ago, 3 h ago.
 - Something older, from yesterday on, and something still to come shows its date in numbers, day first: 03/12. If it was another year: 03/12/2024. Never the word "yesterday".
 - On paper, slides and posters a date has its month in words: Dec 26, 2026, or only Dec 2026. The weekday goes after the date when people are meant to come: Jan 16, Saturday, 20:00.

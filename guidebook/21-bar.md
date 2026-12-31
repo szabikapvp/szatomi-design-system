@@ -2,7 +2,7 @@
 
 ## The bar
 
-Cream, 38 high, along the whole bottom edge. Its buttons are 30 high, 4 px from the edges. A button with only an icon is a square of 30 × 30.
+Cream, 38 high, along the whole bottom edge. Its buttons are 30 high, 4 px from the edges. A button with only an icon is a square of 30 × 30. Text has 12 px beside it, like in every other button, and an icon in front of it 8. The time ends 18 px from the edge of the screen.
 
 ![The bar at double size with thin lines: 38 high, 30 for each button, the red square of 20, workspace squares of 8 with 6 between them. On the right a timer, the icons with 12 between them, the battery squares, the date and, at the very end, the time. Below, the whole bar with music in the middle.](pictures/bar.png)
 
@@ -13,13 +13,14 @@ Cream, 38 high, along the whole bottom edge. Its buttons are 30 high, 4 px from 
 
 **Middle**
 
-- **Music:** moving dots and the title, exactly in the middle of the screen. The title is cut at 200 px. It shows anything that plays, also from the browser.
+- **Music:** moving dots and the title, exactly in the middle of the screen. The title is cut at 200 px. The dots are as far from the side of their button as from the top and the bottom. It shows anything that plays, also from the browser.
 - If nothing plays, the middle is empty. Whatever comes and goes appears there and takes the place of the music for a moment: notifications, and the quick pop-ups for volume and the like.
 
 **Right,** from the edge inward
 
-- **The clock:** the time in Bold at the very end, and the date in gray to its left: Dec 25, Friday 21:45.
+- **The clock:** the time in Bold at the very end, and the date in gray to its left: Dec 25, Fri 21:45. The time has narrow figures at the right end of the room that four zeros need, so nothing beside it moves when it changes.
 - Battery, volume and Wi-Fi. Icons only, no numbers. Tooltips have the numbers. The battery is five squares.
+- `more-horizontal`, left of the Wi-Fi, opens the background apps, see below. It is only there while there is one, and has a small square in its corner when one of them wants something.
 - A small black square means there are updates.
 - **Anything live** comes in at the left of all that, for as long as it lasts:
 
@@ -85,11 +86,29 @@ These are panels, not floats. They hold content and stay open.
 
 **The battery's menu:** the level in large numbers with ten squares, the time left, and a choice of quiet, balanced and performance.
 
-**The volume's menu:** the ruler with mute at its left, where the sound goes, and a button to the full sound page.
+**The volume's menu:** the ruler with mute at its left, where the sound goes, and two buttons: Mixer, and one to the full sound page.
+
+**The mixer** takes the place of the volume's menu in the same panel, with `arrow-left` and its name at the top. It has the music player, the system sounds and every app that plays something.
+
+- Each is a standing block of 48 × 156 with 8 px corners, 12 px apart, with the icon at the bottom and the value at the top. Apps have their own icon in its colors. There are no names, a tooltip has them.
+- At most five are in a row, and the rows are about as long as each other. **The panel is only as wide as its blocks,** so nothing is empty at the right.
+- A middle click mutes, a double click goes back to 100%.
+
+![The mixer: an arrow and the word Mixer, below it four standing blocks with icons, filled to different heights.](pictures/mixer.png)
 
 **The Wi-Fi menu:** the networks around you with their signal, a switch, and a button to the full page.
 
 **The music's menu:** cover, title and artist, a row of squares for the position, and back, play and next.
+
+**The background apps** are those that go on without a window and say so. The panel shows one at a time and is 248 wide.
+
+- **At the top** are their icons, in their own colors, on gray blocks 48 high and 8 px apart, at most four in a row. They share the width. The chosen one is black, and one that wants something has a small square in its corner. With only one app there is no row, and its icon is in front of its name.
+- **Below** are the name of the chosen app and its own menu as rows. A check mark is at the end of what is on. A menu inside it takes the rows' place, with `arrow-left` and its name.
+- **At the bottom** are two buttons. Open is the main one. Quit is the app's own, so it isn't in the rows again.
+- After eight rows and half of one more the menu scrolls. The icons and the buttons stay.
+- The panel goes straight to its new height when another app is chosen. It is never empty for a moment in between.
+
+![The background apps: four icons on blocks, the second one black, the name Discord, three rows and the buttons Open and Quit. Beside it an app with a long menu, whose last row is cut in half.](pictures/tray.png)
 
 ## Notifications
 
@@ -176,4 +195,5 @@ One look, then gone. They have the same place as notifications: the middle of th
 - The small piece of bar in fullscreen.
 - Widths of the menus, the line and the block, and 20 seconds for an urgent one.
 - Low battery is 15%, very low is 5%.
+- The sizes of the mixer and of the background apps' panel, and that their button is only there while it's needed.
 - A right click lists choices, so switching off moved to the middle click.

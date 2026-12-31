@@ -8,7 +8,6 @@ Nothing right now. What Tomi is still choosing is listed here, and nothing may b
 
 Wanted, but not designed yet. Don't guess how they look: ask Tomi before making one.
 
-- A tray for background apps, behind one button on the bar
 - A dock
 - Desktop software on a touchscreen. Phones have rules
 - Videos: titles, captions, intros

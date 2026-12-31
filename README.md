@@ -23,7 +23,7 @@ If two places disagree, the guidebook wins, then `tokens.json`, then a component
 
 ## The rules that never bend
 
-1. **Boxes only for what you use,** never for what you only look at: slides, paper, posters and long texts have none. A view about one thing is open: right on the cream, with large type, a wide dotted chart and thin lines. Boxes, not outlines: their fill separates them. No border around a panel, and no line thicker than 1 px except the keyboard ring.
+1. **Boxes only for what you use,** never for what you only look at: slides, paper, posters and long texts have none. A view about one thing is open: right on the cream, with large type, a wide dotted chart and thin lines. Boxes, not outlines: their fill separates them. No border around a panel, and no line thicker than 1 px except the keyboard ring and the one around a screenshot.
 2. **No shadows, no gradients, nothing see-through.**
 3. **Everything is rounded, and corners follow each other.** Inner corner = outer corner − gap, never below 4. Panels and boxes 16, boxes on a board 20 and their panel 32, menus 12, buttons 8, tags 5, marks 2.
 4. **Everything is tight, and padding is the same on every side.** 16 in a panel, 12 in a box on a board. Rows and buttons are 30 high, 44 on a phone. Where rows can be highlighted, the highlight sits 4 from the sides and the bottom.

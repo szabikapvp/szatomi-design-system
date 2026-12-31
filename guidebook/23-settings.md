@@ -8,7 +8,8 @@ A normal app window that tiles with the others. It is also the pattern for any a
 
 - On the left is the list of pages on the cream, 240 wide, with icons. The current one is black. Typing searches all settings, not only the pages.
 - On the right are white boxes, one for each group of related settings, 12 px apart. Rows in a box have a faint line between them.
-- The title of a group is inside its box, 16 px. The page's title is in the list, so it isn't repeated.
+- The title of a group is inside its box, 16 px.
+- **The page's title is above the boxes,** 27 px, in line with the text in them.
 - **Below 680 px** the list shows only its icons, and a control without room beside its name goes below it.
 - **Searching** shows the pages by their name, then every setting that fits, with its control, so you can change it right there.
 
@@ -31,6 +32,7 @@ They stand in this order, with some space between what's about looks, what's abo
 - **Theme** has everything about looks: light and dark, the accent, the size, the text size and the corners.
 - **Default apps, apps that start by themselves and storage** are the usual rows. Emptying the trash has to be held.
 - **Your servers** are edited on the control center's page. The list is empty at first.
+- **A shortcut** can be keys or a side button of the mouse. When you point at it, the box behind it has the same space on every side.
 - **A shortcut that is taken** says under its name who has it, and keeps listening.
 
 ## Wi-Fi
@@ -50,7 +52,7 @@ They stand in this order, with some space between what's about looks, what's abo
 ## Audio
 
 - Where the sound goes and comes from: rows, the current one black.
-- **App volumes:** rows with the app's icon, its name, a ruler and the value.
+- **Mixer:** rows with an icon, a name, a ruler and the value. The music player and the system sounds are the first two and always there. Below them is every app that plays something, with its own icon.
 - **The microphone** shows that it hears you with a row of square dots that move.
 
 ## Displays
@@ -99,6 +101,7 @@ The szatomi logo in an ASCII field that reacts to the pointer, and the facts und
 
 ## Set while writing
 
+- The size of the page's title.
 - The order of the pages and the space between their three groups.
 - 15 seconds to keep display settings.
 - How installing fonts works. You asked for an easy way, these are the details.

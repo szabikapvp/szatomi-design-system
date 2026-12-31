@@ -54,7 +54,7 @@ Everything swaps. What is black on white elsewhere is white here.
 7. The square on the bar that opens the control center.
 8. **What matters now:** today in a chart, the newest square, the surface of what fills up, the place you are at.
 
-- Red text has its own shades, so it stays readable: `accent-text` on cream and white, `accent-text-strong` on control gray and light gray, `accent-text-hover` while the pointer is over it, `inverse-accent-text` on black.
+- Red text has its own shades, so it stays readable: `accent-text` on cream and white, `accent-text-strong` on control gray and light gray, `accent-text-hover` while the pointer is over it, `inverse-accent-text` on black. On a wallpaper it is `#ff8a8e` where the text is white and `#98090f` where it is black.
 - **The main view of a program shows one red.** If nothing on the list is there by itself, number 8 is: find what matters now and make it red, in square dots where you can. Its name beside it can be red too. Where nothing is happening, like in a list of files, a question, a form or a page of settings, there is none.
 - It is one part of a chart, never the whole chart. Red is never the fill of a box or a panel, and never there without a meaning.
 - What matters now is only a mark. An error always has words and a way out, so nobody mixes them up.

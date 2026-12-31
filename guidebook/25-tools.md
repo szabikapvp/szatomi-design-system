@@ -6,7 +6,7 @@ Small things that appear for a moment. They used to be borrowed from other progr
 
 ![Selecting an area: the rest of the screen is darker, dimension lines show 960 and 540, and a small bar of icons sits under the area.](pictures/screenshot.png)
 
-- The screen stands still and gets darker, black at 45%. What you select stays bright.
+- The screen stands still and gets darker, black at 45%. What you select stays bright, with a white line of 2 px around it, so its edge can be seen on black too. The line is outside the area and not in the picture.
 - **Dimension lines** show the size while you drag, above the area and at its left. Where there is no room, that line goes to the opposite side. It is only inside the area if there is no room on either side.
 - A small white toolbar sits 12 px below the area, and further away if a dimension line is there. Without room below it goes above, and then beside it: area, window, display, copy text, read a QR code. Icons with tooltips. The current one is black and its icon is filled.
 - Enter or letting go takes it. Arrow keys move the area by 1 px, with Shift by 10, and with Ctrl they change its size. 1 to 5 or Tab choose what to take.
@@ -67,6 +67,9 @@ It goes between **workspaces,** not windows. The live pictures are large, and no
 - A copied thing stays when the program it came from is closed.
 
 The **emoji and symbol picker** is the same panel with a second tab. Emoji are in a grid of 30 px cells, and the name is in the bottom line. The ones you used last are first, and the symbols come after the emoji. There are no skin colors, only the yellow ones.
+
+- A click puts one in and the panel stays open for more. Enter puts one in and closes it.
+- What was copied before is back right after, and emoji are never in the clipboard's list.
 
 ![The clipboard panel next to a text field, with a line of text, a color, a picture and a pinned row.](pictures/clipboard.png)
 

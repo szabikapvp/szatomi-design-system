@@ -113,7 +113,7 @@ Opening something on one level closes everything above it, and everything else o
 
 ## Nothing is see-through
 
-No glass, no blur, no half transparent panels. Two things are allowed, because nothing is read through them: the dark layer behind a question, and the slightly darker windows that aren't active. The blurred wallpaper of the lock screen is a picture, not a see-through panel.
+No glass, no blur, no half transparent panels. Two things are allowed, because nothing is read through them: the dark layer behind a question, and the slightly darker windows that aren't active. The blurred wallpaper of the lock screen is a picture, not a see-through panel, and it is made darker or lighter as a whole.
 
 ## Set while writing
 

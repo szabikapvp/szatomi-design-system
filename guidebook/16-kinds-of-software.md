@@ -53,6 +53,8 @@ The player itself is in [Music, autoclicker, timer and notes](26-small-apps.md).
 
 ## Websites
 
+szatomi.hu and games.szatomi.hu have [their own chapter](28-szatomi-websites.md), because they are freer than this.
+
 - Cream ground, white boxes, 960 px wide at most. Text you read is 16 px and lines are at most 65 characters long. Rows, buttons and small boxes keep their 13.
 - The navigation is a white box at the top with 16 px corners, 8 px around the links and 8 px corners on them. The page you're on is black. If there is only one page, none is.
 - It scrolls away with the page. On a phone the logo is above the links, which stay in one row.
